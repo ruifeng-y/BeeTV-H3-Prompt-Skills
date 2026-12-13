@@ -118,7 +118,7 @@ python scripts/canvas_bundle.py check 完整资产与H3分镜.txt --project 项�
 | 音色、台词、内心声、画外声 | [声音与归属](references/short-drama-speech-and-sound.md) |
 | 自然语速、生成片段和接续 | [时间轴](references/short-drama-timeline-format.md)、[时间表](references/plan-contract.md) |
 | 持物、自然表演、自拍或DV | [自然表演](references/natural-direction.md) |
-| 真人电影级单次生成导演设计 | [电影级导演规范](references/cinematic-single-generation.md)、[叙事运镜](references/narrative-camera.md) |
+| 真人电影级单次生成导演设计 | [电影级导演规范](references/cinematic-single-generation.md)、[连续场景式生成契约](references/continuous-sequence-generation.md)、[叙事运镜](references/narrative-camera.md) |
 | 武侠/大片连续动作节拍 | [动作节拍](references/action-beat-framework.md) |
 | 人物辨识度、定妆和点名候选 | [人物审美](references/character-aesthetics.md) |
 | 时代、肉身、换装与场景状态 | [世界与阶段](references/short-drama-world-and-stages.md) |
