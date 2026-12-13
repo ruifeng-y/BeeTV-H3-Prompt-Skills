@@ -2,18 +2,35 @@
 
 Use only when the user explicitly requests review of the current generated-video scope; generation or import alone does not trigger this rubric. 仅在用户明确要求当前范围的成片质检、复核或检查时使用；默认一次交付，不自动评分、审核或修复，具体授权边界见 [主入口](../SKILL.md)。
 
-> **Scope / 分工**：This rubric reviews **generated video** (after rendering). To review the **prompt text before delivery**, use [分镜成稿检查清单](short-drama-shot-finishing-checklist.md) instead — the two are not interchangeable. 本文检查**已生成的成片**；交付前检查**提示词本身**请改用 [分镜成稿检查清单](short-drama-shot-finishing-checklist.md)，两者不互相替代。
+> **Scope / 分工**：本文检查已生成的成片；交付前检查提示词本身请使用 [分镜成稿检查清单](short-drama-shot-finishing-checklist.md)。两者不互相替代。
 
-Inspect the generated video, not only its prompt or poster. Record model, run ID, overall state, and a timestamp for each failure. Grade each applicable dimension: `2` passes; `1` mostly works with a visible flaw; `0` fails the requested behavior. Mark `N/A` only when the brief makes the dimension irrelevant.
+Inspect the actual generated video and audio, not only its prompt, poster or storyboard. Record model, run ID, segment duration, overall state, and a timestamp for each failure. Grade each applicable dimension: 2 = passes the requested behavior; 1 = mostly works with a visible flaw; 0 = fails the requested behavior. Mark N/A only when the brief makes the dimension irrelevant.
+
+## Review dimensions
 
 | Dimension | Observable check |
 | --- | --- |
-| Shot sequence | Every required beat occurs once, in order, within a reasonable share of runtime |
-| Identity/product lock | Distinguishing face, clothing, geometry, colors and logos do not switch across cuts |
-| State handoff | Props, hands, positions, doors, weather and time of day change only through visible or plausible actions |
-| Motion/physics | Main action completes; limbs/objects do not teleport, merge, or change count |
-| Spatial continuity | Camera changes preserve the persistent set, subject side of a threshold, hinge/handle location, and direction of travel or swing |
-| Audio | Dialogue/voice, ambient sound and effects match the relevant shot; lip sync when requested |
-| Output hygiene | Duration, aspect ratio, resolution, subtitles, watermark and unwanted text match the brief |
+| Composition | Main subject is readable and correctly placed; foreground/midground/background support the story; headroom, eyeline space and spatial anchors are coherent; framing does not hide the required action. |
+| Camera movement | Movement has a visible narrative purpose; direction, pace and endpoint match the prompt; no unintended zoom, drift, shake, orbit, focus hunting or impossible camera path. |
+| Editing / shot sequence | Required beats occur once and in order; each cut adds a subject, spatial, state, viewpoint or emotional change; cuts do not interrupt protected dialogue or unfinished action without an intended continuity treatment. |
+| Acting / blocking | Reactions follow visible or audible stimuli; gaze, facial expression, body movement and hand use are plausible; performers do not move or react in unmotivated synchrony; dialogue delivery and lip movement match. |
+| Identity continuity | Face, age impression, hair, clothing and distinguishing features remain stable across cuts, except for story-authorized changes. |
+| Spatial / state continuity | Screen direction, axis, relative positions, body orientation, props, hands, doors, lighting and time of day remain coherent or change through visible actions. |
+| Motion / physics | Main action completes; contact, support, transfer and release are visible where required; limbs and objects do not teleport, merge or change count. |
+| Audio | Dialogue/voice, ambient sound and effects match the relevant shot; speaker identity, sound channel, timing and lip sync are correct when requested. |
+| Output hygiene | Duration, aspect ratio, resolution, subtitles, watermark and unwanted text match the brief. |
 
-For each `0` or `1`, give the exact timestamp, frame or short observation, likely controlling input, and one bounded repair suggestion. Apply only the specific repairs the user authorized; do not automatically retest or repeat repair rounds without separate authorization for that loop. A pass on prompt syntax alone is not a pass on the video. A single strong sample is not evidence that the workflow is generally better; that claim requires evidence from matched briefs and settings.
+## Failure report
+
+For every 0 or 1, record:
+
+- Exact segment and timestamp (or frame range).
+- What is visibly or audibly wrong; describe the observed result, not an inferred model intention.
+- The most likely controlling input: composition, camera path, cut point, acting instruction, continuity state, reference mapping, timing or audio.
+- One bounded repair suggestion that changes the smallest relevant set of controls.
+
+Do not prescribe a complete prompt rewrite when one shot instruction is responsible. Do not change plot, dialogue, asset identity or total duration to repair an unrelated camera problem.
+
+## Interpretation boundary
+
+A text-level checklist can identify prompt risks but cannot prove generated-video quality. A prompt syntax pass is not a video pass. Do not claim that the workflow generally improves quality from one successful sample; that requires matched briefs, comparable generation settings and multiple reviewed outputs. Apply only repairs the user authorized; do not automatically retest, regenerate or repeat repair rounds without separate authorization.
