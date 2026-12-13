@@ -12,13 +12,24 @@ Inspect the actual generated video and audio, not only its prompt, poster or sto
 | --- | --- |
 | Composition | Main subject is readable and correctly placed; foreground/midground/background support the story; headroom, eyeline space and spatial anchors are coherent; framing does not hide the required action. |
 | Camera movement | Movement has a visible narrative purpose; direction, pace and endpoint match the prompt; no unintended zoom, drift, shake, orbit, focus hunting or impossible camera path. |
-| Editing / shot sequence | Required beats occur once and in order; each cut adds a subject, spatial, state, viewpoint or emotional change; cuts do not interrupt protected dialogue or unfinished action without an intended continuity treatment. |
-| Acting / blocking | Reactions follow visible or audible stimuli; gaze, facial expression, body movement and hand use are plausible; performers do not move or react in unmotivated synchrony; dialogue delivery and lip movement match. |
+| Editing / shot sequence | Required beats occur once and in order; each cut adds a subject, spatial, state, viewpoint or emotional change; dialogue reaches its intended semantic/emotional landing before a reaction cut unless an intentional overlap is clear; reactions do not precede their stimulus. |
+| Acting / blocking | Reactions follow visible or audible stimuli; gaze, facial expression, body movement and hand use are plausible; the primary reaction subject is visually obvious; foreground/midground/background performers show motivated differences in behavior, intensity and onset rather than synchronized generic reactions; dialogue delivery and lip movement match. |
 | Identity continuity | Face, age impression, hair, clothing and distinguishing features remain stable across cuts, except for story-authorized changes. |
 | Spatial / state continuity | Screen direction, axis, relative positions, body orientation, props, hands, doors, lighting and time of day remain coherent or change through visible actions. |
 | Motion / physics | Main action completes; contact, support, transfer and release are visible where required; limbs and objects do not teleport, merge or change count. |
 | Audio | Dialogue/voice, ambient sound and effects match the relevant shot; speaker identity, sound channel, timing and lip sync are correct when requested. |
 | Output hygiene | Duration, aspect ratio, resolution, subtitles, watermark and unwanted text match the brief. |
+
+### Crowd-reaction and dialogue-cut diagnosis
+
+When a crowd or reaction shot is present, record separately:
+- Primary reaction subject: can the viewer identify whom to watch immediately?
+- Secondary/background behavior: are reactions distinct but restrained, or do performers repeat the same smile, head turn, mouth movement or gaze?
+- Reaction timing: do visible reactions begin only after the relevant stimulus reaches that character?
+- Dialogue landing: does the speaker finish the key line and establish its emotional endpoint before the cut, or is an intentional audio carry-over used clearly?
+- Speaker attribution: during any off-screen continuation, is the voice still clearly attributable to the correct speaker?
+
+Do not label a crowd shot defective merely because background people are still. A quiet, varied crowd can be more credible than a uniformly animated one. Score only against the intended dramatic brief.
 
 ## Failure report
 
