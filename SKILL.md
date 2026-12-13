@@ -118,7 +118,7 @@ python scripts/canvas_bundle.py check 完整资产与H3分镜.txt --project 项�
 | 音色、台词、内心声、画外声 | [声音与归属](references/short-drama-speech-and-sound.md) |
 | 自然语速、生成片段和接续 | [时间轴](references/short-drama-timeline-format.md)、[时间表](references/plan-contract.md) |
 | 持物、自然表演、自拍或DV | [自然表演](references/natural-direction.md) |
-| 真人电影级单次生成导演设计 | [电影级导演规范](references/cinematic-single-generation.md)、[叙事运镜](references/narrative-camera.md) |
+| 真人电影级单次生成导演设计 | [电影级导演规范](references/cinematic-single-generation.md)、[连续场景式生成契约](references/continuous-sequence-generation.md)、[叙事运镜](references/narrative-camera.md) |
 | 武侠/大片连续动作节拍 | [动作节拍](references/action-beat-framework.md) |
 | 人物辨识度、定妆和点名候选 | [人物审美](references/character-aesthetics.md) |
 | 时代、肉身、换装与场景状态 | [世界与阶段](references/short-drama-world-and-stages.md) |
@@ -129,3 +129,12 @@ python scripts/canvas_bundle.py check 完整资产与H3分镜.txt --project 项�
 | 用户点名案例和原始提示词 | [GoodCase查询](references/goodcase-search.md) |
 
 按当前任务读取必要资料，不一次加载全部文件。默认使用本目录方法；用户明确要求外部协作时核实真实技能与工具，把结果并入同一项目，并遵守本项目台本与六字段交付约定。
+
+
+## 连续场景式生成（生产层级硬规则）
+
+制作分镜时必须先读取[连续场景式生成契约](references/continuous-sequence-generation.md)。生产层级固定为 Scene（连续性容器）→ Sequence（默认一次 H3 生成单元）→ Shot（Sequence 内部摄影机视点）→ Beat（动作/对白/反应节拍）。**Shot 不等于一次生成，Beat 不等于 Shot**；禁止逐句对白、逐个反应或逐镜头自动拆成独立视频。
+
+先按连续戏剧事件划分 Sequence，再设计内部镜头。每个 Sequence 在一次 MiniMax H3 调用中完成，内部可以一镜到底，也可以有叙事必要的多个 Shot。拆分只允许发生在真实戏剧事件边界、时间/地点跳跃或已验证的单次生成能力边界。
+
+Scene 连续性基准、Sequence 入口/出口状态属于内部上下文，不得编译成重复的静态开场或结尾画面。每段直接进入有效动作/对白/变化，自然结束并交接；不默认要求“构图落定”“静止保持”或固定尾部留白。完整规则见上述契约。

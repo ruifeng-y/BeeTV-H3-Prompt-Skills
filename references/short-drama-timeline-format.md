@@ -121,3 +121,23 @@ python scripts/canvas_bundle.py check eggs_H3_完整.txt --project 项目.json
 `canvas_bundle.py check 完整.txt` 接收一份完整导出文件，使用 `--project 项目.json` 比对权威项目，见 [画布格式](canvas-production-profile.md)。真实资产与平台记录使用独立的 `studio_project.py validate 项目.json --ready` 检查。数字检查通过不证明自然语速、动作或口型通过；只有实际看片听音后才能声明相应效果通过，未另行审片时如实说明。
 
 导入格式以包内脚本和实际接收端支持为准，生成时长按项目已核实的能力设置。方法归属见 [来源说明](sources.md)。
+
+
+## 七、连续场景式生成与边界预算（优先规则）
+
+生成单元不是“镜头”，而是[连续场景式生成契约](continuous-sequence-generation.md)定义的 Sequence。Scene 是连续性容器；一个 Sequence 默认对应一次 H3 生成；Sequence 内可有多个 Shot 和 Beat。不得按对白轮次、反应镜头或机位变化自动拆成多个生成段。
+
+每个 Sequence 的内部记录使用以下边界字段：
+
+| 字段 | 含义 |
+| --- | --- |
+| `continuity_in` | 生成开始前已成立的事实状态，不要求画面重新展示 |
+| `visible_opening_action` | 视频开始后观众实际看到的第一个有效动作/对白/变化 |
+| `dramatic_progression` | 连续发生的 Beat 与必要内部 Shot |
+| `visible_outgoing_action` | 视频结尾自然交给下一段的动作/对白/反应 |
+| `continuity_out` | 生成结束后成立的事实状态，供下一段继承 |
+| `handoff_to` | 下一 Sequence 或明确的时空跳转 |
+
+不为每条生成任务固定预留开场站姿、静态建立镜头或片尾停留。时长优先分配给对白、动作、反应和必要视点变化；不通过空等填满目标时长。开头直接进入有效戏剧动作，结尾自然交接，不默认写“构图落定/收束/定格”。边界状态是内部上下文，不是需要展示数秒的画面。
+
+只有地点/时间跳跃、戏剧事件完成后出现新事件，或已验证的 H3 单次生成能力边界，才考虑拆 Sequence。拆分须在自然语意/动作节点，并使用实际生成结果更新下一段入口状态。提示词边界检查不能代替实际视频首尾检查。

@@ -45,3 +45,16 @@ Do not prescribe a complete prompt rewrite when one shot instruction is responsi
 ## Interpretation boundary
 
 A text-level checklist can identify prompt risks but cannot prove generated-video quality. A prompt syntax pass is not a video pass. Do not claim that the workflow generally improves quality from one successful sample; that requires matched briefs, comparable generation settings and multiple reviewed outputs. Apply only repairs the user authorized; do not automatically retest, regenerate or repeat repair rounds without separate authorization.
+
+
+## Sequence boundary and continuity diagnosis
+
+For continuous-scene / single-generation projects, review at the **Sequence** boundary, not by assuming each Shot is a separate generated clip. Record:
+- Whether the clip starts with an active narrative action, dialogue, or meaningful change rather than repeated setup/standing/looking.
+- Whether any opening action repeats an action already completed in the preceding Sequence.
+- Whether the ending contains an unnecessary static hold, pose, gaze, or camera pull-away.
+- Whether the actual outgoing state (position, facing, hands, props, gaze, movement, dialogue/audio) can connect to the next Sequence's visible opening.
+- Whether multiple internal Shots remain part of one continuous dramatic event and preserve axis, screen direction, identity and action state.
+- Whether the joined clips reset emotion, re-establish the same space, or make a character repeat a movement.
+
+Record exact timestamps and observed behavior. Do not infer a prompt cause without evidence. A prompt-level continuity declaration does not prove actual media continuity; only review of the generated clips and their edit can establish that.
