@@ -4,7 +4,7 @@
 
 Read this reference when choosing missing camera direction, improving repetitive or unclear shots, or diagnosing spatial continuity. Do not load it for asset extraction alone. It supplements, not replaces, the canvas production profile, natural performance rules, actual H3 input-mode guide, and the user's authored shots.
 
-Preserve specified plot, dialogue, shot timing, style, identity, and reference bindings. Fill gaps within the existing task authorization; flag a substantive conflict rather than silently rewriting it. A complete authored shot needs no mandatory camera rewrite. Do not add a separate model request per asset, a full-document camera review loop, or a manual confirmation gate merely to apply these rules.
+Preserve specified plot, dialogue, shot timing, style, identity, and reference bindings. Fill gaps within the existing task authorization; flag a substantive conflict rather than silently rewriting it. A complete authored shot needs no mandatory camera rewrite unless the user explicitly asks for a cinematic redesign or improvement. For live-action film style with single-generation output, the more specific [cinematic single-generation directing profile](cinematic-single-generation.md) takes precedence on shot budgeting, composition, acting coordination and edit grammar. Do not add a separate model request per asset, a full-document camera review loop, or a manual confirmation gate merely to apply these rules.
 
 ## Choose by narrative purpose
 
