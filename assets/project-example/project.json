@@ -1,0 +1,429 @@
+{
+  "schema_version": 1,
+  "project_id": "bus-seat-transfer-example",
+  "revision": 0,
+  "example_notice": "可移植的本地规划示例。所有参考资产均为计划态；不存在任何模型请求或媒体产出。修改前先复制本目录。",
+  "source": {
+    "path": "source.txt",
+    "sha256": "3ae63de7c4fabaa328a05473dca9b3ec50102f9a29c8e094c348d433c2312d13"
+  },
+  "settings": {
+    "generation_min_seconds": 4,
+    "generation_max_seconds": 15,
+    "supported_modes": [
+      "Ref2VA"
+    ],
+    "platform_verified": false,
+    "aspect_ratio": "16:9",
+    "image_model": "",
+    "video_model": "MiniMax H3",
+    "speaker_scope": "project",
+    "configuration_note": "MiniMax H3 是固定视频目标。生图模型刻意留空；只在需要生成图片时使用明确的项目选择或实际可用的工具。4-15 秒区间、Ref2VA 模式与画幅属于工程示例设置，不是已验证的平台能力。ready 导出前核实并更新这些生产设置，不要替换 H3 视频目标。",
+    "style_words": "电影感3D动画，成年人体态自然，五官清晰且彼此有区分，白天柔和窗光"
+  },
+  "source_lines": [
+    {
+      "id": "line-1",
+      "start": 240,
+      "end": 255,
+      "text": "你好，站累了吧，这个位置给你。",
+      "speaker_id": "man",
+      "kind": "spoken",
+      "audible": true,
+      "language": "Chinese"
+    },
+    {
+      "id": "line-2",
+      "start": 263,
+      "end": 266,
+      "text": "谢谢。",
+      "speaker_id": "woman",
+      "kind": "spoken",
+      "audible": true,
+      "language": "Chinese"
+    }
+  ],
+  "characters": [
+    {
+      "id": "man",
+      "name": "让座男子",
+      "description": "成年男性，黑色短发，海军蓝棉质衬衫，深色长裤",
+      "voice_id": "man-voice",
+      "voice_description": "温暖平稳的成年男声",
+      "portrait_asset_id": "man-portrait",
+      "asset_profile": {
+        "类型": "人物资产",
+        "性别": "男",
+        "年龄感": "成年男性",
+        "风格": "3D动漫日常电影风，正常成人比例，非Q版",
+        "外貌设定": "自然的短方脸，下颌清楚而不夸张；浓直眉，横长内双眼，眼距自然；鼻梁略宽，唇形平直，五官普通清爽，神态温和。",
+        "发型": "黑色短发，额前干净，鬓角整齐。",
+        "体型": "正常成年男性比例，肩背适中，身形匀称。",
+        "服装": "海军蓝棉质衬衫，深灰直筒长裤，深色日常平底鞋。",
+        "情绪基调": "平和、友善，表情自然。",
+        "负面约束": "禁止Q版、儿童比例、大头娃娃、多人拼贴、肢体畸形、与乘车女子同脸。"
+      },
+      "voice_profile": {
+        "类型": "声音资产",
+        "用途": "声音参考",
+        "声音年龄": "约三十岁成年男性",
+        "语言": "标准自然普通话",
+        "核心声音身份": "成年男性中声区，声音温暖清楚，轻微胸腔共鸣，不刻意压低；核心辨识特征：温暖干净的中声区与自然的友善语气。",
+        "发声与语言习惯": "普通话自然语速；咬字清楚不刻意；气口自然，短句间停顿从容；句尾轻收，不拖沓。",
+        "角色情绪表达边界": "平静友善，关切时语气放软，坚决时咬字干脆；所有变化属于表演变化，不得改变基础声纹。",
+        "声音一致性约束": "所有现场对白、内心独白与画外音均使用S1同一声音身份；禁止伪成熟压嗓、尖细童声、过度沙哑、机械音、声纹漂移与混响滤波。",
+        "初始参考音频生成要求": "从零建立S1的单人纯人声；单人独白；干净近距离收音；无背景音乐、无环境音、无混响、无设备滤波；保留自然呼吸和真实口腔发声质感。",
+        "初始试听文本": "你好，站累了吧，这个位置给你。／没关系，我马上就到站了。（仅试听，不新增剧情台词）"
+      }
+    },
+    {
+      "id": "woman",
+      "name": "乘车女子",
+      "description": "成年女性，齐肩黑直发，米色日常夹克，深色长裤",
+      "voice_id": "woman-voice",
+      "voice_description": "柔和自然的成年女声",
+      "portrait_asset_id": "woman-portrait",
+      "asset_profile": {
+        "类型": "人物资产",
+        "性别": "女",
+        "年龄感": "成年女性",
+        "风格": "3D动漫日常电影风，正常成人比例，非Q版",
+        "外貌设定": "自然的长椭圆脸，颧骨线条柔和；细长眉，杏眼大小自然，鼻梁秀直，唇形饱满适中；五官自然清爽，与让座男子有明显区别。",
+        "发型": "黑色齐肩直发，偏分，发尾自然内收。",
+        "体型": "正常成年女性比例，身形匀称，肩颈放松。",
+        "服装": "米色日常夹克，深色直筒长裤，灰色平底鞋。",
+        "情绪基调": "安静、礼貌，微笑克制自然。",
+        "负面约束": "禁止Q版、儿童比例、大头娃娃、多人拼贴、肢体畸形、与让座男子同脸。"
+      },
+      "voice_profile": {
+        "类型": "声音资产",
+        "用途": "声音参考",
+        "声音年龄": "约二十五岁成年女性",
+        "语言": "标准自然普通话",
+        "核心声音身份": "成年女性中高声区，音色柔和自然，吐字清楚，尾音轻收；核心辨识特征：柔和干净的中高声区与礼貌轻收的尾音。",
+        "发声与语言习惯": "普通话自然语速；咬字清楚轻巧；停顿自然，不故意拖长尾音；音量适中。",
+        "角色情绪表达边界": "平静礼貌简洁，感谢时真诚微扬，不安时略收音量；所有变化属于表演变化，不得改变基础声纹。",
+        "声音一致性约束": "所有现场对白、内心独白与画外音均使用S2同一声音身份；禁止刻意娃娃音、幼态化尖声、过度沙哑、机械音、声纹漂移与混响滤波。",
+        "初始参考音频生成要求": "从零建立S2的单人纯人声；单人独白；干净近距离收音；无背景音乐、无环境音、无混响、无设备滤波；保留自然呼吸和真实口腔发声质感。",
+        "初始试听文本": "谢谢。／您坐这里就好。（仅试听，不新增剧情台词）"
+      }
+    }
+  ],
+  "scenes": [
+    {
+      "id": "bus",
+      "name": "公交车_靠窗座位",
+      "description": "缓慢行驶的城市公交车内景，白天柔和窗光。紧凑的双人构图里只有靠右窗的一张蓝色座位、一小段过道与一根竖直扶手，其余座位都在画外。",
+      "seats": {
+        "blue-seat": "靠右窗的唯一可见蓝色公交车座位"
+      },
+      "asset_profile": {
+        "类型": "场景资产",
+        "用途": "场景",
+        "风格": "3D动漫日常电影风，与人物材质和光照一致",
+        "空间布局": "无人空镜。城市公交车靠右窗的一张蓝色座位，座位左侧是短段过道和竖直扶手；其他座位在画外，保留座位前方转身与侧让的空间。",
+        "材质陈设": "蓝色织物座垫，浅灰车壁，银灰金属扶手，通透侧窗。",
+        "光线机位": "白天柔和窗光由右侧进入，平视机位从过道看向蓝色座位和窗户。",
+        "画面约束": "单张横幅无人场景，蓝色座位、扶手和过道相对位置清楚。",
+        "负面约束": "人物、人影、人体倒影、假人、拼贴、水印、外挂字幕。"
+      }
+    }
+  ],
+  "props": [
+    {
+      "id": "phone",
+      "description": "小巧的黑色手机，握在左手掌心"
+    }
+  ],
+  "assets": [
+    {
+      "id": "man-portrait",
+      "kind": "image",
+      "role": "identity",
+      "status": "planned",
+      "character_id": "man",
+      "description": "后续待确认的成年男子形象图，两段共用同一身份。",
+      "depends_on": []
+    },
+    {
+      "id": "woman-portrait",
+      "kind": "image",
+      "role": "identity",
+      "status": "planned",
+      "character_id": "woman",
+      "description": "后续待确认的成年女子形象图，两段共用同一身份。",
+      "depends_on": []
+    }
+  ],
+  "segments": [
+    {
+      "scene_id": "bus",
+      "mode": "Ref2VA",
+      "characters": [
+        "man",
+        "woman"
+      ],
+      "references": [
+        {
+          "asset_id": "man-portrait",
+          "role": "identity"
+        },
+        {
+          "asset_id": "woman-portrait",
+          "role": "identity"
+        }
+      ],
+      "entry_state": {
+        "characters": {
+          "man": {
+            "posture": "seated",
+            "position": "靠右窗的蓝色座位上",
+            "seat": "blue-seat",
+            "holds": []
+          },
+          "woman": {
+            "posture": "standing",
+            "position": "坐着的男子左侧紧邻的过道上",
+            "seat": null,
+            "holds": [
+              "phone"
+            ]
+          }
+        },
+        "seats": {
+          "blue-seat": "man"
+        },
+        "props": {
+          "phone": "woman"
+        }
+      },
+      "exit_state": {
+        "characters": {
+          "man": {
+            "posture": "seated",
+            "position": "靠右窗的蓝色座位上",
+            "seat": "blue-seat",
+            "holds": []
+          },
+          "woman": {
+            "posture": "standing",
+            "position": "坐着的男子左侧紧邻的过道上",
+            "seat": null,
+            "holds": [
+              "phone"
+            ]
+          }
+        },
+        "seats": {
+          "blue-seat": "man"
+        },
+        "props": {
+          "phone": "woman"
+        }
+      },
+      "events": [],
+      "visible_instances": [
+        {
+          "instance_id": "physical-man",
+          "character_id": "man",
+          "representation": "physical"
+        },
+        {
+          "instance_id": "physical-woman",
+          "character_id": "woman",
+          "representation": "physical"
+        }
+      ],
+      "occupancy_required": true,
+      "prompt": {
+        "visual": "两位成年人共享公交车上安静寻常的片刻。两人的服装、外貌与唯一可见的座位在两段中保持一致。",
+        "camera": "过道方向固定的中景双人镜头，两张脸都清晰可读，蓝色座垫可见。保持动作轴线同一侧。",
+        "performance": "细小的眼神移动、放松的肩线与自然呼吸。男子微微抬眼；女子听着，不做夸张反应。手机一直在她左手里。",
+        "soundscape": "公交车低沉的发动机声与轻微路噪，底下是清楚、不急的对白。无其他人声。",
+        "music": "无配乐。"
+      },
+      "id": "conversation",
+      "duration": 8,
+      "depends_on": [],
+      "transition": {
+        "kind": "new_scene",
+        "reason": "故事开场时女子站在坐着的男子旁边，尚未发生让座。"
+      },
+      "dialogue": [
+        {
+          "line_id": "line-1",
+          "text": "你好，站累了吧，这个位置给你。",
+          "start": 0.7,
+          "end": 5.0,
+          "estimated_seconds": 4.0,
+          "channel": "diegetic",
+          "voice_id": "man-voice",
+          "delivery": "安静自然，回应前有一小段听的空隙"
+        },
+        {
+          "line_id": "line-2",
+          "text": "谢谢。",
+          "start": 5.4,
+          "end": 6.4,
+          "estimated_seconds": 0.6,
+          "channel": "diegetic",
+          "voice_id": "woman-voice",
+          "delivery": "轻而自然，礼貌简短，接得稍慢"
+        }
+      ]
+    },
+    {
+      "scene_id": "bus",
+      "mode": "Ref2VA",
+      "characters": [
+        "man",
+        "woman"
+      ],
+      "references": [
+        {
+          "asset_id": "man-portrait",
+          "role": "identity"
+        },
+        {
+          "asset_id": "woman-portrait",
+          "role": "identity"
+        }
+      ],
+      "entry_state": {
+        "characters": {
+          "man": {
+            "posture": "seated",
+            "position": "靠右窗的蓝色座位上",
+            "seat": "blue-seat",
+            "holds": []
+          },
+          "woman": {
+            "posture": "standing",
+            "position": "坐着的男子左侧紧邻的过道上",
+            "seat": null,
+            "holds": [
+              "phone"
+            ]
+          }
+        },
+        "seats": {
+          "blue-seat": "man"
+        },
+        "props": {
+          "phone": "woman"
+        }
+      },
+      "exit_state": {
+        "characters": {
+          "man": {
+            "posture": "standing",
+            "position": "蓝色座位右侧的过道上，已完全让开座垫",
+            "seat": null,
+            "holds": []
+          },
+          "woman": {
+            "posture": "seated",
+            "position": "靠右窗的蓝色座位上",
+            "seat": "blue-seat",
+            "holds": [
+              "phone"
+            ]
+          }
+        },
+        "seats": {
+          "blue-seat": "woman"
+        },
+        "props": {
+          "phone": "woman"
+        }
+      },
+      "events": [
+        {
+          "at": 1.5,
+          "kind": "stand_and_clear_seat",
+          "reason": "男子从蓝色座位上完全站起，向右侧让开一步，座垫随之空出。女子仍站在座位左侧，手机在她左手。",
+          "changes": [
+            {
+              "path": "characters.man.posture",
+              "from": "seated",
+              "to": "standing"
+            },
+            {
+              "path": "characters.man.position",
+              "from": "靠右窗的蓝色座位上",
+              "to": "蓝色座位右侧的过道上，已完全让开座垫"
+            },
+            {
+              "path": "characters.man.seat",
+              "from": "blue-seat",
+              "to": null
+            },
+            {
+              "path": "seats.blue-seat",
+              "from": "man",
+              "to": null
+            }
+          ]
+        },
+        {
+          "at": 4.0,
+          "kind": "sit_after_seat_is_clear",
+          "reason": "男子让开座垫之后，女子转身在同一个蓝色座位上坐下。男子仍站在座位右侧。她的手机一直在左手。",
+          "changes": [
+            {
+              "path": "characters.woman.posture",
+              "from": "standing",
+              "to": "seated"
+            },
+            {
+              "path": "characters.woman.position",
+              "from": "坐着的男子左侧紧邻的过道上",
+              "to": "靠右窗的蓝色座位上"
+            },
+            {
+              "path": "characters.woman.seat",
+              "from": null,
+              "to": "blue-seat"
+            },
+            {
+              "path": "seats.blue-seat",
+              "from": null,
+              "to": "woman"
+            }
+          ]
+        }
+      ],
+      "visible_instances": [
+        {
+          "instance_id": "physical-man",
+          "character_id": "man",
+          "representation": "physical"
+        },
+        {
+          "instance_id": "physical-woman",
+          "character_id": "woman",
+          "representation": "physical"
+        }
+      ],
+      "occupancy_required": true,
+      "prompt": {
+        "visual": "两位成年人共享公交车上安静寻常的片刻。两人的服装、外貌与唯一可见的座位在两段中保持一致。",
+        "camera": "切点之后，从过道同一侧固定的中景双人镜头。整个让座过程中两个人和那一张蓝色座位都留在画面内。",
+        "performance": "男子站起，侧让一小步等待；座垫空出之后女子才转身坐下。手机始终在她左手。无新台词。",
+        "soundscape": "同样的公交车低沉发动机声与路噪，加入细微衣物摩擦与落座接触声。无说话声，无其他人声。",
+        "music": "无配乐。"
+      },
+      "id": "seat-transfer",
+      "duration": 6,
+      "depends_on": [
+        "conversation"
+      ],
+      "transition": {
+        "kind": "cut",
+        "reason": "两句台词都说完之后才切。切之前先保留上一段的退出状态。"
+      },
+      "dialogue": []
+    }
+  ],
+  "outputs": []
+}

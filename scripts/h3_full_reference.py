@@ -1,0 +1,601 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""MiniMax H3 Ref2VA six-field, complete assets, one-file exporter.
+
+Reference placeholders still require real images/audio at execution time.
+"""
+from __future__ import annotations
+
+import argparse
+import copy
+import json
+import re
+import sys
+from pathlib import Path
+
+import canvas_assets as support
+from asset_prompt_frame import character_prompt, character_fields, character_negative, appearance_priority, scene_prompt, SCENE_NEGATIVE
+
+ASSET_REF = re.compile(support.ASSET_REF_TOKEN)
+S_LABEL = re.compile(r'\(S\d+\)')
+NON_HUMAN = ('系统', '播报', 'system', '规则播报')
+SIX_FIELDS = ('subject_definitions', 'summary', 'retention_analysis',
+              'detailed_description', 'overall_soundscape', 'non_diegetic_music')
+FIELD_HEADER = re.compile(r'^([a-z][a-z_]*)[:：][^\S\n]*', re.M)
+
+
+def _spoken_speakers(project: dict) -> set[str]:
+    source = {record['id']: record for record in project.get('source_lines', [])}
+    speakers = set()
+    for segment in project.get('segments', []):
+        for entry in segment.get('dialogue', []):
+            if entry.get('channel') == 'on_screen_text':
+                continue
+            speaker = entry.get('speaker_id') or source.get(entry.get('line_id'), {}).get('speaker_id')
+            if speaker:
+                speakers.add(speaker)
+    return speakers
+
+
+def _clean_scene_prompt(value: str) -> str:
+    return scene_prompt(value)
+
+
+def _voice_prompt(character: dict, audition: str = '') -> str:
+    name = character.get('name') or character['id']
+    voice = str(character.get('voice_description') or '').strip()
+    if not voice:
+        voice = '自然普通话中声区，咬字清楚，音色稳定可辨识。'
+    return (f'独立声音资产；声音主人：{name}。核心声音身份（不可随意改变）：{voice}'
+            '以干净单人干声从零建立固定声纹，年龄感与声线不得成熟化或幼态化；'
+            '语速、停顿及情绪按具体镜头演绎，情绪表演不得改变基础声纹；现场对白与内心声使用同一身份，'
+            '画外/内心声不得生成现场口型。无配乐、环境音、混响或设备滤波。'
+            f'初始试听文本：『{audition or "你好，我已经准备好了。"}』。试听内容只用于建立与试听声音身份，不得自动添加进剧情对白。真实音频未提供时标为待生成/待绑定。')
+
+
+def prepare_project(project: dict) -> dict:
+    """为当前项目的*实际声音主人及场景*补资产卡；不改变故事段落/台词。"""
+    data = copy.deepcopy(project)
+    data.setdefault('settings', {})
+    settings = data['settings']
+    if settings.get('video_model') not in (None, '', 'MiniMax H3'):
+        raise ValueError('video_model 必须为 MiniMax H3；不静默切换用户的视频模型')
+    settings['video_model'] = 'MiniMax H3'
+    supported = settings.get('supported_modes')
+    if supported not in (None, [], ['Ref2VA']):
+        raise ValueError('supported_modes 必须为 ["Ref2VA"]')
+    settings['supported_modes'] = ['Ref2VA']
+    if settings.get('speaker_scope') not in (None, '', 'project'):
+        raise ValueError('speaker_scope 必须为 project，全项目沿用同一声音身份')
+    settings['speaker_scope'] = 'project'
+    for segment in data.get('segments', []):
+        if segment.get('mode') not in (None, '', 'Ref2VA'):
+            raise ValueError('分镜 mode 必须为 Ref2VA')
+        segment['mode'] = 'Ref2VA'
+    # Do not set image_model here: KREA2 prompt template and selected generation model differ.
+    assets = data.setdefault('assets', [])
+    by_id = {record['id']: record for record in assets}
+    characters = {record['id']: record for record in data.get('characters', [])}
+    scenes = {record['id']: record for record in data.get('scenes', [])}
+
+    # Explicit authored prompts are the single source of truth, regardless of length.
+    # Only cards with no prompt receive a new prompt from the reusable attribute frame.
+    for record in assets:
+        role = record.get('role')
+        if role == 'identity' and record.get('character_id') in characters:
+            if record.get('status') == 'accepted' or str(record.get('prompt') or '').strip():
+                continue
+            owner = characters[record['character_id']]
+            style = settings.get('style_words') or settings.get('visual_style') or ''
+            record['asset_profile'] = character_fields(
+                {**owner, 'asset_profile': record.get('asset_profile') or owner.get('asset_profile') or {}},
+                existing_description=owner.get('description') or record.get('description') or '',
+                visual_style=style, appearance_tier=appearance_priority(owner, settings))
+            record['prompt'] = character_prompt(
+                {**owner, 'asset_profile': record['asset_profile']},
+                visual_style=style, appearance_tier=appearance_priority(owner, settings))
+            record.setdefault('negative', character_negative(owner))
+        elif role == 'space' and record.get('status') != 'accepted':
+            if not str(record.get('prompt') or '').strip():
+                raw_scene = record.get('description') or scenes.get(record.get('scene_id'), {}).get('description') or ''
+                record['prompt'] = _clean_scene_prompt(raw_scene)
+                # Avoid inventing architectural details not present in the script.
+                # Real per-field scene data may also be supplied via scene.asset_profile.
+                if not record.get('asset_profile'):
+                    scene_data = scenes.get(record.get('scene_id'), {})
+                    record['asset_profile'] = scene_data.get('asset_profile') or {
+                        '类型': '场景资产',
+                        '风格': settings.get('style_words') or settings.get('visual_style') or '符合项目既定风格',
+                        '空间布局': str(raw_scene or '真实可信的已登记场景，按原项目空间资料执行').strip(),
+                        '画面约束': '无人空镜，单张场景参考，不放置人物',
+                        '负面约束': SCENE_NEGATIVE,
+                    }
+            record.setdefault('negative', SCENE_NEGATIVE)
+
+    # Complete only missing scene cards, never override confirmed reference media.
+    used_scene_ids = {segment.get('scene_id') for segment in data.get('segments', []) if segment.get('scene_id')}
+    for sid in sorted(used_scene_ids):
+        if sid not in scenes:
+            continue  # Project validation reports unknown scene; don't invent a replacement.
+        existing = [record for record in assets if record.get('scene_id') == sid and record.get('role') == 'space']
+        if not existing:
+            scene = scenes[sid]
+            aid = 'auto-scene-' + sid
+            if aid in by_id:
+                raise ValueError('自动场景资产ID冲突：' + aid)
+            record = {'id': aid, 'kind': 'image', 'role': 'space', 'status': 'planned',
+                      'scene_id': sid, 'name': str(scene.get('name') or sid),
+                      'prompt': _clean_scene_prompt(scene.get('description')),
+                      'asset_profile': scene.get('asset_profile') or {
+                          '类型': '场景资产',
+                          '风格': settings.get('style_words') or settings.get('visual_style') or '符合项目既定风格',
+                          '空间布局': str(scene.get('description') or '真实可信的已登记场景').strip(),
+                          '画面约束': '无人空镜，单张场景参考，不放置人物',
+                          '负面约束': SCENE_NEGATIVE,
+                      },
+                      'negative': SCENE_NEGATIVE,
+                      'depends_on': []}
+            assets.append(record)
+            by_id[aid] = record
+
+    # If user provided no character identity art, synthesize a clearly distinguishable design
+    # ONLY for a visible character. Never create faces for invisible system narrators.
+    visible = []
+    for segment in data.get('segments', []):
+        instances = segment.get('visible_instances', [])
+        if instances:
+            for entry in instances:
+                if entry.get('representation') in ('physical', 'phone_image', 'memory'):
+                    cid = entry.get('character_id')
+                    if cid and cid not in visible:
+                        visible.append(cid)
+        else:
+            for cid in support._physical_people(segment):
+                if cid not in visible:
+                    visible.append(cid)
+    for cid in visible:
+        if cid not in characters or any(record.get('role') == 'identity' and record.get('character_id') == cid for record in assets):
+            continue
+        person = characters[cid]
+        if any(word in str(person.get('name') or '').lower() for word in NON_HUMAN):
+            continue
+        aid = 'auto-character-' + cid
+        if aid in by_id:
+            raise ValueError('自动人物资产ID冲突：' + aid)
+        record = {
+            'id': aid, 'kind': 'image', 'role': 'identity', 'character_id': cid,
+            'status': 'planned', 'name': str(person.get('name') or cid),
+            'asset_profile': character_fields(
+                person, visual_style=settings.get('style_words') or
+                settings.get('visual_style') or '',
+                appearance_tier=appearance_priority(person, settings)),
+            'negative': character_negative(person),
+            'depends_on': [],
+        }
+        record['prompt'] = character_prompt(
+            {**person, 'asset_profile': record['asset_profile']},
+            visual_style=settings.get('style_words') or settings.get('visual_style') or '',
+            appearance_tier=appearance_priority(person, settings))
+        assets.append(record)
+        by_id[aid] = record
+
+    # Every audible speaker receives an actual VOICE CARD (not an image masquerading as audio).
+    first_spoken = {}
+    original_source_lines = {item['id']: item for item in data.get('source_lines', [])}
+    for segment in data.get('segments', []):
+        for entry in segment.get('dialogue', []):
+            if entry.get('channel') == 'on_screen_text':
+                continue
+            source_line = original_source_lines.get(entry.get('line_id'), {})
+            cid = entry.get('speaker_id') or source_line.get('speaker_id')
+            wording = str(entry.get('text') or source_line.get('text') or '').strip()
+            if cid and wording and cid not in first_spoken:
+                first_spoken[cid] = wording[:70]
+    for cid in sorted(_spoken_speakers(data)):
+        if cid not in characters:
+            continue  # Existing source/schema check will report orphaned speaker.
+        if any(record.get('role') == 'voice' and record.get('character_id') == cid for record in assets):
+            continue
+        person = characters[cid]
+        aid = person.get('voice_id') or 'auto-voice-' + cid
+        if aid in by_id:
+            raise ValueError('声音ID与已有资产发生冲突，请明确声音资产引用：' + aid)
+        name = str(person.get('name') or cid)
+        record = {'id': aid, 'kind': 'audio', 'role': 'voice', 'status': 'planned',
+                  'character_id': cid, 'name': name + '_声音参考',
+                  'prompt': _voice_prompt(person, first_spoken.get(cid, '')),
+                  'asset_profile': person.get('voice_profile') or {
+                      '声音身份': '项目统一S编号',
+                      '对应人物': name,
+                      '声音年龄': '符合该声音主人的实际年龄与声区阶段',
+                      '语言': '标准自然普通话',
+                      '核心声音身份': str(person.get('voice_description') or '自然普通话，中声区，清楚且可辨识的稳定音色').strip(),
+                      '发声与语言习惯': '节奏与情绪按原有镜头表演，不改变基础声纹',
+                      '角色情绪表达边界': '情绪变化属于表演变化，不得改变基础声纹',
+                      '声音一致性约束': '所有现场对白、内心声与画外声使用同一声音身份，禁止声纹漂移',
+                      '初始参考音频生成要求': '单人纯人声干声，无配乐、环境音、混响和设备滤波；不添加额外对白',
+                      '初始试听文本': str(first_spoken.get(cid) or '你好，我已经准备好了。')+'（仅试听，不新增剧情台词）',
+                  },
+                  'depends_on': []}
+        assets.append(record)
+        by_id[aid] = record
+    return data
+
+
+def _get_references(project: dict, segment: dict) -> list[dict]:
+    """Apply exact segment references; augment only uniquely identified required inputs."""
+    by_id = {record['id']: record for record in project.get('assets', [])}
+    characters = {record['id']: record for record in project.get('characters', [])}
+    source = {record['id']: record for record in project.get('source_lines', [])}
+    refs = []
+    used = set()
+
+    def add(ident):
+        if ident not in by_id:
+            raise ValueError('引用资产不存在：%s（段 %s）' % (ident, segment.get('id')))
+        if ident not in used:
+            refs.append(by_id[ident])
+            used.add(ident)
+
+    for item in segment.get('references', []):
+        if item.get('asset_id'):
+            add(item['asset_id'])
+
+    scene_id = segment.get('scene_id')
+    if scene_id and not any(item.get('role') == 'space' and item.get('scene_id') == scene_id for item in refs):
+        matches = [item for item in project.get('assets', []) if item.get('role') == 'space'
+                   and item.get('scene_id') == scene_id]
+        if len(matches) == 1:
+            add(matches[0]['id'])
+        elif len(matches) > 1:
+            raise ValueError('场景 %s 存在多张参考图，段 %s 须在 references 中选择视角，避免错绑' %
+                             (scene_id, segment.get('id')))
+
+    instances = segment.get('visible_instances', [])
+    visual_ids = ([item.get('character_id') for item in instances
+                   if item.get('representation') in ('physical', 'phone_image', 'memory')]
+                  if instances else list(support._physical_people(segment)))
+    for cid in dict.fromkeys(visual_ids):
+        if not cid or cid not in characters:
+            continue
+        if any(item.get('role') == 'identity' and item.get('character_id') == cid for item in refs):
+            continue
+        choices = [item for item in project.get('assets', [])
+                   if item.get('role') == 'identity' and item.get('character_id') == cid]
+        if len(choices) == 1:
+            add(choices[0]['id'])
+        elif len(choices) > 1:
+            raise ValueError('人物 %s 有多套形象；段 %s 必须明确选择对应造型图，禁止猜脸' %
+                             (characters[cid].get('name') or cid, segment.get('id')))
+
+    for entry in segment.get('dialogue', []):
+        if entry.get('channel') == 'on_screen_text':
+            continue
+        cid = entry.get('speaker_id') or source.get(entry.get('line_id'), {}).get('speaker_id')
+        if not cid:
+            continue
+        if any(item.get('role') == 'voice' and item.get('character_id') == cid for item in refs):
+            continue
+        choices = [item for item in project.get('assets', [])
+                   if item.get('role') == 'voice' and item.get('character_id') == cid]
+        preferred = characters.get(cid, {}).get('voice_id')
+        selected = next((item for item in choices if item['id'] == preferred), None)
+        if not selected and len(choices) == 1:
+            selected = choices[0]
+        if selected:
+            add(selected['id'])
+        else:
+            raise ValueError('段 %s 发声者 %s 没有唯一的声音资产，禁止仅写S编号' %
+                             (segment.get('id'), cid))
+    return refs
+
+
+def _line_for_dialogue(project: dict, entry: dict) -> str:
+    source = {record['id']: record for record in project.get('source_lines', [])}
+    return str(entry.get('text') or source.get(entry.get('line_id'), {}).get('text') or '')
+
+
+def _safe_prompt_text(text: str) -> str:
+    # Preserve approved text as is. No summarization, word substitutions or approximate quotes.
+    return str(text or '').strip()
+
+
+def _music_text(value: str) -> str:
+    """Use N/A for absent music while preserving an authored music description."""
+    text = _safe_prompt_text(value)
+    normalized = ' '.join(text.casefold().split()).rstrip(' .。!！;；')
+    absent = {'', 'n/a', 'none', 'no music', 'no bgm', 'no background music',
+              'no non-diegetic music', 'no non diegetic music', 'silence',
+              '无', '无配乐', '无背景音乐', '无bgm', '不加配乐', '不添加配乐',
+              '不要背景音乐', '不需要配乐'}
+    return 'N/A' if normalized in absent else text
+
+
+def _entry_to_text(project: dict, segment: dict, refs: list[dict], export: dict, index: int) -> str:
+    visuals = [item for item in refs if item.get('role') != 'voice' and item.get('kind') != 'audio']
+    images = [item for item in visuals if item.get('kind') != 'video']
+    videos = [item for item in visuals if item.get('kind') == 'video']
+    audio = [item for item in refs if item.get('role') == 'voice' or item.get('kind') == 'audio']
+    if not visuals and not audio:
+        raise ValueError('段 %s 无实际可引用素材；请补齐真实的人物、场景或声音参考，不能虚构 <Picture>/<Audio> 槽位' % segment.get('id'))
+    p_labels = {item['id']: 'Picture %d' % (i + 1) for i, item in enumerate(images)}
+    v_labels = {item['id']: 'Video %d' % (i + 1) for i, item in enumerate(videos)}
+    visual_labels = {**p_labels, **v_labels}
+    s_labels = {item['id']: 'Subject %d' % (i + 1) for i, item in enumerate(visuals)}
+    a_labels = {item['id']: 'Audio %d' % (i + 1) for i, item in enumerate(audio)}
+    numbers = export['asset_numbering']
+    names = export['asset_names']
+    speakers = export['speaker_numbering']
+    characters = {c['id']: c for c in project.get('characters', [])}
+    scene_lookup = {s['id']: s for s in project.get('scenes', [])}
+
+    def disp(aid: str) -> str:
+        return support.display_asset_name(numbers[aid], names.get(aid, aid))
+
+    # <Picture N> 是本段局部槽位，不等于全局资产名；两者不一致时显式写出映射行，
+    # 避免后续改稿时误读（<Picture 1> 未必对应第一个资产）。
+    lines = ['【第%d段｜%s秒】' % (index, support._seconds_text(segment['duration'])),
+             '引用资产：%s' % '；'.join('@' + disp(item['id']) for item in refs)]
+    if images:
+        lines.append('本段映射：%s' % '；'.join(
+            '<%s> = %s' % (p_labels[item['id']], disp(item['id'])) for item in images))
+    lines.append('subject_definitions:')
+    for item in visuals:
+        aid = item['id']
+        person = characters.get(item.get('character_id'))
+        scene = scene_lookup.get(item.get('scene_id'))
+        subject, picture = s_labels[aid], visual_labels[aid]
+        name = names[aid]
+        if item.get('role') == 'identity':
+            noun = '出镜身份「%s」' % (person.get('name') if person else name)
+            meaning = '脸部结构、符合年龄的体态比例、发型与已确认服装'
+        elif item.get('role') == 'space':
+            noun = '视觉环境「%s」' % (scene.get('name') if scene else name)
+            meaning = '原有建筑布局、陈设道具、材质、光照方向与空间关系'
+        elif item.get('role') == 'style':
+            noun = '共享视觉风格参考「%s」' % name
+            meaning = '已确认的渲染质感、色板与材质水平，不改变剧情事实'
+        elif item.get('role') in ('first_frame', 'last_frame', 'continuity'):
+            frame_word = {'first_frame': '首帧', 'last_frame': '尾帧', 'continuity': '连续性'}[item['role']]
+            noun = '%s画面参考「%s」' % (frame_word, name)
+            meaning = '已确立的构图、视觉连续性与实体物件'
+        else:
+            noun = '被引用的视觉资产「%s」' % name
+            meaning = '其既定且可见的外观'
+        lines.append('<%s> 引自 <%s>，是%s（项目 %s），须保留%s。' %
+                     (subject, picture, noun, disp(aid), meaning))
+
+    for item in audio:
+        aid = item['id']
+        owner = item.get('character_id')
+        person = characters.get(owner)
+        corresponding = next((s_labels[v['id']] for v in visuals if v.get('character_id') == owner), None)
+        who = (('<%s>' % corresponding) if corresponding else
+               ((person.get('name') or owner) if person else names[aid]))
+        speaker = speakers.get(owner)
+        if not speaker:
+            raise ValueError('声音 %s 没有全局稳定 S 标签' % aid)
+        lines.append('<%s> 是 %s（%s）的音色参考，项目 %s；只参考稳定音色，不复制试听词句。' %
+                     (a_labels[aid], who, speaker, disp(aid)))
+
+    subject_list = '、'.join('<%s>' % s_labels[item['id']] for item in visuals)
+    audio_list = '、'.join('<%s>' % a_labels[item['id']] for item in audio)
+    mode = 'reference generation + audio reference' if audio else 'reference generation'
+    lines.extend(['summary:', '[%s] 本段成片，使用 %s%s；沿用原有叙事节奏与信息渠道。' %
+                  (mode, subject_list or '原有构图',
+                   ('，人声稳定音色取自 ' + audio_list) if audio else ''),
+                  'retention_analysis:'])
+
+    for item in visuals:
+        subject = s_labels[item['id']]
+        lines.append('<%s>（出现在 [Shot 1]）: fully_preserved - 保留引用的%s；只按本镜需要变化动作、视角或表情。' %
+                     (subject, '人物身份与服装' if item.get('role') == 'identity' else '场景设计与空间锚点'))
+    for item in audio:
+        lines.append('<%s>: reference - 只保留声音身份与发声方式，不带入无关试听语句及其原有环境声。' % a_labels[item['id']])
+
+    lines.append('detailed_description:')
+    settings = project.get('settings', {})
+    style = settings.get('style_words') or settings.get('visual_style') or '项目已确认的视觉风格'
+    lines.append('[Shot 1] 视觉风格：%s。保持符合年龄的角色体态与既定光照，动作中按以下方式使用精确视觉参考：' % style)
+    for item in visuals:
+        sub = s_labels[item['id']]
+        pic = visual_labels[item['id']]
+        if item.get('role') == 'identity':
+            lines.append('保持 <%s> 与 <%s> 一致，包括原有脸型几何、比例与服装；只在原构图实际出现的范围内呈现该主体。' % (sub, pic))
+        elif item.get('role') == 'space':
+            lines.append('动作发生在 <%s> 中，空间布局、家具几何与光照与 <%s> 一致；源场景参考为无人空镜，但本镜可以有剧本人物。' % (sub, pic))
+        else:
+            lines.append('将 <%s> 作为来自 <%s> 的%s参考使用，保留其既定职责，不新造剧情元素。' %
+                         (sub, pic, item.get('role') or '视觉'))
+
+    description = support._segment_description(project, segment)
+    if not description:
+        raise ValueError('段 %s 缺少可见镜头正文' % segment.get('id'))
+    lines.append(_safe_prompt_text(description))
+
+    source = {record['id']: record for record in project.get('source_lines', [])}
+    for entry in segment.get('dialogue', []):
+        if entry.get('channel') == 'on_screen_text':
+            continue
+        who = entry.get('speaker_id') or source.get(entry.get('line_id'), {}).get('speaker_id')
+        if not who or who not in speakers:
+            raise ValueError('台词缺少声音主人：段 %s' % segment.get('id'))
+        sn = speakers[who]
+        text = _line_for_dialogue(project, entry)
+        if not text:
+            continue
+        voice_asset = next((item for item in audio if item.get('character_id') == who), None)
+        if not voice_asset:
+            raise ValueError('段 %s 的台词没有引用对应声音资产：%s' % (segment.get('id'), who))
+        visual = next((item for item in visuals if item.get('character_id') == who), None)
+        subject = ('<%s> ' % s_labels[visual['id']]) if visual else ''
+        acoustic = '<%s>' % a_labels[voice_asset['id']]
+        language = source.get(entry.get('line_id'), {}).get('language') or 'Chinese'
+        ch = entry.get('channel') or 'diegetic'
+        if ch == 'inner_voice':
+            lead = '作为内心声，%s(%s) 使用 %s 的稳定音色，双唇保持闭合，不做口型：' % (subject, sn, acoustic)
+        elif ch == 'voiceover':
+            lead = '画外，%s(%s) 以 %s 的稳定音色说话，画面内看不到发声的嘴：' % (subject, sn, acoustic)
+        else:
+            lead = '%s(%s) 现场开口，使用 %s 的稳定音色并配合自然口型：' % (subject, sn, acoustic)
+        delivery = str(entry.get('delivery') or '').strip()
+        # 演绎说明并进同一句，避免出现“…口型： 演绎：”这类叠冒号。
+        base = lead.rstrip('，。：')
+        lead = (base + '，演绎：' + delivery + '。') if delivery else (base + '。')
+        # Exact dialogue bytes are preserved, and all dialogue appears only inside <d>.
+        lines.append(lead + ' (%s) says: <d>[%s] %s</d>' %
+                     (sn, language, text))
+
+    used_voices = {entry.get('speaker_id') or source.get(entry.get('line_id'), {}).get('speaker_id')
+                   for entry in segment.get('dialogue', []) if entry.get('channel') != 'on_screen_text'}
+    for item in audio:
+        if item.get('character_id') not in used_voices:
+            lines.append('若剧本动作中的非语言声音使用 <%s>，只参考其既定声音质感；不生成台词，也不播放试听文本。'
+                         % a_labels[item['id']])
+
+    soundscape = (segment.get('prompt') or {}).get('soundscape') or 'N/A'
+    music = _music_text((segment.get('prompt') or {}).get('music'))
+    lines.append('overall_soundscape: %s' % _safe_prompt_text(soundscape))
+    lines.append('non_diegetic_music: %s' % _safe_prompt_text(music))
+    lines.append('')
+    return '\n'.join(lines)
+
+
+def render_full(project: dict, export: dict) -> str:
+    warnings = []
+    assets = support._asset_block(project, export, warnings)
+    header = [
+        '【项目】%s' % (project.get('name') or project.get('project_id') or 'H3完整项目'),
+        '【视频模型】MiniMax H3',
+        '【视频画幅】%s（在实际视频生成入口设置）' % (project.get('settings', {}).get('aspect_ratio') or '按项目配置'),
+        '【导出模式】H3 Ref2VA full-reference（六字段中文正文，逐段显式 Picture/Subject/Audio）；资产显示名（编号_主体_区别）为全局标识，H3槽位每段重排。',
+        '【交付】单份完整文本，不自动分批，不改变原文／台词／时长；声音资产为参考提示词时须先生成并绑定真实音频。',
+        '【重要】未连接实际 eggs 导入器或真实媒体前，不能宣称六字段已在接收端解析并自动绑定。',
+        '',
+    ]
+    body = []
+    for i, segment in enumerate(project.get('segments', []), 1):
+        refs = _get_references(project, segment)
+        body.append(_entry_to_text(project, segment, refs, export, i))
+    return '\n'.join(header + assets + ['# 二、分镜脚本', ''] + body).rstrip() + '\n'
+
+
+def parse_six_fields(block: str, index: int) -> dict[str, str]:
+    """Read the six ordered, nonempty H3 fields of one segment."""
+    headings = list(FIELD_HEADER.finditer(block))
+    if tuple(match[1] for match in headings) != SIX_FIELDS:
+        raise ValueError('第 %s 段必须依次包含六个唯一H3字段：%s' % (index, '、'.join(SIX_FIELDS)))
+    fields = {}
+    for i, match in enumerate(headings):
+        value = block[match.end():headings[i + 1].start() if i + 1 < len(headings) else len(block)].strip()
+        if not value:
+            raise ValueError('第 %s 段H3字段 %s 必须有内容' % (index, match[1]))
+        fields[match[1]] = value
+    return fields
+
+
+def structural_check(text: str, project: dict, export: dict) -> tuple[int, int]:
+    """Minimal deterministic check during export; NOT repeated model QA or semantic approval."""
+    heading = list(support.HEAD.finditer(text))
+    segments = project.get('segments', [])
+    if len(heading) != len(segments):
+        raise ValueError('分镜段数不完整：原项目 %s，输出 %s' % (len(segments), len(heading)))
+    expected_names = {}
+    for item in project.get('assets', []):
+        ident = item['id']
+        expected_names[ident] = support.display_asset_name(
+            export['asset_numbering'][ident], export['asset_names'].get(ident, ident))
+    known = set(expected_names.values())
+    cards = [m.group(1) for m in support.ASSET_TITLE.finditer(text)]
+    expected_cards = set(known)
+    if len(cards) != len(set(cards)) or set(cards) != expected_cards:
+        raise ValueError('资产卡名称必须与项目登记资产完整且唯一对应')
+    for index, (head, segment) in enumerate(zip(heading, segments), 1):
+        if int(head[1]) != index:
+            raise ValueError('段号不连续：第 %s 段' % index)
+        if float(head[2]) != float(segment['duration']):
+            raise ValueError('分镜时长与原项目不一致：第 %s 段' % index)
+        block = text[head.end(): heading[index].start() if index < len(heading) else len(text)]
+        matches = list(support.REFERENCE.finditer(block))
+        if len(matches) != 1:
+            raise ValueError('第 %s 段缺少唯一“引用资产”行' % index)
+        ids = [m.group(1) for m in ASSET_REF.finditer(matches[0][1])]
+        if not ids or any(ident not in known for ident in ids) or len(ids) != len(set(ids)):
+            raise ValueError('第 %s 段引用了不存在或重复的资产名' % index)
+        expected_refs = [expected_names[item['id']] for item in _get_references(project, segment)]
+        if ids != expected_refs:
+            raise ValueError('第 %s 段引用资产与项目登记引用或顺序不一致' % index)
+        fields = parse_six_fields(block, index)
+        # Each declared visual/audio reference must be used again within detailed_description.
+        detail = fields['detailed_description']
+        declared_subjects = set(re.findall(r'<Subject \d+>', fields['subject_definitions']))
+        declared_pictures = set(re.findall(r'<Picture \d+>', fields['subject_definitions']))
+        declared_audio = set(re.findall(r'<Audio \d+>', fields['subject_definitions']))
+        declared_video = set(re.findall(r'<Video \d+>', fields['subject_definitions']))
+        declared = declared_subjects | declared_pictures | declared_audio | declared_video
+        if not declared:
+            raise ValueError('第 %s 段必须定义全参考素材' % index)
+        for token in declared:
+            if token not in detail:
+                raise ValueError('第 %s 段在H3正文没有实际调用 %s' % (index, token))
+        used = set(re.findall(r'<(?:Subject|Picture|Audio|Video) \d+>', detail))
+        if used != declared:
+            raise ValueError('第 %s 段H3正文素材调用必须与 subject_definitions 一致' % index)
+        original_dialogue = [_line_for_dialogue(project, x) for x in segment.get('dialogue', [])
+                             if x.get('channel') != 'on_screen_text']
+        generated_dialogue = [match.strip() for match in support.SPOKEN.findall(detail)]
+        if generated_dialogue != original_dialogue:
+            raise ValueError('第 %s 段对白原句或顺序发生变化' % index)
+        # 画内文字硬规则：必须用英文直双引号逐字包裹原文（不翻译、不改标点）。
+        # 注意：不得复用外层参数名 text，避免遮蔽函数入参的正文。
+        lines_by_id = {x['id']: x for x in project.get('source_lines', [])}
+        for entry in segment.get('dialogue', []):
+            if entry.get('channel') != 'on_screen_text':
+                continue
+            screen_text = entry.get('text') or lines_by_id.get(entry.get('line_id'), {}).get('text', '')
+            if screen_text and ('"%s"' % screen_text) not in detail:
+                raise ValueError('第 %s 段画内文字未用英文直双引号逐字包裹："%s"' % (index, screen_text))
+    return len(heading), len(cards)
+
+
+def main(argv=None) -> int:
+    parser = argparse.ArgumentParser(description='MiniMax H3逐段全参考 + 单文件资产导入文本导出')
+    sub = parser.add_subparsers(dest='command', required=True)
+    ex = sub.add_parser('export', help='生成包含全部资产卡与六字段分镜的完整TXT')
+    ex.add_argument('project', help='已确认剧情/分镜对应项目 JSON')
+    ex.add_argument('-o', '--out', required=True, help='TXT完整输出路径（不得覆盖输入项目）')
+    args = parser.parse_args(argv)
+    try:
+        source = Path(args.project).resolve()
+        target = Path(args.out).resolve()
+        if source == target or support.sidecar_path(source).resolve() == target:
+            raise ValueError('禁止覆盖输入项目或编号侧车')
+        original = json.loads(source.read_text(encoding='utf-8-sig'))
+        project = prepare_project(original)
+        export = support.build_numbering(project, support.load_numbering(source))
+        issues = support._export_data_issues(project, export)
+        errors = [x for x in issues if x['severity'] == 'error']
+        if errors:
+            raise ValueError('项目结构错误：' + '；'.join(x['message'] for x in errors[:5]))
+        text = render_full(project, export)
+        count, asset_count = structural_check(text, project, export)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        # Do not overwrite source assets including registered local media.
+        for record in project.get('assets', []):
+            path = record.get('path')
+            if path:
+                resolved = (Path(path) if Path(path).is_absolute() else source.parent / path).resolve()
+                if target == resolved:
+                    raise ValueError('导出输出与已登记素材文件冲突')
+        target.write_text(text, encoding='utf-8-sig')
+        support.save_numbering(source, export)
+        print('已写出：%s | %d 段 | %d 张资产卡 | %d 字符；未实际生成/绑定媒体或验证接收端。' %
+              (target, count, asset_count, len(text)))
+        return 0
+    except (OSError, ValueError, TypeError, AttributeError, KeyError, OverflowError) as err:
+        print('导出失败：%s' % err, file=sys.stderr)
+        return 1
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())

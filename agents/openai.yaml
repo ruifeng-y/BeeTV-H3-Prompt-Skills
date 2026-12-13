@@ -1,0 +1,4 @@
+interface:
+  display_name: "H3 视频创作工作室"
+  short_description: "小说改编、分段资产卡与H3六字段全参考分镜（正文中文），完整单文件交付"
+  default_prompt: "请使用 $h3-video-studio-zh，将我提供的故事写成可表演中文剧本，按固定资产卡框架和MiniMax H3六字段全参考格式交付完整制作稿，六个字段正文全部用中文书写。"

@@ -1,0 +1,20 @@
+{
+  "asset_numbering": {
+    "man-portrait": "C1",
+    "woman-portrait": "C2",
+    "auto-scene-bus": "SC1",
+    "man-voice": "V1",
+    "woman-voice": "V2"
+  },
+  "speaker_numbering": {
+    "man": "S1",
+    "woman": "S2"
+  },
+  "asset_names": {
+    "auto-scene-bus": "公交车_靠窗座位",
+    "man-voice": "让座男子_声音参考",
+    "woman-voice": "乘车女子_声音参考",
+    "man-portrait": "让座男子",
+    "woman-portrait": "乘车女子"
+  }
+}

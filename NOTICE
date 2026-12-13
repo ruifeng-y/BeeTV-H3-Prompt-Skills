@@ -1,0 +1,22 @@
+MiniMax H3 is licensed under the MiniMax H3 Community License Agreement,
+Copyright © 2026 MiniMax. All Rights Reserved.
+
+This skill includes a full-reference prompt-writing guide adapted from
+MiniMax H3 materials. See references/sources.md and references/licenses/
+for component attribution and license texts.
+
+Adapted GoodCase query instructions are attributed to
+awesome-seedance / GoodCase.ai under CC BY 4.0. The planning checker and
+LearnPrompt source code retain the accompanying MIT copyright notices.
+
+The short-drama methodology (voice discipline, dialogue bans, adaptation
+fidelity, timeline rules) originates from the eggs-drama-studio subsystem of
+YHU Studio, Copyright (c) 2026 野火eggs / eggs AI Studio. All Rights Reserved.
+It is used with material supplied by the copyright holder. This skill does
+not include the source application's software implementation or runtime.
+
+The original-development and episode-outline references are adapted from
+short-drama-development supplied by the user.
+Copyright (c) 2026 野火eggs / eggs AI Studio. All Rights Reserved.
+The source component's notice is preserved in
+references/licenses/short-drama-development-NOTICE.txt.

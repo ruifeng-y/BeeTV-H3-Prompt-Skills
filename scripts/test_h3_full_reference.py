@@ -1,0 +1,274 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""只验证机械格式和内容引用；不声称图片、声音、画布实测通过。"""
+import copy
+import tempfile
+import unittest
+from pathlib import Path
+import json
+
+import canvas_assets as support
+import h3_full_reference as full
+
+BASE = Path(__file__).resolve().parents[1]
+
+
+class FullReferenceExportTest(unittest.TestCase):
+    def setUp(self):
+        self.original = json.loads((BASE / 'assets/project-example/project.json').read_text(encoding='utf-8'))
+        self.project = full.prepare_project(self.original)
+        self.numbering = support.build_numbering(self.project, {})
+
+    def test_new_character_cards_follow_attribute_frame_and_default_ratios(self):
+        cards = '\n'.join(support._asset_block(self.project, self.numbering, []))
+        for block in cards.split('## '):
+            if '用途：角色参考' in block:
+                self.assertIn('建议画幅：2:3', block)
+                for field in ('类型','性别','年龄感','风格','外貌设定','发型','体型','服装','情绪基调','负面约束'):
+                    self.assertIn('\n'+field+'：',block)
+                self.assertNotIn('【性别】',block)
+                self.assertNotIn('主图构图：', block)
+            if '用途：场景参考' in block:
+                self.assertIn('建议画幅：16:9', block)
+                self.assertIn('无人空镜', block)
+                self.assertIn('\n负面约束：\n', block)
+            if '用途：声音参考' in block:
+                self.assertIn('\n一、核心声音身份（不可随意改变）：\n', block)
+                self.assertIn('\n六、初始试听文本：\n', block)
+                self.assertNotIn('建议画幅',block)
+
+    def test_current_project_style_and_chinese_age(self):
+        p = copy.deepcopy(self.original)
+        p['settings']['style_words'] = '复古水彩绘本风'
+        p['characters'][0]['description'] = '二十四岁男性，短发，深蓝棉衫'
+        # 已确认的 asset_profile 字段优先；本测试针对生成路径，先移除夹具中的冲突字段。
+        p['characters'][0]['asset_profile'].pop('风格')
+        p['characters'][0]['asset_profile'].pop('年龄感')
+        prepared = full.prepare_project(p)
+        prompt = next(a['prompt'] for a in prepared['assets'] if a['id'] == 'man-portrait')
+        self.assertIn('复古水彩绘本风', prompt)
+        self.assertIn('24岁', prompt)
+        self.assertNotIn('电影级精细3D国漫', prompt)
+        negative = next(a['negative'] for a in prepared['assets'] if a['id'] == 'man-portrait')
+        self.assertIn('儿童头身比例', negative)
+
+    def test_authored_short_prompt_is_not_overwritten(self):
+        p = copy.deepcopy(self.original)
+        p['assets'][0]['prompt'] = '我的定稿主图'
+        updated = full.prepare_project(p)
+        self.assertEqual(updated['assets'][0]['prompt'], '我的定稿主图')
+
+    def test_role_appearance_priority_is_selective_not_all_high(self):
+        from asset_prompt_frame import appearance_priority, character_prompt
+        normal = {'id': 'worker', 'name': '路人', 'description': '成年饭店普通服务员，衣着朴素'}
+        lead = {'id': 'hero', 'name': '主角', 'role_type': 'protagonist', 'description': '二十岁男性'}
+        crucial = {'id': 'star', 'name': '校花', 'description': '原文公认的校花，容貌出众'}
+        self.assertEqual(appearance_priority(normal), 'normal')
+        self.assertEqual(appearance_priority(lead), 'high')
+        self.assertEqual(appearance_priority(crucial), 'high')
+        self.assertEqual(appearance_priority({'id':'plain', 'role_type':'lead', 'description':'相貌平凡的主角'}), 'normal')
+        self.assertEqual(appearance_priority({'id':'star','description':'高颜值'},
+                                             {'ordinary_character_ids':['star']}), 'normal')
+        plain_prompt = character_prompt(normal, face_hint='自然短方脸')
+        lead_prompt = character_prompt(lead, face_hint='横长眼与高鼻梁')
+        self.assertIn('相貌自然可信', plain_prompt)
+        self.assertIn('不刻意美化或丑化', plain_prompt)
+        self.assertIn('容貌出众', lead_prompt)
+        self.assertNotIn('默认保持高颜值', plain_prompt)
+
+    def test_prepare_project_role_flag_and_settings_override(self):
+        p = copy.deepcopy(self.original)
+        p['characters'][0]['role_type'] = 'protagonist'
+        p['characters'][1]['appearance_priority'] = 'normal'
+        # 已确认的 asset_profile 字段优先；本测试针对生成路径，先移除夹具中的冲突字段。
+        for person in p['characters']:
+            person['asset_profile'].pop('外貌设定', None)
+        made = full.prepare_project(p)
+        man = next(a['prompt'] for a in made['assets'] if a['id'] == 'man-portrait')
+        woman = next(a['prompt'] for a in made['assets'] if a['id'] == 'woman-portrait')
+        self.assertIn('容貌出众', man)
+        self.assertIn('相貌自然可信', woman)
+        # Project-level ordinary override can suppress an inferred beauty cue.
+        p['characters'][1].pop('appearance_priority')
+        p['characters'][1]['description'] = '原文公认的校花'
+        p['settings']['ordinary_character_ids'] = ['woman']
+        made = full.prepare_project(p)
+        woman = next(a['prompt'] for a in made['assets'] if a['id'] == 'woman-portrait')
+        self.assertIn('相貌自然可信', woman)
+
+    def test_voice_and_scene_cards_are_distinct(self):
+        cards = support._asset_block(self.project, self.numbering, [])
+        text = '\n'.join(cards)
+        self.assertEqual(text.count('- 用途：角色参考'), 2)
+        self.assertEqual(text.count('- 用途：场景参考'), 1)
+        self.assertEqual(text.count('- 用途：声音参考'), 2)
+        for block in text.split('## '):
+            if '用途：声音参考' in block:
+                self.assertNotIn('建议画幅', block)
+        self.assertIn('无人空镜', text)
+
+    def test_every_segment_has_visual_inline_refs(self):
+        text = full.render_full(self.project, self.numbering)
+        blocks = text.split('# 二、分镜脚本')[1].split('【第')[1:]
+        self.assertEqual(len(blocks), 2)
+        for block in blocks:
+            self.assertIn('引用资产：', block)
+            self.assertIn('subject_definitions:', block)
+            self.assertIn('detailed_description:', block)
+            self.assertIn('<Subject 1>', block.split('detailed_description:', 1)[1])
+            self.assertIn('<Picture 1>', block.split('detailed_description:', 1)[1])
+
+    def test_spoken_segment_audio_bound_and_silent_segment_does_not_invent_lines(self):
+        text = full.render_full(self.project, self.numbering)
+        first, second = text.split('【第1段', 1)[1].split('【第2段', 1)
+        self.assertIn('用途：声音参考', text)
+        self.assertIn('<Audio 1>', first.split('detailed_description:', 1)[1])
+        self.assertIn('<Audio 2>', first.split('detailed_description:', 1)[1])
+        self.assertIn('你好，站累了吧，这个位置给你。', first)
+        self.assertIn('谢谢。', first)
+        self.assertNotIn('<d>', second)
+        self.assertNotIn('<Audio', second)
+
+    def test_preserve_source_dialogue_and_duration(self):
+        text = full.render_full(self.project, self.numbering)
+        self.assertIn('【第1段｜8秒】', text)
+        self.assertIn('【第2段｜6秒】', text)
+        count, assets = full.structural_check(text, self.project, self.numbering)
+        self.assertEqual((count, assets), (2, 5))
+        self.assertEqual(self.original['segments'][0]['dialogue'], self.project['segments'][0]['dialogue'])
+        self.assertEqual(self.original['segments'][1]['dialogue'], self.project['segments'][1]['dialogue'])
+
+    def test_voice_audition_is_not_dialogue(self):
+        self.assertIn('初始试听文本', next(a['prompt'] for a in self.project['assets'] if a['id'] == 'man-voice'))
+        text = full.render_full(self.project, self.numbering)
+        self.assertEqual(text.count('<d>[Chinese] 你好，站累了吧，这个位置给你。</d>'), 1)
+
+    def test_project_model_and_duration_settings(self):
+        self.assertFalse(self.project['settings'].get('image_model'))
+        self.assertEqual([s['duration'] for s in self.project['segments']], [8, 6])
+        self.assertEqual(self.project['settings']['video_model'], 'MiniMax H3')
+
+    def test_one_file_over_30_segments(self):
+        expanded = copy.deepcopy(self.original)
+        expanded['segments'] = []
+        # 31 silent shots, repeat only the second segment's physical setup.
+        for i in range(31):
+            shot = copy.deepcopy(self.original['segments'][1])
+            shot['id'] = 'silent-%d' % i
+            shot['depends_on'] = []
+            expanded['segments'].append(shot)
+        made = full.prepare_project(expanded)
+        number = support.build_numbering(made, {})
+        text = full.render_full(made, number)
+        self.assertEqual(len(list(support.HEAD.finditer(text))), 31)
+        self.assertNotIn('# ===== 第 2 批', text)
+        self.assertIn('【第31段｜6秒】', text)
+
+    def test_multiple_character_looks_need_explicit_reference(self):
+        p = copy.deepcopy(self.project)
+        # If more than one variant is present, the original segment's explicit ref is authoritative.
+        p['assets'].append({'id': 'second-man', 'role': 'identity', 'kind': 'image', 'status': 'planned',
+                            'character_id': 'man', 'prompt': 'A second wardrobe stage'})
+        full._get_references(p, p['segments'][0])  # explicit man-portrait exists: succeeds
+        p['segments'][0]['references'] = [r for r in p['segments'][0]['references']
+                                          if r['asset_id'] != 'man-portrait']
+        with self.assertRaisesRegex(ValueError, '多套形象'):
+            full._get_references(p, p['segments'][0])
+
+    def test_source_project_unmutated(self):
+        original = copy.deepcopy(self.original)
+        full.prepare_project(self.original)
+        self.assertEqual(self.original, original)
+
+    def test_existing_approved_assets_preserved(self):
+        p = copy.deepcopy(self.original)
+        p['assets'][0]['prompt'] = 'Approved unique face with distinct eyebrows and eyes.'
+        p['assets'][0]['status'] = 'accepted'
+        got = full.prepare_project(p)
+        self.assertEqual(got['assets'][0]['prompt'], 'Approved unique face with distinct eyebrows and eyes.')
+
+    def test_wrong_video_model_rejected(self):
+        p = copy.deepcopy(self.original)
+        p['settings']['video_model'] = 'another model'
+        with self.assertRaisesRegex(ValueError, 'MiniMax H3'):
+            full.prepare_project(p)
+
+
+    def test_video_reference_keeps_video_slot(self):
+        project = copy.deepcopy(self.project)
+        project['assets'].append({'id': 'motion-ref', 'role': 'continuity', 'kind': 'video',
+                                  'status': 'planned', 'name': '动作连续性', 'prompt': '既定动作节奏'})
+        project['segments'][0]['references'].append({'asset_id': 'motion-ref', 'role': 'continuity'})
+        numbering = support.build_numbering(project, {})
+        text = full.render_full(project, numbering)
+        block = text.split('【第1段｜8秒】', 1)[1].split('【第2段', 1)[0]
+        fields = full.parse_six_fields(block, 1)
+        self.assertIn('<Video 1>', fields['subject_definitions'])
+        self.assertIn('<Video 1>', fields['detailed_description'])
+        self.assertIn('动作连续性', fields['subject_definitions'])
+        self.assertEqual(full.structural_check(text, project, numbering), (2, 6))
+
+    def test_sound_identity_is_project_scoped(self):
+        project = copy.deepcopy(self.original)
+        project['segments'][1]['dialogue'] = [copy.deepcopy(project['segments'][0]['dialogue'][1])]
+        prepared = full.prepare_project(project)
+        numbering = support.build_numbering(prepared, {})
+        text = full.render_full(prepared, numbering)
+        second = text.split('【第2段', 1)[1]
+        self.assertIn('(%s)' % numbering['speaker_numbering']['woman'], second)
+        self.assertEqual(prepared['settings']['speaker_scope'], 'project')
+
+    def test_ref2va_project_defaults_and_validation(self):
+        project = copy.deepcopy(self.original)
+        project['settings'].pop('supported_modes', None)
+        project['settings'].pop('speaker_scope', None)
+        project['segments'][0].pop('mode', None)
+        prepared = full.prepare_project(project)
+        self.assertEqual(prepared['settings']['supported_modes'], ['Ref2VA'])
+        self.assertEqual(prepared['segments'][0]['mode'], 'Ref2VA')
+        for change in ({'speaker_scope': 'other'}, {'supported_modes': ['other']}):
+            project = copy.deepcopy(self.original)
+            project['settings'].update(change)
+            with self.assertRaises(ValueError):
+                full.prepare_project(project)
+
+    def test_stable_numbering_reserves_existing_identities(self):
+        stored = {'asset_numbering': {'retired-asset': 'C1', 'man-portrait': 'C7'},
+                  'speaker_numbering': {'retired-speaker': 'S1', 'man': 'S8'},
+                  'asset_names': {'retired-asset': '已登记参考'}}
+        numbered = support.build_numbering(self.project, stored)
+        self.assertEqual(numbered['asset_numbering']['man-portrait'], 'C7')
+        self.assertEqual(numbered['speaker_numbering']['man'], 'S8')
+        self.assertNotIn('C1', [numbered['asset_numbering'][a['id']] for a in self.project['assets']])
+        text = full.render_full(self.project, numbered)
+        self.assertEqual(full.structural_check(text, self.project, numbered), (2, 5))
+
+    def test_duration_and_reference_protection(self):
+        text = full.render_full(self.project, self.numbering)
+        with self.assertRaisesRegex(ValueError, '时长'):
+            full.structural_check(text.replace('【第1段｜8秒】', '【第1段｜9秒】'),
+                                  self.project, self.numbering)
+        first = text.split('引用资产：', 1)[1].splitlines()[0]
+        changed = '；'.join(first.split('；')[:-1])
+        with self.assertRaisesRegex(ValueError, '引用资产'):
+            full.structural_check(text.replace('引用资产：' + first, '引用资产：' + changed, 1),
+                                  self.project, self.numbering)
+
+    def test_absent_music_is_na_and_soundscape_stays_authored(self):
+        for value in ('', 'No non-diegetic music.', 'NO BGM', '无配乐。', 'N/A'):
+            with self.subTest(value=value):
+                self.assertEqual(full._music_text(value), 'N/A')
+        self.assertEqual(full._music_text('Soft piano.'), 'Soft piano.')
+        project = copy.deepcopy(self.project)
+        project['segments'][0]['prompt']['music'] = 'No non-diegetic music.'
+        project['segments'][0]['prompt']['soundscape'] = '车内轻微引擎声，远处电台传来剧情内的歌曲。'
+        text = full.render_full(project, self.numbering)
+        block = text.split('【第1段｜8秒】', 1)[1].split('【第2段', 1)[0]
+        fields = full.parse_six_fields(block, 1)
+        self.assertEqual(fields['non_diegetic_music'], 'N/A')
+        self.assertEqual(fields['overall_soundscape'], project['segments'][0]['prompt']['soundscape'])
+        self.assertEqual(project['segments'][0]['prompt']['music'], 'No non-diegetic music.')
+
+
+if __name__ == '__main__':
+    unittest.main()

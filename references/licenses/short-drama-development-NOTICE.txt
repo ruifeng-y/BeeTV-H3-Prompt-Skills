@@ -1,0 +1,14 @@
+# NOTICE
+
+short-drama-development
+
+Copyright (c) 2026 野火eggs / eggs AI Studio. All Rights Reserved.
+
+This skill is an original work by the copyright holder. It does not
+incorporate third-party open-source material, licensed prompts, or
+external templates; all references and workflows in this skill are
+the author's own.
+
+The skill stops at the storyboard layer by design and produces no H3
+prompts, assets, images, videos, or audio — video-prompt production
+is handled by the separate h3-video-studio skill.
