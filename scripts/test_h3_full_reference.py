@@ -230,6 +230,9 @@ class FullReferenceExportTest(unittest.TestCase):
     def test_sound_identity_is_project_scoped(self):
         project = copy.deepcopy(self.original)
         project['segments'][1]['dialogue'] = [copy.deepcopy(project['segments'][0]['dialogue'][1])]
+        project['segments'][0]['dialogue'] = [copy.deepcopy(project['segments'][0]['dialogue'][0])]
+        project['segments'][0]['sequence_plan']['dialogue_line_ids'] = ['line-1']
+        project['segments'][1]['sequence_plan']['dialogue_line_ids'] = ['line-2']
         prepared = full.prepare_project(project)
         numbering = support.build_numbering(prepared, {})
         text = full.render_full(prepared, numbering)
@@ -293,6 +296,12 @@ class FullReferenceExportTest(unittest.TestCase):
         project = copy.deepcopy(self.project)
         project['segments'][0].pop('sequence_plan')
         with self.assertRaisesRegex(ValueError, 'Sequence Map'):
+            full.render_full(project, self.numbering)
+
+    def test_sequence_plan_dialogue_ids_must_match_segment_dialogue_order(self):
+        project = copy.deepcopy(self.project)
+        project['segments'][0]['sequence_plan']['dialogue_line_ids'] = ['line-2', 'line-1']
+        with self.assertRaisesRegex(ValueError, 'dialogue_line_ids'):
             full.render_full(project, self.numbering)
 
     def test_sequence_split_requires_pairwise_merge_review(self):
