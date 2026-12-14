@@ -6,6 +6,7 @@ import tempfile
 import unittest
 from pathlib import Path
 import json
+import re
 
 import canvas_assets as support
 import h3_full_reference as full
