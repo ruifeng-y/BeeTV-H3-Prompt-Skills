@@ -550,7 +550,8 @@ def _entry_to_text(project: dict, segment: dict, refs: list[dict], export: dict,
     settings = project.get('settings', {})
     style = settings.get('style_words') or settings.get('visual_style') or '项目已确认的视觉风格'
     authored_detail = str((segment.get('prompt') or {}).get('h3_detailed_description') or '').strip()
-    shot_blocks = _compile_shot_blocks(support._segment_description(project, segment))
+    shot_blocks = ([] if authored_detail else
+                   _compile_shot_blocks(support._segment_description(project, segment)))
     if not shot_blocks and not authored_detail:
         raise ValueError('段 %s 缺少可见镜头正文' % segment.get('id'))
     # Preferred authoring path: a complete, playback-ordered Chinese H3 body may be
