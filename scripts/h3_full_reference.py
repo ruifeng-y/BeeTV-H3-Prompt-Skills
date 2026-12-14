@@ -340,6 +340,82 @@ def _compile_shot_blocks(description: str) -> list[str]:
 def _shot_count(description: str) -> int:
     return len(_compile_shot_blocks(description)) or 1
 
+SEQUENCE_BOUNDARY_REASONS = {
+    'scene_opening', 'time_jump', 'location_jump',
+    'previous_event_completed', 'project_duration_cap', 'verified_platform_limit',
+}
+SEQUENCE_PLAN_TEXT_FIELDS = (
+    'sequence_id', 'dramatic_event', 'source_scope', 'trigger',
+    'goal_or_conflict', 'progression', 'turning_point', 'outcome',
+    'continuity_in', 'visible_opening_action', 'visible_outgoing_action',
+    'continuity_out', 'dialogue_bundle', 'duration_basis',
+)
+SEQUENCE_MERGE_CHECKS = (
+    'same_scene', 'same_time', 'same_goal', 'causal_continuity',
+    'dialogue_continuity', 'emotional_continuity',
+)
+
+
+def _validate_sequence_plans(project: dict) -> None:
+    """Require persisted Sequence reasoning before compiling importable H3 text."""
+    segments = project.get('segments', [])
+    settings = project.get('settings', {})
+    maximum = settings.get('generation_max_seconds')
+    seen = set()
+    for index, segment in enumerate(segments, 1):
+        path = 'segments[%d].sequence_plan' % index
+        plan = segment.get('sequence_plan')
+        if not isinstance(plan, dict):
+            raise ValueError('%s 缺失；必须先完成 Sequence Map 和相邻合并审查' % path)
+        for field in SEQUENCE_PLAN_TEXT_FIELDS:
+            value = plan.get(field)
+            if not isinstance(value, str) or not value.strip():
+                raise ValueError('%s.%s 必须为非空文本' % (path, field))
+        sequence_id = plan['sequence_id']
+        if sequence_id in seen:
+            raise ValueError('%s.sequence_id 重复：%s' % (path, sequence_id))
+        seen.add(sequence_id)
+        boundary = plan.get('boundary_before')
+        if not isinstance(boundary, dict):
+            raise ValueError('%s.boundary_before 必须是结构化对象' % path)
+        reason_code = boundary.get('reason_code')
+        if reason_code not in SEQUENCE_BOUNDARY_REASONS:
+            raise ValueError('%s.boundary_before.reason_code 不在允许列表中' % path)
+        if index == 1:
+            if reason_code != 'scene_opening':
+                raise ValueError('第一个 Sequence 的 boundary_before 必须是 scene_opening')
+            continue
+        if reason_code == 'scene_opening':
+            raise ValueError('%s 不能在首段之后再次使用 scene_opening' % path)
+        detail = boundary.get('reason_detail')
+        if not isinstance(detail, str) or not detail.strip():
+            raise ValueError('%s.boundary_before.reason_detail 必须说明具体拆分事实' % path)
+        review = boundary.get('merge_review')
+        if not isinstance(review, dict):
+            raise ValueError('%s.boundary_before.merge_review 缺失，必须逐对审查相邻 Sequence' % path)
+        for field in SEQUENCE_MERGE_CHECKS:
+            if not isinstance(review.get(field), bool):
+                raise ValueError('%s.boundary_before.merge_review.%s 必须是布尔值' % (path, field))
+        attempt = review.get('merge_attempt')
+        if not isinstance(attempt, str) or not attempt.strip():
+            raise ValueError('%s.boundary_before.merge_review.merge_attempt 必须记录尝试过的合并方式' % path)
+        if reason_code == 'project_duration_cap':
+            combined = boundary.get('combined_estimated_seconds')
+            if (isinstance(combined, bool) or not isinstance(combined, (int, float))
+                    or not isinstance(maximum, (int, float)) or isinstance(maximum, bool)
+                    or combined <= maximum):
+                raise ValueError('%s 的 project_duration_cap 必须证明相邻事件合并后超过项目 generation_max_seconds；不得冒充平台限制' % path)
+        if reason_code == 'verified_platform_limit':
+            evidence = boundary.get('platform_evidence')
+            if settings.get('platform_verified') is not True or not isinstance(evidence, str) or not evidence.strip():
+                raise ValueError('%s 的 verified_platform_limit 必须有 platform_verified=true 和具体实测证据' % path)
+        transition = segment.get('transition') or {}
+        if reason_code == 'time_jump' and transition.get('kind') != 'time_jump':
+            raise ValueError('%s 的 time_jump 理由必须与 transition.kind 一致' % path)
+        if reason_code == 'location_jump' and transition.get('kind') != 'new_scene':
+            raise ValueError('%s 的 location_jump 理由必须与 transition.kind=new_scene 一致' % path)
+
+
 def _entry_to_text(project: dict, segment: dict, refs: list[dict], export: dict, index: int) -> str:
     visuals = [item for item in refs if item.get('role') != 'voice' and item.get('kind') != 'audio']
     images = [item for item in visuals if item.get('kind') != 'video']
@@ -494,6 +570,7 @@ def _entry_to_text(project: dict, segment: dict, refs: list[dict], export: dict,
 
 
 def render_full(project: dict, export: dict) -> str:
+    _validate_sequence_plans(project)
     warnings = []
     assets = support._asset_block(project, export, warnings)
     header = [
@@ -528,6 +605,7 @@ def parse_six_fields(block: str, index: int) -> dict[str, str]:
 
 def structural_check(text: str, project: dict, export: dict) -> tuple[int, int]:
     """Minimal deterministic check during export; NOT repeated model QA or semantic approval."""
+    _validate_sequence_plans(project)
     heading = list(support.HEAD.finditer(text))
     segments = project.get('segments', [])
     if len(heading) != len(segments):
