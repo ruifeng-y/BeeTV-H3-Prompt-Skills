@@ -50,6 +50,7 @@
 | `visible_outgoing_action` | 结尾自然交给下一段的动作/对白/反应 |
 | `continuity_out` | 本段结束后成立、供后续继承的状态 |
 | `dialogue_bundle` | 本 Sequence 包含的全部台词，保留来源顺序、说话人和渠道 |
+| `dialogue_line_ids` | 字符串数组，必须与本段 `dialogue[].line_id` 完全一致且顺序相同；无台词时为空数组 |
 | `duration_budget` | 对白自然时长 + 不可并行动作/反应 + 必要切镜预算；注明估算依据 |
 | `boundary_before` | 与前一候选 Sequence 的逐项合并审查及不合并理由；首个 Sequence 标记为场景起点 |
 
@@ -115,6 +116,7 @@ Shot 数量不决定 Sequence 数量。一个 Sequence 可只有一个 Shot，�
   "visible_outgoing_action": "自然交给后段的动作",
   "continuity_out": "结束后成立的状态",
   "dialogue_bundle": "包含的对白、说话人及顺序",
+  "dialogue_line_ids": ["source-line-id-1", "source-line-id-2"],
   "duration_basis": "对白/动作/反应时长预算及估算依据",
   "boundary_before": {
     "reason_code": "project_duration_cap",
