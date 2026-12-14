@@ -566,6 +566,14 @@ def structural_check(text: str, project: dict, export: dict) -> tuple[int, int]:
             raise ValueError('第 %s 段镜头编号必须从 Shot 1 开始且连续唯一' % index)
         if len(cut_anchors) != len(shot_labels) - 1:
             raise ValueError('第 %s 段镜头数量必须与真实切点数量一致' % index)
+        cut_seconds = []
+        for anchor in cut_anchors:
+            minutes, seconds = anchor.group(1).split(':')
+            cut_seconds.append(int(minutes) * 60 + float(seconds))
+        if any(left >= right for left, right in zip(cut_seconds, cut_seconds[1:])):
+            raise ValueError('第 %s 段切点时间必须严格递增' % index)
+        if cut_seconds and cut_seconds[-1] >= float(segment['duration']):
+            raise ValueError('第 %s 段切点必须早于本段生成时长' % index)
         if re.search(r'\bN/A\b|\[reference generation[^\]]*\]', '\n'.join(fields.values()), re.IGNORECASE):
             raise ValueError('第 %s 段六字段正文含未允许的英文模板占位词' % index)
         declared_subjects = set(re.findall(r'<Subject \d+>', fields['subject_definitions']))
