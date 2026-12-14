@@ -608,11 +608,22 @@ def _entry_to_text(project: dict, segment: dict, refs: list[dict], export: dict,
             voice_asset = next((item for item in audio if item.get('character_id') == owner), None)
             if not voice_asset:
                 raise ValueError('段 %s 的台词没有引用对应声音资产：%s' % (segment.get('id'), owner))
-            if '(%s) says:' % speakers[owner] not in authored_detail:
-                raise ValueError('段 %s 的 h3_detailed_description 未将台词绑定到正确声音身份 (%s)' %
+            wording = _line_for_dialogue(project, entry)
+            speaker_marker = '(%s) says:' % speakers[owner]
+            dialogue_pattern = re.compile(
+                re.escape(speaker_marker) + r'\\s*<d>\\s*\\[[^\\]]+\\]\\s*'
+                + re.escape(wording) + r'\\s*</d>')
+            matches = list(dialogue_pattern.finditer(authored_detail))
+            if len(matches) != 1:
+                raise ValueError('段 %s 的台词必须恰好一次绑定到正确声音身份 (%s)' %
                                  (segment.get('id'), speakers[owner]))
-            if '<%s>' % a_labels[voice_asset['id']] not in authored_detail:
-                raise ValueError('段 %s 的 h3_detailed_description 缺少说话人对应的音频引用 <%s>' %
+            previous_end = authored_detail.rfind('</d>', 0, matches[0].start())
+            previous_shot = authored_detail.rfind('[Shot ', 0, matches[0].start())
+            clause_start = max(previous_end + len('</d>'), previous_shot)
+            clause_prefix = authored_detail[clause_start:matches[0].start()]
+            audio_token = '<%s>' % a_labels[voice_asset['id']]
+            if audio_token not in clause_prefix:
+                raise ValueError('段 %s 的该句台词前必须在同一镜头/台词单元中引用对应音频资产 <%s>' %
                                  (segment.get('id'), a_labels[voice_asset['id']]))
     else:
         lines.append(_safe_prompt_text(shot_blocks[0]))
