@@ -123,8 +123,7 @@
 该字段用一小段中文概括目标视频与它的引用关系，开头是方括号内的任务类型前缀。前缀是固定英文枚举，不要翻译：
 
 ```text
-[reference generation] ……
-[video editing + reference generation + audio reuse] ……
+（本次为参考素材驱动的连续场景生成，具体引用关系见后文。）
 ```
 
 按每个参考素材在目标视频中的实际职责选择任务类型：
@@ -320,7 +319,7 @@ subject_definitions:
 <Audio 1> 是 <Subject 3> (S1) 的音色参考，含一层英文人声。
 
 summary:
-[reference generation + audio reference] 目标视频里 <Subject 3> 在 <Subject 1> 中吃饼干，<Subject 4> 牵着 <Subject 2> 进来，狗扑向饼干。三段对话以 <Audio 1> 作为 <Subject 3> 的音色参考，结尾配一声罐头笑声。
+本次连续生成中 <Subject 3> 在 <Subject 1> 中吃饼干，<Subject 4> 牵着 <Subject 2> 进来，狗扑向饼干。三段对话以 <Audio 1> 作为 <Subject 3> 的音色参考，结尾配一声罐头笑声。
 
 retention_analysis:
 <Subject 1>（出现在 [Shot 1]、[Shot 2]、[Shot 3]）: fully_preserved - 裸砖墙、橙色拉扣沙发、花纹靠垫、霓虹招牌与木质咖啡桌全部保留。
@@ -339,7 +338,7 @@ overall_soundscape:
 咖啡馆室内柔和底噪贯穿整场。
 
 non_diegetic_music:
-N/A
+无非叙事配乐。
 ```
 
 </details>
