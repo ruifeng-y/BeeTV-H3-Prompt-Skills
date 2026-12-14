@@ -371,6 +371,12 @@ def _validate_sequence_plans(project: dict) -> None:
             value = plan.get(field)
             if not isinstance(value, str) or not value.strip():
                 raise ValueError('%s.%s 必须为非空文本' % (path, field))
+        dialogue_line_ids = plan.get('dialogue_line_ids')
+        expected_dialogue_ids = [entry.get('line_id') for entry in segment.get('dialogue', [])]
+        if (not isinstance(dialogue_line_ids, list)
+                or any(not isinstance(item, str) or not item.strip() for item in dialogue_line_ids)
+                or dialogue_line_ids != expected_dialogue_ids):
+            raise ValueError('%s.dialogue_line_ids 必须按原顺序与本段 dialogue[].line_id 完全一致' % path)
         sequence_id = plan['sequence_id']
         if sequence_id in seen:
             raise ValueError('%s.sequence_id 重复：%s' % (path, sequence_id))
