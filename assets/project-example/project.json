@@ -289,7 +289,11 @@
         "boundary_before": {
           "reason_code": "scene_opening",
           "reason_detail": "本场景第一个Sequence。"
-        }
+        },
+        "dialogue_line_ids": [
+          "line-1",
+          "line-2"
+        ]
       }
     },
     {
@@ -471,7 +475,8 @@
             "emotional_continuity": true,
             "merge_attempt": "已尝试将两轮对白、男子起身让位及女子落座编排为同一连续表演；可用双人中景及一次内部切镜完成，但完整动作预算约14秒，超过项目10秒上限。"
           }
-        }
+        },
+        "dialogue_line_ids": []
       }
     }
   ],
