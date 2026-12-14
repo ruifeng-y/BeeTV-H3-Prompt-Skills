@@ -297,28 +297,51 @@ class FullReferenceExportTest(unittest.TestCase):
     def test_authored_playback_ordered_detail_is_not_followed_by_appended_dialogue(self):
         project = copy.deepcopy(self.project)
         segment = project['segments'][0]
-        base = full.render_full(project, self.numbering)
-        block = base.split('【第1段｜8秒】', 1)[1].split('【第2段', 1)[0]
-        fields = full.parse_six_fields(block, 1)
-        declared = sorted(set(re.findall(r'<(?:Subject|Picture|Audio|Video) \d+>', fields['subject_definitions'])))
-        dialogue = [full._line_for_dialogue(project, item) for item in segment['dialogue']
-                    if item.get('channel') != 'on_screen_text']
-        ordered = '[Shot 1] 连续中景，' + ' '.join(declared) + '。'
+        refs = full._get_references(project, segment)
+        visuals = [item for item in refs if item.get('role') != 'voice' and item.get('kind') != 'audio']
+        audio = [item for item in refs if item.get('role') == 'voice' or item.get('kind') == 'audio']
+        subject_tokens = ['<Subject %d>' % (i + 1) for i in range(len(visuals))]
+        picture_tokens = ['<Picture %d>' % (i + 1) for i, item in enumerate(
+            [x for x in visuals if x.get('kind') != 'video'])]
+        audio_tokens = {item['character_id']: '<Audio %d>' % (i + 1) for i, item in enumerate(audio)}
         source = {item['id']: item for item in project.get('source_lines', [])}
-        for entry in segment['dialogue']:
-            if entry.get('channel') == 'on_screen_text':
-                continue
+        entries = [entry for entry in segment['dialogue'] if entry.get('channel') != 'on_screen_text']
+
+        def dialogue_block(entry):
             owner = entry.get('speaker_id') or source.get(entry.get('line_id'), {}).get('speaker_id')
-            ordered += ' 角色在动作过程中开口 (%s) says: <d>[Chinese] %s</d>' % (
-                self.numbering['speaker_numbering'][owner], full._line_for_dialogue(project, entry))
+            speaker = self.numbering['speaker_numbering'][owner]
+            return '(%s) says: <d>[Chinese] %s</d> %s' % (
+                speaker, full._line_for_dialogue(project, entry), audio_tokens[owner])
+
+        first = dialogue_block(entries[0])
+        second = dialogue_block(entries[1])
+        opening = '[Shot 1] 固定双人中景，%s。%s。' % (
+            ' '.join(subject_tokens + picture_tokens), first)
+        continuation = '[Shot 2] At 00:05.200, the camera cuts to 女子面部近景，%s。' % (
+            ' '.join(subject_tokens + picture_tokens) + ' ' + second)
+        ordered = opening + ' ' + continuation
         segment['prompt']['h3_detailed_description'] = ordered
         rendered = full.render_full(project, self.numbering)
         block = rendered.split('【第1段｜8秒】', 1)[1].split('【第2段', 1)[0]
         fields = full.parse_six_fields(block, 1)
         self.assertEqual(fields['detailed_description'], ordered)
-        for wording in dialogue:
-            self.assertEqual(fields['detailed_description'].count(wording), 1)
+        self.assertEqual(support.SPOKEN.findall(fields['detailed_description']),
+                         [full._line_for_dialogue(project, item) for item in entries])
         self.assertEqual(full.structural_check(rendered, project, self.numbering), (2, 5))
+
+        segment['prompt']['h3_detailed_description'] = opening.replace(first, second) + ' ' + continuation.replace(second, first)
+        with self.assertRaisesRegex(ValueError, '原顺序'):
+            full.render_full(project, self.numbering)
+
+    def test_event_summary_cannot_be_overridden_by_generic_prompt_summary(self):
+        project = copy.deepcopy(self.project)
+        event = project['segments'][0]['sequence_plan']['dramatic_event']
+        project['segments'][0]['prompt']['h3_summary'] = '本次为一个连续戏剧事件的单次生成。'
+        rendered = full.render_full(project, self.numbering)
+        block = rendered.split('【第1段｜8秒】', 1)[1].split('【第2段', 1)[0]
+        summary = full.parse_six_fields(block, 1)['summary']
+        self.assertIn(event.rstrip('。！？'), summary)
+        self.assertNotIn('本次为一个连续戏剧事件的单次生成', summary)
 
     def test_previous_event_completed_cannot_claim_same_goal_and_causal_continuity(self):
         project = copy.deepcopy(self.project)
