@@ -299,6 +299,16 @@ class FullReferenceExportTest(unittest.TestCase):
         self.assertIn('本 Sequence 的实际出镜镜头', fields['retention_analysis'])
         self.assertEqual(full.structural_check(text, project, self.numbering), (2, 5))
 
+
+    def test_structural_check_rejects_non_monotonic_cut_times(self):
+        project = copy.deepcopy(self.project)
+        project['segments'][0]['prompt']['camera'] = (
+            '开场中景。 At 00:05.000, the camera cuts to 人物近景：人物抬头。 '
+            'At 00:03.000, the camera cuts to 石碑特写：碑面亮起。')
+        text = full.render_full(project, self.numbering)
+        with self.assertRaisesRegex(ValueError, '切点时间必须严格递增'):
+            full.structural_check(text, project, self.numbering)
+
     def test_render_uses_chinese_summary_and_no_na_placeholders(self):
         project = copy.deepcopy(self.project)
         project['segments'][0]['prompt']['music'] = 'No BGM'
