@@ -407,6 +407,8 @@ def _validate_sequence_plans(project: dict) -> None:
             raise ValueError('%s.boundary_before.merge_review.merge_attempt 必须记录尝试过的合并方式' % path)
         if reason_code == 'project_duration_cap':
             combined = boundary.get('combined_estimated_seconds')
+            if not (review['same_scene'] and review['same_time'] and review['same_goal']):
+                raise ValueError('%s 的 project_duration_cap 必须是同场、同时、同一连续目标的事件容量拆分' % path)
             if (isinstance(combined, bool) or not isinstance(combined, (int, float))
                     or not isinstance(maximum, (int, float)) or isinstance(maximum, bool)
                     or combined <= maximum):
