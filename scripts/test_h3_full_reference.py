@@ -310,8 +310,8 @@ class FullReferenceExportTest(unittest.TestCase):
         def dialogue_block(entry):
             owner = entry.get('speaker_id') or source.get(entry.get('line_id'), {}).get('speaker_id')
             speaker = self.numbering['speaker_numbering'][owner]
-            return '(%s) says: <d>[Chinese] %s</d> %s' % (
-                speaker, full._line_for_dialogue(project, entry), audio_tokens[owner])
+            return '%s (%s) says: <d>[Chinese] %s</d>' % (
+                audio_tokens[owner], speaker, full._line_for_dialogue(project, entry))
 
         first = dialogue_block(entries[0])
         second = dialogue_block(entries[1])
