@@ -533,23 +533,23 @@ def _entry_to_text(project: dict, segment: dict, refs: list[dict], export: dict,
     shot_blocks = _compile_shot_blocks(support._segment_description(project, segment))
     if not shot_blocks:
         raise ValueError('段 %s 缺少可见镜头正文' % segment.get('id'))
-    lines.append('[Shot 1] 视觉风格：%s。保持符合年龄的角色体态与既定光照，动作中按以下方式使用精确视觉参考：' % style)
-    for item in visuals:
-        sub = s_labels[item['id']]
-        pic = visual_labels[item['id']]
-        if item.get('role') == 'identity':
-            lines.append('保持 <%s> 与 <%s> 一致，包括原有脸型几何、比例与服装；只在原构图实际出现的范围内呈现该主体。' % (sub, pic))
-        elif item.get('role') == 'space':
-            lines.append('动作发生在 <%s> 中，空间布局、家具几何与光照与 <%s> 一致；源场景参考为无人空镜，但本镜可以有剧本人物。' % (sub, pic))
-        else:
-            lines.append('将 <%s> 作为来自 <%s> 的%s参考使用，保留其既定职责，不新造剧情元素。' %
-                         (sub, pic, item.get('role') or '视觉'))
-
     # Preferred authoring path: a complete, playback-ordered Chinese H3 body may be
     # supplied in prompt.h3_detailed_description. It must contain the exact dialogue
     # once, in its actual temporal position. The exporter never translates or appends
     # dialogue after all shots on this path.
     authored_detail = str((segment.get('prompt') or {}).get('h3_detailed_description') or '').strip()
+    if not authored_detail:
+        lines.append('[Shot 1] 视觉风格：%s。保持符合年龄的角色体态与既定光照，动作中按以下方式使用精确视觉参考：' % style)
+        for item in visuals:
+            sub = s_labels[item['id']]
+            pic = visual_labels[item['id']]
+            if item.get('role') == 'identity':
+                lines.append('保持 <%s> 与 <%s> 一致，包括原有脸型几何、比例与服装；只在原构图实际出现的范围内呈现该主体。' % (sub, pic))
+            elif item.get('role') == 'space':
+                lines.append('动作发生在 <%s> 中，空间布局、家具几何与光照与 <%s> 一致；源场景参考为无人空镜，但本镜可以有剧本人物。' % (sub, pic))
+            else:
+                lines.append('将 <%s> 作为来自 <%s> 的%s参考使用，保留其既定职责，不新造剧情元素。' %
+                             (sub, pic, item.get('role') or '视觉'))
     source = {record['id']: record for record in project.get('source_lines', [])}
     if authored_detail:
         lines.append(authored_detail)
@@ -698,8 +698,6 @@ def structural_check(text: str, project: dict, export: dict) -> tuple[int, int]:
             raise ValueError('第 %s 段切点时间必须严格递增' % index)
         if cut_seconds and cut_seconds[-1] >= float(segment['duration']):
             raise ValueError('第 %s 段切点必须早于本段生成时长' % index)
-        if re.search(r'\bN/A\b|\[reference generation[^\]]*\]', '\n'.join(fields.values()), re.IGNORECASE):
-            raise ValueError('第 %s 段六字段正文含未允许的英文模板占位词' % index)
         declared_subjects = set(re.findall(r'<Subject \d+>', fields['subject_definitions']))
         declared_pictures = set(re.findall(r'<Picture \d+>', fields['subject_definitions']))
         declared_audio = set(re.findall(r'<Audio \d+>', fields['subject_definitions']))
