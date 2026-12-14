@@ -578,6 +578,21 @@ def _entry_to_text(project: dict, segment: dict, refs: list[dict], export: dict,
             if authored_detail.count(wording) != 1:
                 raise ValueError('段 %s 的 h3_detailed_description 必须按播放顺序逐句包含每条原对白且恰好一次：%s' %
                                  (segment.get('id'), wording))
+        for entry in segment.get('dialogue', []):
+            if entry.get('channel') == 'on_screen_text':
+                continue
+            owner = entry.get('speaker_id') or source.get(entry.get('line_id'), {}).get('speaker_id')
+            if not owner or owner not in speakers:
+                raise ValueError('段 %s 的有声台词缺少稳定说话人身份' % segment.get('id'))
+            voice_asset = next((item for item in audio if item.get('character_id') == owner), None)
+            if not voice_asset:
+                raise ValueError('段 %s 的台词没有引用对应声音资产：%s' % (segment.get('id'), owner))
+            if '(%s) says:' % speakers[owner] not in authored_detail:
+                raise ValueError('段 %s 的 h3_detailed_description 未将台词绑定到正确声音身份 (%s)' %
+                                 (segment.get('id'), speakers[owner]))
+            if '<%s>' % a_labels[voice_asset['id']] not in authored_detail:
+                raise ValueError('段 %s 的 h3_detailed_description 缺少说话人对应的音频引用 <%s>' %
+                                 (segment.get('id'), a_labels[voice_asset['id']]))
     else:
         lines.append(_safe_prompt_text(shot_blocks[0]))
         for shot_index, shot_text in enumerate(shot_blocks[1:], 2):
