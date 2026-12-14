@@ -415,7 +415,7 @@ def _entry_to_text(project: dict, segment: dict, refs: list[dict], export: dict,
                   'retention_analysis:'])
 
     shot_count = _shot_count(support._segment_description(project, segment))
-    shot_scope = '全部镜头' if shot_count == 1 else 'Shot 1 至 Shot %d' % shot_count
+    shot_scope = '本 Sequence 的实际出镜镜头' if shot_count >= 1 else '本段镜头'
     for item in visuals:
         subject = s_labels[item['id']]
         lines.append('<%s>（贯穿%s）: fully_preserved - 保留引用的%s；只按各镜头实际需要变化动作、视角或表情。' %
