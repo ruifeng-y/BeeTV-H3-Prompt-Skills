@@ -49,7 +49,7 @@
 
 新项目优先提供 `segments[].prompt.h3_detailed_description`，以完整中文正文编排 Shot、动作、环境声落点与对白。导出器不会在此路径下把对白再次追加到所有镜头之后，并校验：
 - 每条原对白原文且只出现一次；
-- 对白顺序与项目台词顺序一致；
+- H3 `<d>` 台词抽取结果与项目台词数组逐项完全一致，因此顺序颠倒、重复或漏句均会失败；
 - 每句对白具有正确的稳定说话人编号；
 - 每位说话人有对应的声音资产引用。
 
@@ -57,7 +57,7 @@
 
 ### 声音字段空值
 
-- `overall_soundscape` 只有在项目明确设置 `prompt.complete_silence=true` 时才输出 `N/A`。
+- `overall_soundscape` 只有在项目明确设置 `prompt.complete_silence=true` 时才输出 `N/A`；该状态不能同时存在环境声、对白、音频资产引用或非空配乐。 
 - `non_diegetic_music` 没有非叙事配乐时输出 `N/A`。
 - `N/A` 不是未知或待补占位。
 
