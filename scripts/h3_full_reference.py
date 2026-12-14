@@ -381,6 +381,12 @@ def _validate_sequence_plans(project: dict) -> None:
         if sequence_id in seen:
             raise ValueError('%s.sequence_id 重复：%s' % (path, sequence_id))
         seen.add(sequence_id)
+        if index > 1:
+            previous = segments[index - 2].get('sequence_plan') or {}
+            current_event = re.sub(r'\\s+', ' ', plan['dramatic_event']).strip().casefold()
+            previous_event = re.sub(r'\\s+', ' ', str(previous.get('dramatic_event') or '')).strip().casefold()
+            if current_event and current_event == previous_event:
+                raise ValueError('%s.dramatic_event 与上一 Sequence 完全重复；摘要必须描述本段独立的戏剧变化，不能用模板填充' % path)
         boundary = plan.get('boundary_before')
         if not isinstance(boundary, dict):
             raise ValueError('%s.boundary_before 必须是结构化对象' % path)
@@ -413,6 +419,14 @@ def _validate_sequence_plans(project: dict) -> None:
                     or not isinstance(maximum, (int, float)) or isinstance(maximum, bool)
                     or combined <= maximum):
                 raise ValueError('%s 的 project_duration_cap 必须证明相邻事件合并后超过项目 generation_max_seconds；不得冒充平台限制' % path)
+        if reason_code == 'previous_event_completed':
+            if review['same_goal'] and review['causal_continuity']:
+                raise ValueError('%s 的 previous_event_completed 与 same_goal/causal_continuity=true 矛盾；必须说明前一事件为何真正完成' % path)
+        if reason_code == 'project_duration_cap':
+            attempt_text = attempt.casefold()
+            generic_phrases = ('尝试过合并', '已尝试合并', '无法合并', '需要拆分')
+            if len(attempt.strip()) < 24 or any(phrase in attempt_text for phrase in generic_phrases):
+                raise ValueError('%s 的 merge_attempt 过于笼统；必须写明具体合并调度及失败原因' % path)
         if reason_code == 'verified_platform_limit':
             evidence = boundary.get('platform_evidence')
             if settings.get('platform_verified') is not True or not isinstance(evidence, str) or not evidence.strip():
