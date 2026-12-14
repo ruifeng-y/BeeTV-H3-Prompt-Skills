@@ -362,6 +362,7 @@ def _validate_sequence_plans(project: dict) -> None:
     settings = project.get('settings', {})
     maximum = settings.get('generation_max_seconds')
     seen = set()
+    merge_attempts = set()
     for index, segment in enumerate(segments, 1):
         path = 'segments[%d].sequence_plan' % index
         plan = segment.get('sequence_plan')
@@ -409,8 +410,8 @@ def _validate_sequence_plans(project: dict) -> None:
             if not isinstance(review.get(field), bool):
                 raise ValueError('%s.boundary_before.merge_review.%s 必须是布尔值' % (path, field))
         attempt = review.get('merge_attempt')
-        if not isinstance(attempt, str) or not attempt.strip():
-            raise ValueError('%s.boundary_before.merge_review.merge_attempt 必须记录尝试过的合并方式' % path)
+        if not isinstance(attempt, str) or len(attempt.strip()) < 24:
+            raise ValueError('%s.boundary_before.merge_review.merge_attempt 必须具体记录尝试过的合并方式与判断依据，不能只填模板短句' % path)
         if reason_code == 'project_duration_cap':
             combined = boundary.get('combined_estimated_seconds')
             if not (review['same_scene'] and review['same_time'] and review['same_goal']):
@@ -419,6 +420,10 @@ def _validate_sequence_plans(project: dict) -> None:
                     or not isinstance(maximum, (int, float)) or isinstance(maximum, bool)
                     or combined <= maximum):
                 raise ValueError('%s 的 project_duration_cap 必须证明相邻事件合并后超过项目 generation_max_seconds；不得冒充平台限制' % path)
+        normalized_attempt = re.sub(r'\\s+', ' ', attempt.strip()).casefold()
+        if normalized_attempt in merge_attempts:
+            raise ValueError('%s 的 merge_attempt 与其他边界完全重复；必须针对当前相邻事件记录实际尝试' % path)
+        merge_attempts.add(normalized_attempt)
         if reason_code == 'previous_event_completed':
             if review['same_goal'] and review['causal_continuity']:
                 raise ValueError('%s 的 previous_event_completed 与 same_goal/causal_continuity=true 矛盾；必须说明前一事件为何真正完成' % path)
