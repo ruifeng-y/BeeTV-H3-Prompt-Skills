@@ -68,7 +68,7 @@ subject_definitions:
 <Subject 2> from <Picture 2> is the second character.
 <Subject 3> from <Picture 3> is the environment.
 summary:
-[reference generation] 一次完整的递交动作。
+本次生成完整呈现一次递交动作，包含连续动作与必要反应。
 retention_analysis:
 <Subject 1>: fully_preserved - 身份与服装。
 <Subject 2>: fully_preserved - 位置与身份。
@@ -76,7 +76,7 @@ retention_analysis:
 detailed_description:
 [Shot 1] 在 <Subject 3>/<Picture 3> 里，<Subject 1>/<Picture 1> 一个连续动作把信封递给 <Subject 2>/<Picture 2>；对方在递出者松手之前已经接住。
 overall_soundscape: 纸张摩擦声与安静的室内底噪。
-non_diegetic_music: N/A
+non_diegetic_music: 无非叙事配乐。
 ```
 
 - 台词独立成行，保持主人和先后次序；内部时间记录仍用于检查承载能力。文本导入没有独立逐句时间字段时，不宣称行序等于精准音频排程。
@@ -125,9 +125,9 @@ python scripts/canvas_bundle.py check eggs_H3_完整.txt --project 项目.json
 
 ## 七、连续场景式生成与边界预算（优先规则）
 
-生成单元不是“镜头”，而是[连续场景式生成契约](continuous-sequence-generation.md)定义的 Sequence。Scene 是连续性容器；一个 Sequence 默认对应一次 H3 生成；Sequence 内可有多个 Shot 和 Beat。不得按对白轮次、反应镜头或机位变化自动拆成多个生成段。
+生成单元不是“镜头”，而是[连续场景式生成契约](continuous-sequence-generation.md)定义的 Sequence；划分前必须执行[Sequence规划门禁](sequence-planning-gate.md)。Scene 是连续性容器；一个 Sequence 默认对应一次 H3 生成；Sequence 内可有多个 Shot 和 Beat。不得按对白轮次、反应镜头或机位变化自动拆成多个生成段。
 
-每个 Sequence 的内部记录使用以下边界字段：
+每个 Sequence 的内部记录使用以下边界字段；同时必须保存 `sequence_plan`，记录戏剧事件、来源范围、对白集合、时长预算和相邻合并审查：
 
 | 字段 | 含义 |
 | --- | --- |
