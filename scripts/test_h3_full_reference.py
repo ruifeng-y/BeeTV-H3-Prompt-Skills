@@ -159,6 +159,7 @@ class FullReferenceExportTest(unittest.TestCase):
             shot['depends_on'] = []
             shot['sequence_plan'] = copy.deepcopy(shot['sequence_plan'])
             shot['sequence_plan']['sequence_id'] = 'silent-seq-%d' % i
+            shot['sequence_plan']['dramatic_event'] = '第%d个独立测试静默动作，用于验证长文件导出。' % i
             if i == 0:
                 shot['sequence_plan']['boundary_before'] = {
                     'reason_code': 'scene_opening',
