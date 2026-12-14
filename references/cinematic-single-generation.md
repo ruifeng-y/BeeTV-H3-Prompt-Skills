@@ -259,7 +259,7 @@
 3. retention_analysis：只说明引用素材需要保留的身份、空间或声音属性，不把每个镜头的动作锁死。
 4. detailed_description：按播放顺序写镜头、构图、人物调度、动作、摄影机运动、切点、对白和必要的声音提示。正文使用本 Skill 既定中文写法及 H3 切点锚点。
 5. overall_soundscape：写实际存在的环境声、动作声和群体反应声，明确与对白的先后关系。
-6. non_diegetic_music：按项目设置填写；项目不使用配乐时写 N/A。
+6. non_diegetic_music：按项目设置填写；项目不使用配乐时写 `无非叙事配乐。`，不得使用 `N/A`。
 
 资产绑定继续遵守画布适配契约：@编号_名称 只写在本段唯一的“引用资产：”行；局部 Picture、Subject、Audio 按本次实际上传和引用顺序映射，并在 detailed_description 中实际调用。不要把 @资产名当作画面正文，也不要把项目全局编号误当成本段 Picture 序号。
 
