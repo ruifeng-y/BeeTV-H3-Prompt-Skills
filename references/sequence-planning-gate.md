@@ -74,7 +74,9 @@
 4. 完整事件超过本项目明确设置的单次时长上限，且在自然语意/动作节点无法整体承载；
 5. 有证据的 H3 平台单次生成能力边界。
 
-每个不合并的边界必须记录 `reason_code`、具体事实、被尝试过的合并方式，以及为什么无法合并。不得用“台词结束”“换人说话”“需要反应镜头”“方便生成”“节奏更好”作为理由。
+每个不合并的边界必须记录 `reason_code`、具体事实、被尝试过的合并方式，以及为什么无法合并。`reason_code` 仅允许：`scene_opening`、`time_jump`、`location_jump`、`previous_event_completed`、`project_duration_cap`、`verified_platform_limit`。不得用“台词结束”“换人说话”“需要反应镜头”“方便生成”“节奏更好”作为理由。
+
+非首个 Sequence 的 `boundary_before` 必须包含 `reason_detail` 和 `merge_review`。`merge_review` 必须逐项填写布尔值 `same_scene`、`same_time`、`same_goal`、`causal_continuity`、`dialogue_continuity`、`emotional_continuity`，并以 `merge_attempt` 记录尝试过的合并方式。`project_duration_cap` 还必须填写 `combined_estimated_seconds`，且严格大于项目 `settings.generation_max_seconds`；`verified_platform_limit` 必须有 `settings.platform_verified=true` 和 `platform_evidence`。首个 Sequence 的 `boundary_before.reason_code` 固定为 `scene_opening`。
 
 **项目约定上限与平台实测能力必须分开：**例如项目设置 10 秒上限，只能记为 `project_duration_cap`，不能写成“H3 平台最多 10 秒”。只有真实平台测试证据才能记为 `verified_platform_limit`。如果超出项目上限，应按自然戏剧节点拆分，不得逐句拆分。
 
@@ -93,6 +95,45 @@ Shot 数量不决定 Sequence 数量。一个 Sequence 可只有一个 Shot，�
 - `source_lines[]` 只用于原文来源、对白完整性与声音归属，不得作为切段驱动器。
 - 不得为了让台词条目各自拥有时间窗而先拆 segment；先分配 Sequence 时长，再给内部台词安排不重叠、自然的时间窗。
 - 相邻 segment 的 `transition`、`entry_state`、`exit_state` 必须与 Sequence Map 一致。
+
+### `sequence_plan` 持久化结构
+
+每个 `segments[]` 都必须保存同名 `sequence_plan` 对象，字段名与上文 Sequence Map 一致。以下为边界对象示例（仅示意字段，不是可复制的剧情事实）：
+
+```json
+{
+  "sequence_id": "seq-002",
+  "dramatic_event": "完整事件的一句话描述",
+  "source_scope": "所覆盖的台本事件范围",
+  "trigger": "触发本段行动的事实",
+  "goal_or_conflict": "人物目标或冲突",
+  "progression": "按顺序概述连续Beat",
+  "turning_point": "关键变化",
+  "outcome": "本段结果",
+  "continuity_in": "开始前已成立的状态",
+  "visible_opening_action": "视频开始后第一个可见动作",
+  "visible_outgoing_action": "自然交给后段的动作",
+  "continuity_out": "结束后成立的状态",
+  "dialogue_bundle": "包含的对白、说话人及顺序",
+  "duration_basis": "对白/动作/反应时长预算及估算依据",
+  "boundary_before": {
+    "reason_code": "project_duration_cap",
+    "reason_detail": "合并后超过项目上限的具体事实",
+    "combined_estimated_seconds": 14,
+    "merge_review": {
+      "same_scene": true,
+      "same_time": true,
+      "same_goal": true,
+      "causal_continuity": true,
+      "dialogue_continuity": true,
+      "emotional_continuity": true,
+      "merge_attempt": "尝试过的同构图/连续运镜/内部切镜方案及失败原因"
+    }
+  }
+}
+```
+
+导出器只验证结构化规划证据，不会替模型判断戏剧意义是否正确；语义仍须由完整场景和源台本审查。结构字段齐全也不代表自动证明合并决定正确。
 
 ## 3. 防止“看起来减少了段数，实际仍按台词切段”
 
