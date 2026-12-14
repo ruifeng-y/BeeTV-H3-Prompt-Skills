@@ -277,7 +277,7 @@ class FullReferenceExportTest(unittest.TestCase):
             full.structural_check(text.replace('引用资产：' + first, '引用资产：' + changed, 1),
                                   self.project, self.numbering)
 
-    def test_absent_music_is_explicit_chinese_and_soundscape_stays_authored(self):
+    def test_absent_music_uses_na_and_soundscape_stays_authored(self):
         for value in ('', 'No non-diegetic music.', 'NO BGM', '无配乐。', 'N/A'):
             with self.subTest(value=value):
                 self.assertEqual(full._music_text(value), 'N/A')
@@ -377,6 +377,15 @@ class FullReferenceExportTest(unittest.TestCase):
         project['segments'][0]['prompt']['complete_silence'] = True
         with self.assertRaisesRegex(ValueError, '含有声对白'):
             full.render_full(project, self.numbering)
+        silent = copy.deepcopy(self.project)
+        silent['segments'][1]['prompt']['complete_silence'] = True
+        silent['segments'][1]['prompt']['music'] = '柔和钢琴配乐。'
+        with self.assertRaisesRegex(ValueError, 'non_diegetic_music'):
+            full.render_full(silent, self.numbering)
+        silent['segments'][1]['prompt']['music'] = '无配乐。'
+        silent['segments'][1]['prompt']['soundscape'] = '公交车发动机声。'
+        with self.assertRaisesRegex(ValueError, '不得同时填写环境声'):
+            full.render_full(silent, self.numbering)
 
     def test_sequence_plan_is_required_before_formal_export(self):
         project = copy.deepcopy(self.project)
