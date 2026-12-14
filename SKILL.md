@@ -116,6 +116,7 @@ python scripts/canvas_bundle.py check 完整资产与H3分镜.txt --project 项�
 | 分集、细纲、兑现和自然预算 | [分集方法](references/short-drama-outline.md) |
 | 完成剧本转镜头 | [制作流程](references/production-workflow.md)、[短剧生产](references/short-drama-production.md) |
 | 音色、台词、内心声、画外声 | [声音与归属](references/short-drama-speech-and-sound.md) |
+| Sequence规划、相邻合并审查与生成边界 | [Sequence规划门禁](references/sequence-planning-gate.md)、[连续场景式生成契约](references/continuous-sequence-generation.md) |
 | 自然语速、生成片段和接续 | [时间轴](references/short-drama-timeline-format.md)、[时间表](references/plan-contract.md) |
 | 持物、自然表演、自拍或DV | [自然表演](references/natural-direction.md) |
 | 真人电影级单次生成导演设计 | [电影级导演规范](references/cinematic-single-generation.md)、[连续场景式生成契约](references/continuous-sequence-generation.md)、[叙事运镜](references/narrative-camera.md) |
