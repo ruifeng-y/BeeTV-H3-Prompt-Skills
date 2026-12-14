@@ -128,6 +128,7 @@ python scripts/canvas_bundle.py check 完整资产与H3分镜.txt --project 项�
 | 用户要求当前文稿检查 | [成稿检查](references/short-drama-shot-finishing-checklist.md)、[提示词卫生](references/short-drama-prompt-hygiene.md) |
 | 用户要求已生成视频审片 | 先实际看片听音，再读[成片检查](references/qa-rubric.md) |
 | 用户点名案例和原始提示词 | [GoodCase查询](references/goodcase-search.md) |
+| 中文六字段、对白时序、素材保留和第三轮修复边界 | [第三轮中文 H3 修复说明](references/third-round-chinese-h3-repair.md) |
 
 按当前任务读取必要资料，不一次加载全部文件。默认使用本目录方法；用户明确要求外部协作时核实真实技能与工具，把结果并入同一项目，并遵守本项目台本与六字段交付约定。
 
