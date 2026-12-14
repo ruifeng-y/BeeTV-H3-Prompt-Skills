@@ -345,7 +345,9 @@ class FullReferenceExportTest(unittest.TestCase):
 
     def test_previous_event_completed_cannot_claim_same_goal_and_causal_continuity(self):
         project = copy.deepcopy(self.project)
-        review = project['segments'][1]['sequence_plan']['boundary_before']['merge_review']
+        boundary = project['segments'][1]['sequence_plan']['boundary_before']
+        boundary['reason_code'] = 'previous_event_completed'
+        review = boundary['merge_review']
         review['same_goal'] = True
         review['causal_continuity'] = True
         with self.assertRaisesRegex(ValueError, '矛盾'):
@@ -374,6 +376,7 @@ class FullReferenceExportTest(unittest.TestCase):
         rendered = full.render_full(project, self.numbering)
         block = rendered.split('【第2段｜6秒】', 1)[1]
         self.assertEqual(full.parse_six_fields(block, 2)['overall_soundscape'], 'N/A')
+        project['segments'][0]['prompt']['soundscape'] = 'N/A'
         project['segments'][0]['prompt']['complete_silence'] = True
         with self.assertRaisesRegex(ValueError, '含有声对白'):
             full.render_full(project, self.numbering)
@@ -440,7 +443,9 @@ class FullReferenceExportTest(unittest.TestCase):
         detail = fields['detailed_description']
         self.assertEqual(re.findall(r'\[Shot (\d+)\]', detail), ['1', '2', '3'])
         self.assertEqual(len(full.SHOT_CUT.findall(detail)), 2)
-        self.assertIn('本 Sequence 的实际出镜镜头', fields['retention_analysis'])
+        self.assertIn('<Subject 1>: fully_preserved', fields['retention_analysis'])
+        self.assertIn('<Subject 3>: fully_preserved', fields['retention_analysis'])
+        self.assertIn('<Audio 1>: reference', fields['retention_analysis'])
         self.assertEqual(full.structural_check(text, project, self.numbering), (2, 5))
 
 
