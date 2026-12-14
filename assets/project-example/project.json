@@ -9,7 +9,7 @@
   },
   "settings": {
     "generation_min_seconds": 4,
-    "generation_max_seconds": 15,
+    "generation_max_seconds": 10,
     "supported_modes": [
       "Ref2VA"
     ],
@@ -18,7 +18,7 @@
     "image_model": "",
     "video_model": "MiniMax H3",
     "speaker_scope": "project",
-    "configuration_note": "MiniMax H3 是固定视频目标。生图模型刻意留空；只在需要生成图片时使用明确的项目选择或实际可用的工具。4-15 秒区间、Ref2VA 模式与画幅属于工程示例设置，不是已验证的平台能力。ready 导出前核实并更新这些生产设置，不要替换 H3 视频目标。",
+    "configuration_note": "MiniMax H3 是固定视频目标。生图模型刻意留空；只在需要生成图片时使用明确的项目选择或实际可用的工具。4-10 秒区间属于本示例项目的规划上限，不是已验证的平台能力；platform_verified=false。ready 导出前核实并更新生产设置。",
     "style_words": "电影感3D动画，成年人体态自然，五官清晰且彼此有区分，白天柔和窗光"
   },
   "source_lines": [
@@ -254,8 +254,8 @@
           "line_id": "line-1",
           "text": "你好，站累了吧，这个位置给你。",
           "start": 0.7,
-          "end": 5.0,
-          "estimated_seconds": 4.0,
+          "end": 5,
+          "estimated_seconds": 4,
           "channel": "diegetic",
           "voice_id": "man-voice",
           "delivery": "安静自然，回应前有一小段听的空隙"
@@ -270,7 +270,27 @@
           "voice_id": "woman-voice",
           "delivery": "轻而自然，礼貌简短，接得稍慢"
         }
-      ]
+      ],
+      "sequence_plan": {
+        "sequence_id": "seq-offer",
+        "dramatic_event": "男子提出让座，女子接受提议，双方形成让座共识。",
+        "source_scope": "line-1 至 line-2；覆盖提出让座与接受的完整对白轮次。",
+        "trigger": "男子注意到女子站在过道，主动提出把座位让给她。",
+        "goal_or_conflict": "男子希望让出座位，女子礼貌接受；两人的交流形成明确决定。",
+        "progression": "男子抬眼并提出让座；女子听完后回应谢谢。",
+        "turning_point": "女子明确接受座位，口头交流完成。",
+        "outcome": "让座共识已经形成，男子仍坐在座位上，下一步开始执行让座动作。",
+        "continuity_in": "公交车行驶中；男子坐在靠右窗蓝色座位，女子站在其左侧过道，手机在女子左手。",
+        "visible_opening_action": "男子从自然坐姿中抬眼看向站立的女子并开口。",
+        "visible_outgoing_action": "女子说完谢谢，男子准备起身。",
+        "continuity_out": "男子仍坐在蓝色座位上；女子仍站在座位左侧；手机仍在女子左手。",
+        "dialogue_bundle": "line-1（男子现场对白）→ line-2（女子现场对白）；按原顺序完整保留。",
+        "duration_basis": "两句对白及自然听说间隔约需8秒；动作起势留在下一段，估算值而非实测。",
+        "boundary_before": {
+          "reason_code": "scene_opening",
+          "reason_detail": "本场景第一个Sequence。"
+        }
+      }
     },
     {
       "scene_id": "bus",
@@ -366,7 +386,7 @@
           ]
         },
         {
-          "at": 4.0,
+          "at": 4,
           "kind": "sit_after_seat_is_clear",
           "reason": "男子让开座垫之后，女子转身在同一个蓝色座位上坐下。男子仍站在座位右侧。她的手机一直在左手。",
           "changes": [
@@ -422,7 +442,37 @@
         "kind": "cut",
         "reason": "两句台词都说完之后才切。切之前先保留上一段的退出状态。"
       },
-      "dialogue": []
+      "dialogue": [],
+      "sequence_plan": {
+        "sequence_id": "seq-transfer",
+        "dramatic_event": "男子执行已经达成共识的让座行动，女子在座位完全空出后坐下。",
+        "source_scope": "承接 line-2 之后的连续可见动作；无新增对白。",
+        "trigger": "上一Sequence中女子已接受让座，男子开始执行。",
+        "goal_or_conflict": "完成让座，同时保持男子让开座位后女子再落座的动作因果。",
+        "progression": "男子从座位起身并向右侧让开；座垫空出；女子转身坐下。",
+        "turning_point": "男子完全让开座垫，座位变为空置。",
+        "outcome": "女子坐在蓝色座位上，男子站在座位右侧过道。",
+        "continuity_in": "男子仍坐在蓝色座位上；女子仍站在座位左侧过道；手机仍在女子左手。",
+        "visible_opening_action": "男子开始从座位起身，身体向右侧让开。",
+        "visible_outgoing_action": "女子完成落座，男子站在座位右侧。",
+        "continuity_out": "女子坐在靠右窗的蓝色座位，手机在左手；男子站在座位右侧过道，座垫由女子占用。",
+        "dialogue_bundle": "无新增对白；不得重复上一Sequence已经完成的两句台词。",
+        "duration_basis": "起身、让位、座垫空出、女子转身落座约需6秒，按动作预算估算。",
+        "boundary_before": {
+          "reason_code": "project_duration_cap",
+          "reason_detail": "两段属于同一让座事件；完整表演估算约14秒，超过本示例项目10秒的工程上限，因此在口头共识完成、身体动作开始前拆分。该上限不是H3平台能力声明。",
+          "combined_estimated_seconds": 14,
+          "merge_review": {
+            "same_scene": true,
+            "same_time": true,
+            "same_goal": true,
+            "causal_continuity": true,
+            "dialogue_continuity": true,
+            "emotional_continuity": true,
+            "merge_attempt": "已尝试将两轮对白、男子起身让位及女子落座编排为同一连续表演；可用双人中景及一次内部切镜完成，但完整动作预算约14秒，超过项目10秒上限。"
+          }
+        }
+      }
     }
   ],
   "outputs": []
