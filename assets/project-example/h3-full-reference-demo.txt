@@ -165,7 +165,7 @@ subject_definitions:
 <Audio 1> 是 <Subject 1>（S1）的音色参考，项目 V1_让座男子_声音参考；只参考稳定音色，不复制试听词句。
 <Audio 2> 是 <Subject 2>（S2）的音色参考，项目 V2_乘车女子_声音参考；只参考稳定音色，不复制试听词句。
 summary:
-[reference generation + audio reference] 本段成片，使用 <Subject 1>、<Subject 2>、<Subject 3>，人声稳定音色取自 <Audio 1>、<Audio 2>；沿用原有叙事节奏与信息渠道。
+本次连续生成中，使用 <Subject 1>、<Subject 2>、<Subject 3>，人声稳定音色取自 <Audio 1>、<Audio 2>；沿用原有叙事节奏与信息渠道。
 retention_analysis:
 <Subject 1>（出现在 [Shot 1]）: fully_preserved - 保留引用的人物身份与服装；只按本镜需要变化动作、视角或表情。
 <Subject 2>（出现在 [Shot 1]）: fully_preserved - 保留引用的人物身份与服装；只按本镜需要变化动作、视角或表情。
@@ -181,7 +181,7 @@ detailed_description:
 <Subject 1> (S1) 现场开口，使用 <Audio 1> 的稳定音色并配合自然口型，演绎：安静自然，回应前有一小段听的空隙。 (S1) says: <d>[Chinese] 你好，站累了吧，这个位置给你。</d>
 <Subject 2> (S2) 现场开口，使用 <Audio 2> 的稳定音色并配合自然口型，演绎：轻而自然，礼貌简短，接得稍慢。 (S2) says: <d>[Chinese] 谢谢。</d>
 overall_soundscape: 公交车低沉的发动机声与轻微路噪，底下是清楚、不急的对白。无其他人声。
-non_diegetic_music: N/A
+non_diegetic_music: 无非叙事配乐。
 
 【第2段｜6秒】
 引用资产：@C1_让座男子；@C2_乘车女子；@SC1_公交车_靠窗座位
@@ -191,7 +191,7 @@ subject_definitions:
 <Subject 2> 引自 <Picture 2>，是出镜身份「乘车女子」（项目 C2_乘车女子），须保留脸部结构、符合年龄的体态比例、发型与已确认服装。
 <Subject 3> 引自 <Picture 3>，是视觉环境「公交车_靠窗座位」（项目 SC1_公交车_靠窗座位），须保留原有建筑布局、陈设道具、材质、光照方向与空间关系。
 summary:
-[reference generation] 本段成片，使用 <Subject 1>、<Subject 2>、<Subject 3>；沿用原有叙事节奏与信息渠道。
+本次连续生成中，使用 <Subject 1>、<Subject 2>、<Subject 3>；沿用原有叙事节奏与信息渠道。
 retention_analysis:
 <Subject 1>（出现在 [Shot 1]）: fully_preserved - 保留引用的人物身份与服装；只按本镜需要变化动作、视角或表情。
 <Subject 2>（出现在 [Shot 1]）: fully_preserved - 保留引用的人物身份与服装；只按本镜需要变化动作、视角或表情。
