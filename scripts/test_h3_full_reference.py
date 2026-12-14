@@ -303,8 +303,13 @@ class FullReferenceExportTest(unittest.TestCase):
         dialogue = [full._line_for_dialogue(project, item) for item in segment['dialogue']
                     if item.get('channel') != 'on_screen_text']
         ordered = '[Shot 1] 连续中景，' + ' '.join(declared) + '。'
-        for wording in dialogue:
-            ordered += ' 角色在动作过程中开口：<d>[Chinese] ' + wording + '</d>'
+        source = {item['id']: item for item in project.get('source_lines', [])}
+        for entry in segment['dialogue']:
+            if entry.get('channel') == 'on_screen_text':
+                continue
+            owner = entry.get('speaker_id') or source.get(entry.get('line_id'), {}).get('speaker_id')
+            ordered += ' 角色在动作过程中开口 (%s) says: <d>[Chinese] %s</d>' % (
+                self.numbering['speaker_numbering'][owner], full._line_for_dialogue(project, entry))
         segment['prompt']['h3_detailed_description'] = ordered
         rendered = full.render_full(project, self.numbering)
         block = rendered.split('【第1段｜8秒】', 1)[1].split('【第2段', 1)[0]
