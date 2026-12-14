@@ -1,0 +1,931 @@
+================================================================
+《第1章 陨落的天才》完整资产与H3六字段画布导入稿（当前规则版 2026-12-13）
+================================================================
+
+【项目设置】
+- 任务类型：小说改编（performance 级）
+- 原文来源：第1章 陨落的天才.txt（仅本次提供范围）
+- 画面风格：现实真人风格（实景质感仙侠电影，真人实拍质感）
+- 视频画幅：16:9
+- 单段时长上限：10秒
+- 视频引擎：MiniMax H3 Ref2VA 全参考
+- 分镜结构：Scene（萧家测验广场·白日）× 27 个 Sequence；每段默认一次 H3 生成，总时长 225 秒
+- 声音身份：S1 萧炎｜S2 萧媚｜S3 萧薰儿｜S4 中年测验员｜S5 广场族人群像众声
+- 台本依据：同目录《第1章_陨落的天才_中文台本.txt》（本次执行稿）
+- 资产编号遵循当前规则：编号_主体_区别，半角下划线；引用资产行使用 @ 前缀
+
+【关键锁定句】碑面文字"斗之力，三段！""斗之气：七段！""斗之气：九段！级别：高级！"；"萧炎，斗之力，三段！级别：低级！""我现在还有资格让你怎么叫么？""要能放下，才能拿起，提放自如，是自在人！""薰儿相信，你会重新站起来，取回属于你的荣耀与尊严……""这世界，本来就不属于我。"
+
+【改动说明（performance 授权内，其余原句保留）】
+1. 群众嘲讽五句精炼为三句，保留嘲讽两句与惋惜一句。
+2. 萧媚背景叙述（原文第26–32行）精炼为三句内心声，保留关键事实：不在同一阶层、三年前为家族百年内最年轻天才、斗之气旋一夜化为乌有、跌落不如普通人。
+3. "斗之气一至十段"规则说明句删去，信息由测验员台词承载。
+4. 叙述"是的，第二人，那位第一人，便是褪去了天才光环的萧炎"转为萧媚内心声（她全程在场，知情边界成立）。
+5. "刻薄势力"按文意规范为"势利"；碑面文字为无声画内文字，不发声、不加字幕。
+
+================================================================
+一、资产区
+================================================================
+
+## C1_萧炎_落魄少年
+
+- 资产编号：C1
+- 资产名称：C1_萧炎_落魄少年
+- 用途：角色参考
+- 建议画幅：2:3
+
+类型：人物资产
+用途：形象
+性别：男
+年龄感：约十五岁少年，失魂落魄的压抑状态
+风格：实景质感仙侠电影，真人实拍质感，自然肤质，低饱和暖灰色板
+外貌设定：
+清秀端正的少年脸庞，脸型偏瘦削，下颌线柔和；
+漆黑眸子，眼神木然压抑，眉形清细，鼻梁挺直，唇色偏淡；
+整体气质清秀中带着落魄与格格不入的沉静，辨识点是"清瘦稚嫩而不阴郁"，与其他角色以瘦削脸型与细眉区分。
+发型：
+黑发在脑后束起一半，余发散落额前与耳侧，发丝干涩略乱。
+体型：
+十五岁少年的瘦削身形，肩背微含，站姿低沉，手形偏瘦、指节分明。
+服装：
+洗旧的灰青色布袍，袖口磨损起毛，腰系同色布带，脚穿黑色布靴。
+情绪基调：
+压抑、自嘲、落寞；面对善意时流露一丝不易察觉的软化，不把一时剧情反应固定为永久表情。
+负面约束：
+排除Q版、多人同框、拼贴、畸形手指、鲜艳服饰、偶像浓妆、成人化面孔。
+
+## C2_萧媚_测验日裙装
+
+- 资产编号：C2
+- 资产名称：C2_萧媚_测验日裙装
+- 用途：角色参考
+- 建议画幅：2:3
+
+类型：人物资产
+用途：形象
+性别：女
+年龄感：约十四岁少女，测验日的鲜亮得意状态
+风格：实景质感仙侠电影，真人实拍质感，自然肤质，低饱和暖灰色板
+外貌设定：
+稚气未脱的小脸蕴含淡淡妩媚，清纯与妩媚并存，非绝色但讨喜自然；
+杏眼圆润，眉弯柔和，唇色红润，圆脸偏饱满，与萧炎的瘦削脸型、薰儿的清冷鹅蛋脸明确区分。
+发型：
+深棕色长发编成单辫垂在肩侧，鬓边留碎发。
+体型：
+娇小少女身形，动作轻快。
+服装：
+浅杏色襦裙，腰束淡黄丝带，脚穿绣花布鞋。
+情绪基调：
+活泼、爱慕虚荣但本性不坏，得意时嘴角上扬，嫉妒时皱浅眉。
+负面约束：
+排除成人化浓妆、Q版、多人同框、拼贴、畸形手指、现代化服饰。
+
+## C3_萧薰儿_紫裙少女
+
+- 资产编号：C3
+- 资产名称：C3_萧薰儿_紫裙少女
+- 用途：角色参考
+- 建议画幅：2:3
+
+类型：人物资产
+用途：形象
+性别：女
+年龄感：约十四岁少女，清冷淡雅的脱俗气质
+风格：实景质感仙侠电影，真人实拍质感，自然肤质，低饱和暖灰色板
+外貌设定：
+协调而独特的少女五官：鹅蛋脸，远山眉，清澈杏眼，秀挺鼻梁，淡色唇，肤色雪白；
+气质如清莲初绽，平静自持，美貌与气度在同辈少女之上，辨识点是"清冷澄净的眼与端正仪态"，保持少女的清雅感，不做成人化。
+发型：
+乌黑长发半挽，一支素银簪固定，余发披垂过肩。
+体型：
+纤细少女身形，仪态端正，行走如莲步轻移。
+服装：
+紫色长裙镶黑金丝纹，紫袖宽松垂坠，腰系同色丝绦，脚穿淡紫绣鞋。
+情绪基调：
+清冷、平静、内里温润；对萧炎时眼底有认真与暖意，不以表情大开大合。
+负面约束：
+排除成人化浓妆、艳丽头饰、Q版、多人同框、拼贴、畸形手指。
+
+## C4_中年测验员
+
+- 资产编号：C4
+- 资产名称：C4_中年测验员
+- 用途：角色参考
+- 建议画幅：2:3
+
+类型：人物资产
+用途：形象
+性别：男
+年龄感：约四十五岁中年执事
+风格：实景质感仙侠电影，真人实拍质感，自然肤质，低饱和暖灰色板
+外貌设定：
+面容普通偏瘦硬，眉毛粗直，眼神漠然，下颌蓄短须，符合家族执事的职业状态，不套偶像脸。
+发型：
+灰黑头发束起，戴深色布冠。
+体型：
+中等偏壮实，站姿笔直。
+服装：
+深灰色家族执事袍，腰挂牌饰，黑色布靴。
+情绪基调：
+公事公办的漠然，仅在成绩出众时偶尔露出难得笑意。
+负面约束：
+排除凶恶脸谱化、Q版、多人同框、拼贴、夸张官服。
+
+## G1_广场族人_白日
+
+- 资产编号：G1
+- 资产名称：G1_广场族人_白日
+- 用途：群像参考
+- 建议画幅：16:9
+
+类型：群像资产
+用途：群像
+风格：实景质感仙侠电影，真人实拍质感，自然肤质，低饱和暖灰色板
+群像构成：
+乌坦城萧家广场围观族人约二十至三十人，男女老少混杂，以少年少女与中年族人为主；
+按年龄、身份与生活状态自然设计长相，普通自然好看，不统一偶像脸，也不刻意丑化；
+表情分布：讥笑、摇头、交头接耳、惋惜轻叹、羡慕低呼、敬畏屏息并存，各自独立反应，不全员同步。
+服装：
+各色布袍、绸衫、短褐，以灰青、靛蓝、褐色为主，个别佩族徽腰牌。
+情绪基调：
+看热闹的松散人群质感，立场随成绩变化，分出前景、中景、背景的可见层次。
+负面约束：
+排除重复复制面孔、拼贴、畸形肢体、现代化服饰、水印。
+
+## SC1_萧家测验广场_白日
+
+- 资产编号：SC1
+- 资产名称：SC1_萧家测验广场_白日
+- 用途：场景参考
+- 建议画幅：16:9
+
+类型：场景资产
+用途：场景
+风格：实景质感仙侠电影，真人实拍质感，低饱和暖灰色板，白日自然光
+空间布局：
+无人空镜。乌坦城萧家宽大青石广场，中央偏左立一座漆黑方形魔石碑，碑面平整可发光显示大字，碑下设石阶；
+碑前留出空场，右侧空地供受测队伍排列，广场四周有环廊与出入口。
+材质陈设：
+青石地面微微磨损，魔石碑为整块黑石打磨、边缘泛冷光；
+四周立数面族徽旗帜，背景是萧家厅堂的白墙飞檐。
+光线机位：
+白日自然顶光略偏午后，光线明亮、影子短；
+机位平视或低角度均可覆盖碑台与广场纵深。
+画面约束：
+保留碑台、广场纵深与队伍空位的布局关系，不引入人物或额外剧情事实。
+负面约束：
+人物、人群、人影、人物倒影、假人、拼贴、水印。
+
+## V1_萧炎_主声
+
+- 资产编号：V1
+- 资产名称：V1_萧炎_主声
+- 用途：声音参考
+
+类型：声音资产
+用途：声音参考
+声音身份：S1
+对应人物：C1_萧炎_落魄少年
+声音年龄：约十五岁少年，变声期前的清瘦声区
+语言：标准自然普通话
+一、核心声音身份（不可随意改变）：
+偏薄而清的少年声，中低区略发紧，共鸣位置偏前，整体是"清瘦里压着一点沉"的少年嗓；
+核心辨识特征：清瘦、偏低、压得住的少年声。
+它不是浑厚的青年男声，不能变成成熟大叔音，也不能变成明亮跳脱的少女音。
+二、发声与语言习惯：
+基础语速偏慢；咬字清楚；
+共鸣偏前，气息浅而收着；
+句尾常向下收，气口短促；
+情绪压抑时音量不抬高，而是发紧。
+三、角色情绪表达边界：
+平静时近乎木然的平直；
+自嘲时尾音带气声轻笑；
+痛苦时声音收紧、呼吸可闻；
+面对善意时稍软但依旧低缓；
+所有变化属于表演变化，不得改变基础声纹。
+四、声音一致性约束：
+现场对白与内心独白均使用同一声音身份 S1 与本资产音色；
+必须保持清瘦少年质感与偏低音区；
+禁止成熟化、幼态化、过度沙哑、机械音、声纹漂移、背景音乐、混响。
+五、初始参考音频生成要求：
+从零建立该声音身份的单人纯人声，不依赖已有参考音频；
+录音要求：单人独白；干净自然的近距离录音；无背景音乐、无环境音；无混响、无设备滤波；不添加其他人物声音；保留自然呼吸和真实口腔发声质感。
+六、初始试听文本：
+「斗之力，三段。」
+「整整三年，无论怎么修炼，都停在原地。」
+「呵，如今的我，还配叫天才吗。」
+表演要求：三句保持同一声音身份；第一句木然低缓，第二句压抑发紧，第三句带自嘲气声；不改变基础声线；
+三句均为完整可说的自然句子，合计约 35 个发音字，生成参考音频目标 10 秒左右。
+
+## V2_萧媚_主声
+
+- 资产编号：V2
+- 资产名称：V2_萧媚_主声
+- 用途：声音参考
+
+类型：声音资产
+用途：声音参考
+声音身份：S2
+对应人物：C2_萧媚_测验日裙装
+声音年龄：约十四岁少女，清亮偏甜的声区
+语言：标准自然普通话
+一、核心声音身份（不可随意改变）：
+清亮偏甜的少女声，音区偏中高，尾音微翘，辨识点是"清甜里带一点骄气"；
+它不是低沉女声，不能变成成熟御姐音，也不能刻意装嗲失真。
+二、发声与语言习惯：
+基础语速中等偏快；咬字轻快；
+气息浅，句尾自然上扬；
+得意时音量略抬，失落时音量收小。
+三、角色情绪表达边界：
+轻快得意时明亮上扬；
+嫉妒或不服时压低、带酸味；
+叹息时短促收气；
+所有变化属于表演变化，不得改变基础声纹。
+四、声音一致性约束：
+现场对白与内心独白均使用同一声音身份 S2 与本资产音色；
+必须保持清亮少女质感；
+禁止成熟化、幼态化、机械音、声纹漂移、背景音乐、混响。
+五、初始参考音频生成要求：
+从零建立该声音身份的单人纯人声，不依赖已有参考音频；
+录音要求：单人独白；干净自然的近距离录音；无背景音乐、无环境音；无混响、无设备滤波；不添加其他人物声音；保留自然呼吸和真实口腔发声质感。
+六、初始试听文本：
+「又到家族测验的日子了。」
+「这次我一定要测出个好成绩。」
+「让大家都看看，我萧媚可不是只会贪玩的性子。」
+表演要求：三句保持同一声音身份；第一句轻快，第二句带期待，第三句小得意；不改变基础声线；
+三句均为完整可说的自然句子，合计约 45 个发音字，生成参考音频目标 10 秒左右。
+
+## V3_萧薰儿_主声
+
+- 资产编号：V3
+- 资产名称：V3_萧薰儿_主声
+- 用途：声音参考
+
+类型：声音资产
+用途：声音参考
+声音身份：S3
+对应人物：C3_萧薰儿_紫裙少女
+声音年龄：约十四岁少女，清雅温润偏轻的声区
+语言：标准自然普通话
+一、核心声音身份（不可随意改变）：
+清雅温润、偏轻偏柔的少女声，字字清楚，共鸣柔和，辨识点是"清冷外表下带着暖意的柔嗓"；
+它不是冷淡僵硬的播报腔，不能变成娇嗔甜腻音，也不能变成成熟女声。
+二、发声与语言习惯：
+基础语速偏慢；咬字清晰讲究；
+气息平稳绵长；
+句尾柔和下沉；
+自称"薰儿"时字音轻柔。
+三、角色情绪表达边界：
+平静问候时清而淡；
+认真表态时语气放稳、字距拉开；
+害羞绯红时音量略收、带一点迟疑的软；
+所有变化属于表演变化，不得改变基础声纹。
+四、声音一致性约束：
+现场对白与内心独白均使用同一声音身份 S3 与本资产音色；
+必须保持清雅柔润质感；
+禁止冷淡机械腔、甜腻化、声纹漂移、背景音乐、混响。
+五、初始参考音频生成要求：
+从零建立该声音身份的单人纯人声，不依赖已有参考音频；
+录音要求：单人独白；干净自然的近距离录音；无背景音乐、无环境音；无混响、无设备滤波；不添加其他人物声音；保留自然呼吸和真实口腔发声质感。
+六、初始试听文本：
+「薰儿，见过各位叔伯。」
+「今天的测验，薰儿会尽力。」
+「无论结果如何，薰儿都不会让爷爷失望的。」
+表演要求：三句保持同一声音身份；第一句平静问候，第二句认真，第三句柔和坚定；不改变基础声线；
+三句均为完整可说的自然句子，合计约 39 个发音字，生成参考音频目标 10 秒左右。
+
+## V4_测验员_主声
+
+- 资产编号：V4
+- 资产名称：V4_测验员_主声
+- 用途：声音参考
+
+类型：声音资产
+用途：声音参考
+声音身份：S4
+对应人物：C4_中年测验员
+声音年龄：约四十五岁中年男声
+语言：标准自然普通话
+一、核心声音身份（不可随意改变）：
+低沉平直的中年男声，胸腔共鸣明显，语感公事公办，辨识点是"平直低稳、不带起伏的执事嗓"；
+它不是年轻男声，不能变成高亢嗓，也不能带谄媚腔。
+二、发声与语言习惯：
+基础语速中等；咬字利落；
+共鸣靠胸腔，气息稳；
+句尾平收；
+点名时字音加重、送得远。
+三、角色情绪表达边界：
+漠然公布时平直无起伏；
+难得笑意时语速略缓、尾音微松但仍庄重；
+所有变化属于表演变化，不得改变基础声纹。
+四、声音一致性约束：
+所有现场对白使用同一声音身份 S4 与本资产音色；
+必须保持低沉平直的中年质感；
+禁止年轻化、高亢化、机械音、声纹漂移、背景音乐、混响。
+五、初始参考音频生成要求：
+从零建立该声音身份的单人纯人声，不依赖已有参考音频；
+录音要求：单人独白；干净自然的近距离录音；无背景音乐、无环境音；无混响、无设备滤波；不添加其他人物声音；保留自然呼吸和真实口腔发声质感。
+六、初始试听文本：
+「测验开始，报上名来。」
+「手按碑面，闭目凝神即可。」
+「成绩如何，碑上自会显示，不必紧张。」
+表演要求：三句保持同一声音身份；第一句公事公办，第二句平稳交代，第三句略缓收尾；不改变基础声线；
+三句均为完整可说的自然句子，合计约 38 个发音字，生成参考音频目标 10 秒左右。
+
+## V5_广场族人_众声
+
+- 资产编号：V5
+- 资产名称：V5_广场族人_众声
+- 用途：声音参考
+
+类型：声音资产
+用途：声音参考
+声音身份：S5
+对应人物：G1_广场族人_白日（人群，非单人）
+声音年龄：混合声部，含少年、青年与中年男女族人
+语言：标准自然普通话
+一、核心声音身份（不可随意改变）：
+多声线分层构成的族人群体声：以两三名少年、一名中年妇人、一名年长男声为主要层次，松散真实、你一言我一语；
+核心辨识特征：多人松散接话的广场人群质感。
+它不是整齐的合唱腔，不能变成单人独白，也不能变成机械合声。
+二、发声与语言习惯：
+基础语速中等，接话自然、略有重叠感；
+咬字随角色层次各异，整体偏口语；
+句尾有交头接耳的碎感。
+三、角色情绪表达边界：
+嘲讽时带嗤笑与起哄；
+惋惜时放低放慢；
+羡慕与敬畏时压低声音、带惊叹气；
+立场变化只改语气，不改多声线构成。
+四、声音一致性约束：
+所有人群台词使用同一声音身份 S5 与本资产音色；
+必须保持分层多声线的松散人群质感；
+禁止整齐化、独人化、机械音、声纹漂移、背景音乐、混响。
+五、初始参考音频生成要求：
+从零建立该声音身份的群体分层干声，不依赖已有参考音频；
+录音要求：群体分层干声（男女多个声线分层录制后合成一条）；干净自然的近距与中距混合录音；无背景音乐、无环境音；无混响、无设备滤波；保留自然呼吸与真实人群松散质感，最终作为单一稳定声音身份使用。
+六、初始试听文本：
+「瞧，又轮到那废物上场了。」
+「听说这几年一点长进都没有。」
+「真是可惜了当年那个天才少年啊。」
+表演要求：三句保持同一群体声音身份；第一句嘲讽起哄，第二句不屑议论，第三句惋惜低叹；不改变声线构成；
+三句均为完整可说的自然句子，合计约 39 个发音字，生成参考音频目标 10 秒左右。
+
+================================================================
+二、连续 H3 六字段分镜（共 27 段，Scene：萧家测验广场·白日）
+================================================================
+
+【第1段｜9秒】
+引用资产：@SC1_萧家测验广场_白日；@C1_萧炎_落魄少年
+本段映射：<Picture 1> = SC1_萧家测验广场_白日；<Picture 2> = C1_萧炎_落魄少年
+subject_definitions:
+<Subject 1> 引自 <Picture 1>，是白日萧家测验广场与中央漆黑魔石碑环境。
+<Subject 2> 引自 <Picture 2>，是萧炎，约十五岁的落魄少年，灰青布袍，清秀稚嫩的脸庞。
+summary:
+[reference generation] 目标视频里碑面显示测验成绩，<Subject 2> 在 <Subject 1> 的碑旁承受结果，全段无台词。
+retention_analysis:
+<Subject 1>（出现在 [Shot 1]、[Shot 2]）: fully_preserved - 广场空间与魔石碑样式保留。
+<Subject 2>（出现在 [Shot 1]、[Shot 2]）: fully_preserved - 面容、发型与灰青布袍保留。
+detailed_description:
+[Shot 1] 画面为实景质感仙侠电影风格，真人实拍，自然肤质，低饱和暖灰色板。漆黑的魔石碑碑面大特写：碑面上浮现五个刺眼的发光大字"斗之力，三段！"，停留约三秒供人读清；随后镜头缓缓后拉并侧移，露出 <Subject 1> 中碑旁空场与垂手站立的 <Subject 2>。
+[Shot 2] At 00:04.500, the camera cuts to 萧炎中近景：他面无表情望着碑上大字，唇角挂着一抹自嘲；紧握的手掌因用力发白，指甲深深刺进掌心，带来一阵阵钻心的疼痛，他呼吸发紧却不出声。构图落定在他的半张侧脸与身后模糊的碑光同框。
+overall_soundscape: 白日广场低低的人声嗡鸣与风声贯穿，无台词。
+non_diegetic_music: N/A
+
+【第2段｜7秒】
+引用资产：@SC1_萧家测验广场_白日；@C1_萧炎_落魄少年；@C4_中年测验员；@G1_广场族人_白日；@V4_测验员_主声
+本段映射：<Picture 1> = SC1_萧家测验广场_白日；<Picture 2> = C1_萧炎_落魄少年；<Picture 3> = C4_中年测验员；<Picture 4> = G1_广场族人_白日
+subject_definitions:
+<Subject 1> 引自 <Picture 1>，是广场与魔石碑环境。
+<Subject 2> 引自 <Picture 2>，是碑旁静立的萧炎。
+<Subject 3> 引自 <Picture 3>，是中年测验员，深灰执事袍，面容漠然。
+<Subject 4> 引自 <Picture 4>，是广场四周围观的族人人群。
+<Audio 1> 是 <Subject 3> (S4) 的音色，项目 V4_测验员_主声。
+summary:
+[reference generation + audio reference] <Subject 3> 在 <Subject 1> 碑旁漠然公布成绩，话音落下后 <Subject 4> 骚动，<Subject 2> 在碑旁承受。
+retention_analysis:
+<Subject 1>（出现在 [Shot 1]、[Shot 2]）: fully_preserved - 广场与碑台布局保留。
+<Subject 2>（出现在 [Shot 1]、[Shot 2]）: fully_preserved - 落魄少年形象保留。
+<Subject 3>（出现在 [Shot 1]）: fully_preserved - 执事袍与漠然面容保留。
+<Subject 4>（出现在 [Shot 2]）: fully_preserved - 人群构成与服装保留。
+<Audio 1>: reference - 只参考音色，不复制试听语句。
+detailed_description:
+[Shot 1] 实景质感仙侠电影风格，真人实拍。中景：<Subject 1> 碑台旁，<Subject 3> 看了一眼碑上信息，语气漠然地公布成绩。<Subject 3> (S4) 使用 <Audio 1> 说：says: <d>[Chinese] 萧炎，斗之力，三段！级别：低级！</d>
+[Shot 2] At 00:05.000, the camera cuts to 广场全景：人头涌动的 <Subject 4> 中，话音落下后骤然带起一阵嘲讽的骚动；前景有人转头，中景有人指向 <Subject 2> 的方向，背景保持广场边界。<Subject 2> 依旧垂手站在碑旁，一动不动。
+overall_soundscape: 白日广场低低人声嗡鸣贯穿；嘲讽骚动声在测验员话音落下后才骤起，不压过台词。
+non_diegetic_music: N/A
+
+【第3段｜9秒】
+引用资产：@SC1_萧家测验广场_白日；@G1_广场族人_白日；@V5_广场族人_众声
+本段映射：<Picture 1> = SC1_萧家测验广场_白日；<Picture 2> = G1_广场族人_白日
+subject_definitions:
+<Subject 1> 引自 <Picture 1>，是白日广场环境。
+<Subject 2> 引自 <Picture 2>，是围观族人人群。
+<Audio 1> 是 <Subject 2> 的群像众声，项目 V5_广场族人_众声。
+summary:
+[reference generation + audio reference] <Subject 2> 中一名族人当众嘲讽碑前少年的成绩。
+retention_analysis:
+<Subject 1>（出现在 [Shot 1]）: fully_preserved - 广场环境保留。
+<Subject 2>（出现在 [Shot 1]）: fully_preserved - 人群构成与表情分布保留。
+<Audio 1>: reference - 只参考人群众声音色，不复制试听语句。
+detailed_description:
+[Shot 1] 实景质感仙侠电影风格，真人实拍。人群近景：<Subject 1> 白日广场上，<Subject 2> 前景一名抱臂的少年族人满脸讥笑，中景几人转头聚拢，背景保持广场边界。他 (S5) 使用 <Audio 1> 的人群众声嗤笑开口：says: <d>[Chinese] 三段？嘿嘿，果然不出我所料，这个'天才'这一年又是在原地踏步！</d> 话音落下，周围响起几声低笑与附和的点头。
+overall_soundscape: 广场人声嗡鸣贯穿；低笑与附和声在嘲讽句落下后才响起。
+non_diegetic_music: N/A
+
+【第4段｜6秒】
+引用资产：@SC1_萧家测验广场_白日；@G1_广场族人_白日；@V5_广场族人_众声
+本段映射：<Picture 1> = SC1_萧家测验广场_白日；<Picture 2> = G1_广场族人_白日
+subject_definitions:
+<Subject 1> 引自 <Picture 1>，是白日广场环境。
+<Subject 2> 引自 <Picture 2>，是围观族人人群。
+<Audio 1> 是 <Subject 2> 的群像众声，项目 V5_广场族人_众声。
+summary:
+[reference generation + audio reference] <Subject 2> 另一侧继续传来贬低的议论。
+retention_analysis:
+<Subject 1>（出现在 [Shot 1]）: fully_preserved - 广场环境保留。
+<Subject 2>（出现在 [Shot 1]）: fully_preserved - 人群构成与表情分布保留。
+<Audio 1>: reference - 只参考人群众声音色，不复制试听语句。
+detailed_description:
+[Shot 1] 实景质感仙侠电影风格，真人实拍。人群另一侧近景：<Subject 2> 中前景一名中年妇人掩口摇头，身旁青年啧了一声附和，中景有人聚拢点头，背景保持环廊与旗帜。妇人 (S5) 使用 <Audio 1> 的人群众声摇头开口：says: <d>[Chinese] 哎，这废物真是把家族的脸都丢光了。</d> 话音落下，身旁青年跟着摇头上前半步。
+overall_soundscape: 广场人声嗡鸣贯穿；附和啧声随议论自然出现。
+non_diegetic_music: N/A
+
+【第5段｜9秒】
+引用资产：@SC1_萧家测验广场_白日；@G1_广场族人_白日；@C1_萧炎_落魄少年；@V5_广场族人_众声
+本段映射：<Picture 1> = SC1_萧家测验广场_白日；<Picture 2> = G1_广场族人_白日；<Picture 3> = C1_萧炎_落魄少年
+subject_definitions:
+<Subject 1> 引自 <Picture 1>，是白日广场环境。
+<Subject 2> 引自 <Picture 2>，是围观族人人群。
+<Subject 3> 引自 <Picture 3>，是萧炎，落魄少年。
+<Audio 1> 是 <Subject 2> 的群像众声，项目 V5_广场族人_众声。
+summary:
+[reference generation + audio reference] <Subject 2> 中传来惋惜的轻叹，<Subject 3> 如利刺扎心般呼吸急促。
+retention_analysis:
+<Subject 1>（出现在 [Shot 1]、[Shot 2]）: fully_preserved - 广场环境保留。
+<Subject 2>（出现在 [Shot 1]）: fully_preserved - 人群构成保留。
+<Subject 3>（出现在 [Shot 2]）: fully_preserved - 落魄少年形象保留。
+<Audio 1>: reference - 只参考人群众声音色，不复制试听语句。
+detailed_description:
+[Shot 1] 实景质感仙侠电影风格，真人实拍。人群近景：<Subject 2> 中一位年长的族人望着碑台方向摇头，轻声叹息开口，他 (S5) 使用 <Audio 1> 的人群众声说：says: <d>[Chinese] 唉，昔年名闻乌坦城的天才少年，怎么落魄成这般模样了。</d>
+[Shot 2] At 00:06.500, the camera cuts to 萧炎中近景：这些不屑的嘲笑与惋惜轻叹，落在如木桩待在原地的 <Subject 3> 耳中，恍如一根根利刺扎进心脏；他胸口起伏、呼吸微微急促，垂在身侧的手缓缓收紧。构图落定在他收紧的指节与低垂的眼同框。
+overall_soundscape: 广场人声嗡鸣贯穿；惋惜轻叹先起，随后画面切到听者，无台词压场。
+non_diegetic_music: N/A
+
+【第6段｜10秒】
+引用资产：@SC1_萧家测验广场_白日；@C1_萧炎_落魄少年；@V1_萧炎_主声
+本段映射：<Picture 1> = SC1_萧家测验广场_白日；<Picture 2> = C1_萧炎_落魄少年
+subject_definitions:
+<Subject 1> 引自 <Picture 1>，是白日广场环境。
+<Subject 2> 引自 <Picture 2>，是萧炎，落魄少年。
+<Audio 1> 是 <Subject 2> (S1) 的音色，项目 V1_萧炎_主声。
+summary:
+[reference generation + audio reference] <Subject 2> 缓缓抬头，木然扫视嘲讽的人群，以内心声自问。
+retention_analysis:
+<Subject 1>（出现在 [Shot 1]）: fully_preserved - 广场背景保留。
+<Subject 2>（出现在 [Shot 1]）: fully_preserved - 落魄少年形象保留。
+<Audio 1>: reference - 只参考音色，不复制试听语句。
+detailed_description:
+[Shot 1] 实景质感仙侠电影风格，真人实拍。萧炎近景，一镜到底：<Subject 2> 在 <Subject 1> 中缓缓抬起头来，露出一张清秀稚嫩的脸庞，漆黑眸子木然扫过周围嘲讽的同龄人，嘴角的自嘲更加苦涩；全程嘴唇完全闭合、无口型动作，<Subject 2> (S1) 使用 <Audio 1> 以内心声说：says: <d>[Chinese] 这些人，都如此势利吗？三年前他们还曾对我露出谦卑的笑容，如今是想讨还回去吧。</d>（内心声，嘴唇完全闭合、无口型动作）
+overall_soundscape: 广场人声嗡鸣压远，近处只有他压抑的呼吸声。
+non_diegetic_music: N/A
+
+【第7段｜5秒】
+引用资产：@SC1_萧家测验广场_白日；@C1_萧炎_落魄少年；@G1_广场族人_白日
+本段映射：<Picture 1> = SC1_萧家测验广场_白日；<Picture 2> = C1_萧炎_落魄少年；<Picture 3> = G1_广场族人_白日
+subject_definitions:
+<Subject 1> 引自 <Picture 1>，是白日广场环境。
+<Subject 2> 引自 <Picture 2>，是萧炎，落魄少年。
+<Subject 3> 引自 <Picture 3>，是围观族人人群。
+summary:
+[reference generation] <Subject 2> 落寞转身，回到队伍最后一排，与热闹人群形成对照。
+retention_analysis:
+<Subject 1>（出现在 [Shot 1]）: fully_preserved - 广场环境与队伍空位保留。
+<Subject 2>（出现在 [Shot 1]）: fully_preserved - 落魄少年形象保留。
+<Subject 3>（出现在 [Shot 1]）: fully_preserved - 人群构成保留。
+detailed_description:
+[Shot 1] 实景质感仙侠电影风格，真人实拍。广场全景，一镜到底：<Subject 2> 落寞地转过身，安静地走回队伍最后一排；前景是 <Subject 3> 三三两两仍在议论的族人，中景是碑台，构图落定在队尾那道与热闹人群格格不入的孤单背影上。
+overall_soundscape: 议论嗡鸣延续，脚步声轻而不乱。
+non_diegetic_music: N/A
+
+【第8段｜6秒】
+引用资产：@SC1_萧家测验广场_白日；@C4_中年测验员；@C2_萧媚_测验日裙装；@G1_广场族人_白日；@V4_测验员_主声
+本段映射：<Picture 1> = SC1_萧家测验广场_白日；<Picture 2> = C4_中年测验员；<Picture 3> = C2_萧媚_测验日裙装；<Picture 4> = G1_广场族人_白日
+subject_definitions:
+<Subject 1> 引自 <Picture 1>，是广场与碑台环境。
+<Subject 2> 引自 <Picture 2>，是中年测验员。
+<Subject 3> 引自 <Picture 3>，是萧媚，浅杏色襦裙少女。
+<Subject 4> 引自 <Picture 4>，是围观族人人群。
+<Audio 1> 是 <Subject 2> (S4) 的音色，项目 V4_测验员_主声。
+summary:
+[reference generation + audio reference] <Subject 2> 点名，<Subject 3> 从 <Subject 4> 中跑出直奔碑台。
+retention_analysis:
+<Subject 1>（出现在 [Shot 1]、[Shot 2]）: fully_preserved - 广场与碑台布局保留。
+<Subject 2>（出现在 [Shot 1]）: fully_preserved - 测验员形象保留。
+<Subject 3>（出现在 [Shot 2]）: fully_preserved - 浅杏襦裙少女形象保留。
+<Subject 4>（出现在 [Shot 2]）: fully_preserved - 人群构成保留。
+<Audio 1>: reference - 只参考音色，不复制试听语句。
+detailed_description:
+[Shot 1] 实景质感仙侠电影风格，真人实拍。碑台方向中景：<Subject 2> 扬声点名，字音送远。<Subject 2> (S4) says: <d>[Chinese] 下一个，萧媚！</d>
+[Shot 2] At 00:02.000, the camera cuts to 人群方向全景：<Subject 4> 中的议论声顿时小了许多，一双双略微火热的目光锁定 <Subject 3> 的脸颊；她从人群中快速跑出，直奔碑台。
+overall_soundscape: 广场人声嗡鸣贯穿；点名后议论声明显收敛。
+non_diegetic_music: N/A
+
+【第9段｜7秒】
+引用资产：@SC1_萧家测验广场_白日；@C2_萧媚_测验日裙装
+本段映射：<Picture 1> = SC1_萧家测验广场_白日；<Picture 2> = C2_萧媚_测验日裙装
+subject_definitions:
+<Subject 1> 引自 <Picture 1>，是广场与魔石碑环境。
+<Subject 2> 引自 <Picture 2>，是萧媚，浅杏色襦裙少女。
+summary:
+[reference generation] <Subject 2> 触碑闭眼，碑面显示成绩。
+retention_analysis:
+<Subject 1>（出现在 [Shot 1]、[Shot 2]）: fully_preserved - 碑台样式保留。
+<Subject 2>（出现在 [Shot 1]）: fully_preserved - 浅杏襦裙少女形象保留。
+detailed_description:
+[Shot 1] 实景质感仙侠电影风格，真人实拍。碑前中近景：<Subject 2> 快步上前，小手轻车熟路地触摸漆黑的魔石碑，随后缓缓闭上眼睛。
+[Shot 2] At 00:02.500, the camera cuts to 碑面特写：<Subject 2> 闭眼片刻之后，漆黑碑面上光芒再次亮起，浮现"斗之气：七段！"发光大字，停留约三秒供人读清。
+overall_soundscape: 广场安静下来，只余风声与碑面亮起的轻微嗡鸣。
+non_diegetic_music: N/A
+
+【第10段｜7秒】
+引用资产：@SC1_萧家测验广场_白日；@C4_中年测验员；@C2_萧媚_测验日裙装；@G1_广场族人_白日；@V4_测验员_主声；@V2_萧媚_主声
+本段映射：<Picture 1> = SC1_萧家测验广场_白日；<Picture 2> = C4_中年测验员；<Picture 3> = C2_萧媚_测验日裙装；<Picture 4> = G1_广场族人_白日
+subject_definitions:
+<Subject 1> 引自 <Picture 1>，是广场与碑台环境。
+<Subject 2> 引自 <Picture 2>，是中年测验员。
+<Subject 3> 引自 <Picture 3>，是萧媚。
+<Subject 4> 引自 <Picture 4>，是围观族人人群。
+<Audio 1> 是 <Subject 2> (S4) 的音色，项目 V4_测验员_主声。
+<Audio 2> 是 <Subject 3> (S2) 的音色，项目 V2_萧媚_主声。
+summary:
+[reference generation + audio reference] <Subject 2> 公布成绩，<Subject 3> 得意应答。
+retention_analysis:
+<Subject 1>（出现在 [Shot 1]、[Shot 2]）: fully_preserved - 碑台与广场保留。
+<Subject 2>（出现在 [Shot 1]）: fully_preserved - 测验员形象保留。
+<Subject 3>（出现在 [Shot 1]、[Shot 2]）: fully_preserved - 少女形象保留。
+<Subject 4>（出现在 [Shot 2]）: fully_preserved - 人群构成保留。
+<Audio 1>: reference - 只参考音色，不复制试听语句。
+<Audio 2>: reference - 只参考音色，不复制试听语句。
+detailed_description:
+[Shot 1] 实景质感仙侠电影风格，真人实拍。碑旁中景：<Subject 2> 看了一眼碑上显示，语气漠然公布。<Subject 2> (S4) 使用 <Audio 1> 说：says: <d>[Chinese] 萧媚，斗之气：七段！级别：高级！</d>
+[Shot 2] At 00:04.500, the camera cuts to 萧媚近景：<Subject 3> 脸颊扬起得意的笑容，小拳轻握在胸前。<Subject 3> (S2) 使用 <Audio 2> 清亮地应了一声：says: <d>[Chinese] 耶！</d> 背景的 <Subject 4> 中传来羡慕的低呼。
+overall_soundscape: 广场人声嗡鸣贯穿；公布落定后羡慕低呼才从人群方向起。
+non_diegetic_music: N/A
+
+【第11段｜10秒】
+引用资产：@SC1_萧家测验广场_白日；@G1_广场族人_白日；@V5_广场族人_众声
+本段映射：<Picture 1> = SC1_萧家测验广场_白日；<Picture 2> = G1_广场族人_白日
+subject_definitions:
+<Subject 1> 引自 <Picture 1>，是白日广场环境。
+<Subject 2> 引自 <Picture 2>，是围观族人人群。
+<Audio 1> 是 <Subject 2> 的群像众声，项目 V5_广场族人_众声。
+summary:
+[reference generation + audio reference] <Subject 2> 中接连传来对萧媚成绩的羡慕议论。
+retention_analysis:
+<Subject 1>（出现在 [Shot 1]、[Shot 2]）: fully_preserved - 广场环境保留。
+<Subject 2>（出现在 [Shot 1]、[Shot 2]）: fully_preserved - 人群构成保留。
+<Audio 1>: reference - 只参考人群众声音色，不复制试听语句。
+detailed_description:
+[Shot 1] 实景质感仙侠电影风格，真人实拍。人群近景：<Subject 1> 中，<Subject 2> 前景几名族人望着碑台方向啧啧称奇，中景有人点头附和。靠前的一名族人 (S5) 使用 <Audio 1> 的人群众声说：says: <d>[Chinese] 啧啧，七段斗之气，真了不起，顶多三年她就能成为真正的斗者了吧……</d>
+[Shot 2] At 00:07.000, the camera cuts to 旁侧人群近景：<Subject 2> 中另一名族人接过话头，仍使用 <Audio 1> 的群体声线 (S5) 说：says: <d>[Chinese] 不愧是种子级别的人物啊……</d> 话音落下，周围几人低低附和。
+overall_soundscape: 广场人声嗡鸣贯穿；两句议论松散接续，不重叠盖场。
+non_diegetic_music: N/A
+
+【第12段｜10秒】
+引用资产：@SC1_萧家测验广场_白日；@C2_萧媚_测验日裙装；@C1_萧炎_落魄少年；@V2_萧媚_主声
+本段映射：<Picture 1> = SC1_萧家测验广场_白日；<Picture 2> = C2_萧媚_测验日裙装；<Picture 3> = C1_萧炎_落魄少年
+subject_definitions:
+<Subject 1> 引自 <Picture 1>，是白日广场环境。
+<Subject 2> 引自 <Picture 2>，是萧媚。
+<Subject 3> 引自 <Picture 3>，是队尾的萧炎。
+<Audio 1> 是 <Subject 2> (S2) 的音色，项目 V2_萧媚_主声。
+summary:
+[reference generation + audio reference] <Subject 2> 视线停在 <Subject 3> 身上，以内心声权衡两人的处境。
+retention_analysis:
+<Subject 1>（出现在 [Shot 1]、[Shot 2]）: fully_preserved - 广场环境保留。
+<Subject 2>（出现在 [Shot 1]、[Shot 2]）: fully_preserved - 少女形象保留。
+<Subject 3>（出现在 [Shot 2]）: fully_preserved - 落魄少年背影保留。
+<Audio 1>: reference - 只参考音色，不复制试听语句。
+detailed_description:
+[Shot 1] 实景质感仙侠电影风格，真人实拍。萧媚近景：<Subject 2> 正与身边姐妹笑谈，视线忽然透过人群，停在 <Subject 1> 另一侧那道孤单身影上，浅眉微微皱起，嘴唇完全闭合、无口型动作。<Subject 2> (S2) 使用 <Audio 1> 以内心声说：says: <d>[Chinese] 如今，我们已经不在同一个阶层了。</d>（内心声，嘴唇完全闭合、无口型动作）
+[Shot 2] At 00:05.000, the camera cuts to 过肩远景：从 <Subject 2> 肩后望向人群外 <Subject 3> 落单的背影。<Subject 2> (S2) 的内心声继续，<Subject 2> 保持闭唇，使用 <Audio 1> 说：says: <d>[Chinese] 三年前，他还是家族百年之内最年轻的天才。</d>（内心声，嘴唇完全闭合、无口型动作）
+overall_soundscape: 广场人声嗡鸣压远，近处只有轻浅的呼吸。
+non_diegetic_music: N/A
+
+【第13段｜10秒】
+引用资产：@SC1_萧家测验广场_白日；@C2_萧媚_测验日裙装；@V2_萧媚_主声
+本段映射：<Picture 1> = SC1_萧家测验广场_白日；<Picture 2> = C2_萧媚_测验日裙装
+subject_definitions:
+<Subject 1> 引自 <Picture 1>，是白日广场环境。
+<Subject 2> 引自 <Picture 2>，是萧媚。
+<Audio 1> 是 <Subject 2> (S2) 的音色，项目 V2_萧媚_主声。
+summary:
+[reference generation + audio reference] <Subject 2> 内心回忆天才陨落的旧事，随后轻叹。
+retention_analysis:
+<Subject 1>（出现在 [Shot 1]）: fully_preserved - 广场环境保留。
+<Subject 2>（出现在 [Shot 1]）: fully_preserved - 少女形象保留。
+<Audio 1>: reference - 只参考音色，不复制试听语句。
+detailed_description:
+[Shot 1] 实景质感仙侠电影风格，真人实拍。萧媚近景，一镜到底：<Subject 2> 目光仍落在队尾方向，眼里的笑意淡下去；<Subject 2> (S2) 使用 <Audio 1> 以内心声说，全程嘴唇完全闭合、无口型动作：says: <d>[Chinese] 可一夜之间，他的斗之气旋化为乌有，实力不断后退，从天才跌落，连普通人都不如……</d>（内心声，嘴唇完全闭合、无口型动作）心里的话落定后，她莫名地轻叹了一口气，视线垂下。
+overall_soundscape: 广场人声嗡鸣压远；轻叹为非语言叹息声，在内心声落定后出现。
+non_diegetic_music: N/A
+
+【第14段｜6秒】
+引用资产：@SC1_萧家测验广场_白日；@C4_中年测验员；@C3_萧薰儿_紫裙少女；@G1_广场族人_白日；@V4_测验员_主声
+本段映射：<Picture 1> = SC1_萧家测验广场_白日；<Picture 2> = C4_中年测验员；<Picture 3> = C3_萧薰儿_紫裙少女；<Picture 4> = G1_广场族人_白日
+subject_definitions:
+<Subject 1> 引自 <Picture 1>，是广场与碑台环境。
+<Subject 2> 引自 <Picture 2>，是中年测验员。
+<Subject 3> 引自 <Picture 3>，是萧薰儿，紫衣裙少女。
+<Subject 4> 引自 <Picture 4>，是围观族人人群。
+<Audio 1> 是 <Subject 2> (S4) 的音色，项目 V4_测验员_主声。
+summary:
+[reference generation + audio reference] <Subject 2> 点名，<Subject 4> 骤然安静，视线汇聚到 <Subject 3> 身上。
+retention_analysis:
+<Subject 1>（出现在 [Shot 1]、[Shot 2]）: fully_preserved - 广场与碑台保留。
+<Subject 2>（出现在 [Shot 1]）: fully_preserved - 测验员形象保留。
+<Subject 3>（出现在 [Shot 2]）: fully_preserved - 紫裙少女形象保留。
+<Subject 4>（出现在 [Shot 2]）: fully_preserved - 人群构成保留。
+<Audio 1>: reference - 只参考音色，不复制试听语句。
+detailed_description:
+[Shot 1] 实景质感仙侠电影风格，真人实拍。碑台方向中景：<Subject 2> 再次扬声点名。<Subject 2> (S4) 使用 <Audio 1> 说：says: <d>[Chinese] 下一个，萧薰儿！</d>
+[Shot 2] At 00:02.500, the camera cuts to 广场全景：喧闹的 <Subject 4> 忽然安静下来，所有视线豁然转移，汇聚到人群前方淡雅站立的 <Subject 3> 身上；她平静的稚嫩俏脸并未因众人的注目而改变分毫。
+overall_soundscape: 广场人声嗡鸣在点名后骤然收静，只余风声。
+non_diegetic_music: N/A
+
+【第15段｜9秒】
+引用资产：@SC1_萧家测验广场_白日；@C3_萧薰儿_紫裙少女
+本段映射：<Picture 1> = SC1_萧家测验广场_白日；<Picture 2> = C3_萧薰儿_紫裙少女
+subject_definitions:
+<Subject 1> 引自 <Picture 1>，是广场与魔石碑环境。
+<Subject 2> 引自 <Picture 2>，是萧薰儿，紫裙少女。
+summary:
+[reference generation] <Subject 2> 行至碑前触碑，碑面显示成绩。
+retention_analysis:
+<Subject 1>（出现在 [Shot 1]、[Shot 2]）: fully_preserved - 碑台样式保留。
+<Subject 2>（出现在 [Shot 1]）: fully_preserved - 紫裙少女形象保留。
+detailed_description:
+[Shot 1] 实景质感仙侠电影风格，真人实拍。萧薰儿中景：<Subject 2> 莲步微移，行到魔石碑前，镶着黑金丝的紫袖滑落而下，露出一截雪白娇嫩的皓腕，小手轻触石碑。
+[Shot 2] At 00:03.000, the camera cuts to 碑面特写：微微沉静之后，碑面上刺眼的光芒再次绽放，浮现"斗之气：九段！级别：高级！"发光大字，停留约三秒供人读清。
+overall_soundscape: 广场安静，只余风声与碑面亮起的轻微嗡鸣。
+non_diegetic_music: N/A
+
+【第16段｜9秒】
+引用资产：@SC1_萧家测验广场_白日；@G1_广场族人_白日；@C3_萧薰儿_紫裙少女；@V5_广场族人_众声
+本段映射：<Picture 1> = SC1_萧家测验广场_白日；<Picture 2> = G1_广场族人_白日；<Picture 3> = C3_萧薰儿_紫裙少女
+subject_definitions:
+<Subject 1> 引自 <Picture 1>，是广场与碑台环境。
+<Subject 2> 引自 <Picture 2>，是围观族人人群。
+<Subject 3> 引自 <Picture 3>，是碑前静立的萧薰儿。
+<Audio 1> 是 <Subject 2> 的群像众声，项目 V5_广场族人_众声。
+summary:
+[reference generation + audio reference] 场中寂静片刻后，<Subject 2> 发出敬畏的低声议论。
+retention_analysis:
+<Subject 1>（出现在 [Shot 1]、[Shot 2]）: fully_preserved - 广场与碑台保留。
+<Subject 2>（出现在 [Shot 2]）: fully_preserved - 人群构成保留。
+<Subject 3>（出现在 [Shot 1]、[Shot 2]）: fully_preserved - 紫裙少女形象保留。
+<Audio 1>: reference - 只参考人群众声音色，不复制试听语句。
+detailed_description:
+[Shot 1] 实景质感仙侠电影风格，真人实拍。广场全景：望着碑上的字体，场中陷入一阵寂静，连嗡鸣都停了两拍，<Subject 3> 静立碑前。
+[Shot 2] At 00:02.000, the camera cuts to 人群近景：寂静过后，<Subject 2> 前景几名少年咽了咽唾沫，眼神充满敬畏，远处 <Subject 3> 仍在碑前。靠前的少年 (S5) 使用 <Audio 1> 的人群众声低声说：says: <d>[Chinese] 竟然到九段了……家族年轻一辈的第一人，恐怕非薰儿小姐莫属了。</d>
+overall_soundscape: 寂静在先，敬畏的低声议论随后才起，不提前铺满。
+non_diegetic_music: N/A
+
+【第17段｜10秒】
+引用资产：@SC1_萧家测验广场_白日；@C2_萧媚_测验日裙装；@C4_中年测验员；@C3_萧薰儿_紫裙少女；@V4_测验员_主声
+本段映射：<Picture 1> = SC1_萧家测验广场_白日；<Picture 2> = C2_萧媚_测验日裙装；<Picture 3> = C4_中年测验员；<Picture 4> = C3_萧薰儿_紫裙少女
+subject_definitions:
+<Subject 1> 引自 <Picture 1>，是广场与碑台环境。
+<Subject 2> 引自 <Picture 2>，是人群中的萧媚。
+<Subject 3> 引自 <Picture 3>，是中年测验员。
+<Subject 4> 引自 <Picture 4>，是碑前的萧薰儿。
+<Audio 1> 是 <Subject 3> (S4) 的音色，项目 V4_测验员_主声。
+summary:
+[reference generation + audio reference] <Subject 2> 露出嫉妒，<Subject 3> 难得含笑向 <Subject 4> 恭声说话。
+retention_analysis:
+<Subject 1>（出现在 [Shot 1]、[Shot 2]）: fully_preserved - 广场与碑台保留。
+<Subject 2>（出现在 [Shot 1]）: fully_preserved - 少女形象保留。
+<Subject 3>（出现在 [Shot 2]）: fully_preserved - 测验员形象保留。
+<Subject 4>（出现在 [Shot 1]、[Shot 2]）: fully_preserved - 紫裙少女形象保留。
+<Audio 1>: reference - 只参考音色，不复制试听语句。
+detailed_description:
+[Shot 1] 实景质感仙侠电影风格，真人实拍。人群中近景：<Subject 2> 皱着浅眉盯着碑前的 <Subject 4>，脸颊闪过一抹嫉妒，嘴唇抿紧。
+[Shot 2] At 00:02.000, the camera cuts to 碑旁中近景：<Subject 3> 漠然的脸上罕见露出一丝笑意，对着 <Subject 4> 略微恭声开口。<Subject 3> (S4) 使用 <Audio 1> 说：says: <d>[Chinese] 薰儿小姐，半年之后，你应该便能凝聚斗气之旋，以十四岁成为一名真正的斗者。</d>
+overall_soundscape: 广场人声嗡鸣压得很低，测验员的话音清楚在前。
+non_diegetic_music: N/A
+
+【第18段｜9秒】
+引用资产：@SC1_萧家测验广场_白日；@C4_中年测验员；@C3_萧薰儿_紫裙少女；@C1_萧炎_落魄少年；@G1_广场族人_白日；@V4_测验员_主声；@V3_萧薰儿_主声
+本段映射：<Picture 1> = SC1_萧家测验广场_白日；<Picture 2> = C4_中年测验员；<Picture 3> = C3_萧薰儿_紫裙少女；<Picture 4> = C1_萧炎_落魄少年；<Picture 5> = G1_广场族人_白日
+subject_definitions:
+<Subject 1> 引自 <Picture 1>，是广场与碑台环境。
+<Subject 2> 引自 <Picture 2>，是中年测验员。
+<Subject 3> 引自 <Picture 3>，是萧薰儿。
+<Subject 4> 引自 <Picture 4>，是队尾的萧炎。
+<Subject 5> 引自 <Picture 5>，是围观族人人群。
+<Audio 1> 是 <Subject 2> (S4) 的音色，项目 V4_测验员_主声。
+<Audio 2> 是 <Subject 3> (S3) 的音色，项目 V3_萧薰儿_主声。
+summary:
+[reference generation + audio reference] <Subject 2> 说出"第二人"的期许，<Subject 3> 平淡致谢后转身走向 <Subject 4>。
+retention_analysis:
+<Subject 1>（出现在 [Shot 1]、[Shot 2]）: fully_preserved - 广场与碑台保留。
+<Subject 2>（出现在 [Shot 1]）: fully_preserved - 测验员形象保留。
+<Subject 3>（出现在 [Shot 1]、[Shot 2]）: fully_preserved - 紫裙少女形象保留。
+<Subject 4>（出现在 [Shot 2]）: fully_preserved - 落魄少年形象保留。
+<Subject 5>（出现在 [Shot 2]）: fully_preserved - 人群构成保留。
+<Audio 1>: reference - 只参考音色，不复制试听语句。
+<Audio 2>: reference - 只参考音色，不复制试听语句。
+detailed_description:
+[Shot 1] 实景质感仙侠电影风格，真人实拍。碑旁中景，接前段测验员含笑的姿态：<Subject 2> 接着道。<Subject 2> (S4) 使用 <Audio 1> 说：says: <d>[Chinese] 如果你成功的话，你就是萧家百年内的第二人！</d>
+[Shot 2] At 00:05.500, the camera cuts to 萧薰儿近景：<Subject 3> 平静的小脸并未因夸奖出现喜悦，微微点头。<Subject 3> (S3) 使用 <Audio 2> 平淡地说：says: <d>[Chinese] 谢谢。</d> 随后她安静地回转过身，在 <Subject 5> 炽热的注目中，朝人群最后面 <Subject 4> 那道颓废的身影行去。
+overall_soundscape: 广场人声嗡鸣贯穿，人群目光跟随但无人喧哗。
+non_diegetic_music: N/A
+
+【第19段｜8秒】
+引用资产：@SC1_萧家测验广场_白日；@C2_萧媚_测验日裙装；@C3_萧薰儿_紫裙少女；@V2_萧媚_主声
+本段映射：<Picture 1> = SC1_萧家测验广场_白日；<Picture 2> = C2_萧媚_测验日裙装；<Picture 3> = C3_萧薰儿_紫裙少女
+subject_definitions:
+<Subject 1> 引自 <Picture 1>，是白日广场环境。
+<Subject 2> 引自 <Picture 2>，是萧媚。
+<Subject 3> 引自 <Picture 3>，是行向队尾的萧薰儿。
+<Audio 1> 是 <Subject 2> (S2) 的音色，项目 V2_萧媚_主声。
+summary:
+[reference generation + audio reference] <Subject 2> 目送 <Subject 3>，以内心声点出"第一人"是谁。
+retention_analysis:
+<Subject 1>（出现在 [Shot 1]）: fully_preserved - 广场环境保留。
+<Subject 2>（出现在 [Shot 1]）: fully_preserved - 少女形象保留。
+<Subject 3>（出现在 [Shot 1]）: fully_preserved - 紫裙少女形象保留。
+<Audio 1>: reference - 只参考音色，不复制试听语句。
+detailed_description:
+[Shot 1] 实景质感仙侠电影风格，真人实拍。萧媚近景，一镜到底：<Subject 2> 目光目送 <Subject 3> 渐行向队尾的背影，眉头浅浅蹙起；<Subject 2> (S2) 使用 <Audio 1> 以内心声说，嘴唇完全闭合、无口型动作：says: <d>[Chinese] 百年内的第二人……那位第一人，便是褪去了天才光环的萧炎。</d>（内心声，嘴唇完全闭合、无口型动作）
+overall_soundscape: 广场人声嗡鸣压远，近处安静。
+non_diegetic_music: N/A
+
+【第20段｜8秒】
+引用资产：@SC1_萧家测验广场_白日；@C3_萧薰儿_紫裙少女；@C1_萧炎_落魄少年；@V3_萧薰儿_主声
+本段映射：<Picture 1> = SC1_萧家测验广场_白日；<Picture 2> = C3_萧薰儿_紫裙少女；<Picture 3> = C1_萧炎_落魄少年
+subject_definitions:
+<Subject 1> 引自 <Picture 1>，是广场队尾环境。
+<Subject 2> 引自 <Picture 2>，是萧薰儿。
+<Subject 3> 引自 <Picture 3>，是萧炎。
+<Audio 1> 是 <Subject 2> (S3) 的音色，项目 V3_萧薰儿_主声。
+summary:
+[reference generation + audio reference] <Subject 2> 行至 <Subject 3> 身旁顿步行礼，唤他"萧炎哥哥"。
+retention_analysis:
+<Subject 1>（出现在 [Shot 1]、[Shot 2]）: fully_preserved - 队尾环境保留。
+<Subject 2>（出现在 [Shot 1]、[Shot 2]）: fully_preserved - 紫裙少女形象保留。
+<Subject 3>（出现在 [Shot 1]、[Shot 2]）: fully_preserved - 落魄少年形象保留。
+<Audio 1>: reference - 只参考音色，不复制试听语句。
+detailed_description:
+[Shot 1] 实景质感仙侠电影风格，真人实拍。队尾中景：<Subject 2> 行到 <Subject 3> 身旁，顿下脚步，对着他恭敬地弯了弯腰，美丽的俏脸露出清雅的笑容。<Subject 2> (S3) 使用 <Audio 1> 柔声说：says: <d>[Chinese] 萧炎哥哥。</d>
+[Shot 2] At 00:04.500, the camera cuts to 萧炎近景：<Subject 3> 望着面前这颗已经成长为家族中最璀璨的明珠，漆黑的眼底复杂难明，没有立刻回答。
+overall_soundscape: 广场人声嗡鸣压远，队尾安静。
+non_diegetic_music: N/A
+
+【第21段｜7秒】
+引用资产：@SC1_萧家测验广场_白日；@C1_萧炎_落魄少年；@C3_萧薰儿_紫裙少女；@V1_萧炎_主声
+本段映射：<Picture 1> = SC1_萧家测验广场_白日；<Picture 2> = C1_萧炎_落魄少年；<Picture 3> = C3_萧薰儿_紫裙少女
+subject_definitions:
+<Subject 1> 引自 <Picture 1>，是广场队尾环境。
+<Subject 2> 引自 <Picture 2>，是萧炎。
+<Subject 3> 引自 <Picture 3>，是萧薰儿。
+<Audio 1> 是 <Subject 2> (S1) 的音色，项目 V1_萧炎_主声。
+summary:
+[reference generation + audio reference] <Subject 2> 苦涩回应 <Subject 3> 的称呼。
+retention_analysis:
+<Subject 1>（出现在 [Shot 1]）: fully_preserved - 队尾环境保留。
+<Subject 2>（出现在 [Shot 1]）: fully_preserved - 落魄少年形象保留。
+<Subject 3>（出现在 [Shot 1]）: fully_preserved - 紫裙少女形象保留。
+<Audio 1>: reference - 只参考音色，不复制试听语句。
+detailed_description:
+[Shot 1] 实景质感仙侠电影风格，真人实拍。萧炎近景，一镜到底：<Subject 2> 苦涩地开口，尾音带着自嘲。<Subject 2> (S1) 使用 <Audio 1> 说：says: <d>[Chinese] 我现在还有资格让你怎么叫么？</d> 说完他别开视线，构图落定在他苦涩的侧脸与 <Subject 3> 虚化的身影同框。
+overall_soundscape: 队尾安静，只余广场远处压低的嗡鸣。
+non_diegetic_music: N/A
+
+【第22段｜10秒】
+引用资产：@SC1_萧家测验广场_白日；@C3_萧薰儿_紫裙少女；@C1_萧炎_落魄少年；@V3_萧薰儿_主声
+本段映射：<Picture 1> = SC1_萧家测验广场_白日；<Picture 2> = C3_萧薰儿_紫裙少女；<Picture 3> = C1_萧炎_落魄少年
+subject_definitions:
+<Subject 1> 引自 <Picture 1>，是广场队尾环境。
+<Subject 2> 引自 <Picture 2>，是萧薰儿。
+<Subject 3> 引自 <Picture 3>，是萧炎。
+<Audio 1> 是 <Subject 2> (S3) 的音色，项目 V3_萧薰儿_主声。
+summary:
+[reference generation + audio reference] <Subject 2> 微笑着柔声回话，重提旧言。
+retention_analysis:
+<Subject 1>（出现在 [Shot 1]）: fully_preserved - 队尾环境保留。
+<Subject 2>（出现在 [Shot 1]）: fully_preserved - 紫裙少女形象保留。
+<Subject 3>（出现在 [Shot 1]）: fully_preserved - 落魄少年形象保留。
+<Audio 1>: reference - 只参考音色，不复制试听语句。
+detailed_description:
+[Shot 1] 实景质感仙侠电影风格，真人实拍。萧薰儿近景，一镜到底：<Subject 2> 微笑着柔声回答，略微稚嫩的嗓音暖人心肺。<Subject 2> (S3) 使用 <Audio 1> 说：says: <d>[Chinese] 萧炎哥哥，以前你曾经与薰儿说过，要能放下，才能拿起，提放自如，是自在人！</d> 说完她静静望着 <Subject 3>，眼神认真。
+overall_soundscape: 队尾安静，广场嗡鸣压远。
+non_diegetic_music: N/A
+
+【第23段｜10秒】
+引用资产：@SC1_萧家测验广场_白日；@C1_萧炎_落魄少年；@C3_萧薰儿_紫裙少女；@V1_萧炎_主声
+本段映射：<Picture 1> = SC1_萧家测验广场_白日；<Picture 2> = C1_萧炎_落魄少年；<Picture 3> = C3_萧薰儿_紫裙少女
+subject_definitions:
+<Subject 1> 引自 <Picture 1>，是广场队尾环境。
+<Subject 2> 引自 <Picture 2>，是萧炎。
+<Subject 3> 引自 <Picture 3>，是萧薰儿。
+<Audio 1> 是 <Subject 2> (S1) 的音色，项目 V1_萧炎_主声。
+summary:
+[reference generation + audio reference] <Subject 2> 自嘲作答，说出"这世界，本来就不属于我"。
+retention_analysis:
+<Subject 1>（出现在 [Shot 1]）: fully_preserved - 队尾环境保留。
+<Subject 2>（出现在 [Shot 1]）: fully_preserved - 落魄少年形象保留。
+<Subject 3>（出现在 [Shot 1]）: fully_preserved - 紫裙少女形象保留。
+<Audio 1>: reference - 只参考音色，不复制试听语句。
+detailed_description:
+[Shot 1] 实景质感仙侠电影风格，真人实拍。萧炎近景，一镜到底：<Subject 2> 自嘲地一笑，意兴阑珊。<Subject 2> (S1) 使用 <Audio 1> 说：says: <d>[Chinese] 呵呵，自在人？我也只会说而已，你看我现在的模样，像自在人吗？而且……这世界，本来就不属于我。</d> 尾音低下去，他视线垂向地面，<Subject 3> 在景深边缘静静听着。
+overall_soundscape: 队尾安静，话音低而清楚。
+non_diegetic_music: N/A
+
+【第24段｜10秒】
+引用资产：@SC1_萧家测验广场_白日；@C3_萧薰儿_紫裙少女；@C1_萧炎_落魄少年；@V3_萧薰儿_主声
+本段映射：<Picture 1> = SC1_萧家测验广场_白日；<Picture 2> = C3_萧薰儿_紫裙少女；<Picture 3> = C1_萧炎_落魄少年
+subject_definitions:
+<Subject 1> 引自 <Picture 1>，是广场队尾环境。
+<Subject 2> 引自 <Picture 2>，是萧薰儿。
+<Subject 3> 引自 <Picture 3>，是萧炎。
+<Audio 1> 是 <Subject 2> (S3) 的音色，项目 V3_萧薰儿_主声。
+summary:
+[reference generation + audio reference] <Subject 2> 认真回应 <Subject 3> 的颓废，说出信任。
+retention_analysis:
+<Subject 1>（出现在 [Shot 1]）: fully_preserved - 队尾环境保留。
+<Subject 2>（出现在 [Shot 1]）: fully_preserved - 紫裙少女形象保留。
+<Subject 3>（出现在 [Shot 1]）: fully_preserved - 落魄少年形象保留。
+<Audio 1>: reference - 只参考音色，不复制试听语句。
+detailed_description:
+[Shot 1] 实景质感仙侠电影风格，真人实拍。萧薰儿近景，一镜到底：<Subject 2> 纤细的眉毛微微皱了皱，认真地看着 <Subject 3> 开口。<Subject 2> (S3) 使用 <Audio 1> 说：says: <d>[Chinese] 萧炎哥哥，虽然并不知道你究竟是怎么回事，不过，薰儿相信，你会重新站起来，取回属于你的荣耀与尊严……</d> 话音落定，她目光仍停在他脸上。
+overall_soundscape: 队尾安静，柔声清晰。
+non_diegetic_music: N/A
+
+【第25段｜6秒】
+引用资产：@SC1_萧家测验广场_白日；@C3_萧薰儿_紫裙少女；@C1_萧炎_落魄少年；@V3_萧薰儿_主声
+本段映射：<Picture 1> = SC1_萧家测验广场_白日；<Picture 2> = C3_萧薰儿_紫裙少女；<Picture 3> = C1_萧炎_落魄少年
+subject_definitions:
+<Subject 1> 引自 <Picture 1>，是广场队尾环境。
+<Subject 2> 引自 <Picture 2>，是萧薰儿。
+<Subject 3> 引自 <Picture 3>，是萧炎。
+<Audio 1> 是 <Subject 2> (S3) 的音色，项目 V3_萧薰儿_主声。
+summary:
+[reference generation + audio reference] <Subject 2> 话锋微顿，红着脸补上一句坦率的话。
+retention_analysis:
+<Subject 1>（出现在 [Shot 1]）: fully_preserved - 队尾环境保留。
+<Subject 2>（出现在 [Shot 1]）: fully_preserved - 紫裙少女形象保留。
+<Subject 3>（出现在 [Shot 1]）: fully_preserved - 落魄少年形象保留。
+<Audio 1>: reference - 只参考音色，不复制试听语句。
+detailed_description:
+[Shot 1] 实景质感仙侠电影风格，真人实拍。萧薰儿近景，接前段她目光仍停在他脸上的状态：<Subject 2> 话到这里微顿了顿，白皙的俏脸头一次露出淡淡的绯红。<Subject 2> (S3) 使用 <Audio 1> 放轻声音说：says: <d>[Chinese] 当年的萧炎哥哥，的确很吸引人……</d> 话音落下，她眼睫轻垂，<Subject 3> 在景深边缘怔住。
+overall_soundscape: 队尾安静，轻语清晰。
+non_diegetic_music: N/A
+
+【第26段｜8秒】
+引用资产：@SC1_萧家测验广场_白日；@C1_萧炎_落魄少年；@C3_萧薰儿_紫裙少女
+本段映射：<Picture 1> = SC1_萧家测验广场_白日；<Picture 2> = C1_萧炎_落魄少年；<Picture 3> = C3_萧薰儿_紫裙少女
+subject_definitions:
+<Subject 1> 引自 <Picture 1>，是广场环境。
+<Subject 2> 引自 <Picture 2>，是萧薰儿。
+<Subject 3> 引自 <Picture 3>，是萧炎。
+summary:
+[reference generation] <Subject 3> 尴尬一笑，转身向广场外走去。
+retention_analysis:
+<Subject 1>（出现在 [Shot 1]）: fully_preserved - 广场环境保留。
+<Subject 2>（出现在 [Shot 1]）: fully_preserved - 紫裙少女形象保留。
+<Subject 3>（出现在 [Shot 1]）: fully_preserved - 落魄少年形象保留。
+detailed_description:
+[Shot 1] 实景质感仙侠电影风格，真人实拍。萧炎近景转跟拍全景：面对 <Subject 2> 毫不掩饰的坦率，<Subject 3> 尴尬地笑了一声（非语言笑声），却未再说什么；他落寞地回转过身，朝着广场之外缓缓行去，机位随他移动，<Subject 2> 留在原地，身影渐渐退出景深。
+overall_soundscape: 尴尬的一声低笑之后，是脚步声与广场远处压低的嗡鸣。
+non_diegetic_music: N/A
+
+【第27段｜10秒】
+引用资产：@SC1_萧家测验广场_白日；@C3_萧薰儿_紫裙少女；@C1_萧炎_落魄少年；@G1_广场族人_白日
+本段映射：<Picture 1> = SC1_萧家测验广场_白日；<Picture 2> = C3_萧薰儿_紫裙少女；<Picture 3> = C1_萧炎_落魄少年；<Picture 4> = G1_广场族人_白日
+subject_definitions:
+<Subject 1> 引自 <Picture 1>，是广场环境。
+<Subject 2> 引自 <Picture 2>，是萧薰儿。
+<Subject 3> 引自 <Picture 3>，是萧炎。
+<Subject 4> 引自 <Picture 4>，是围观族人人群。
+summary:
+[reference generation] <Subject 2> 望着 <Subject 3> 的背影踌躇片刻，在 <Subject 4> 的起哄声中快步追上，与少年并肩而行。
+retention_analysis:
+<Subject 1>（出现在 [Shot 1]、[Shot 2]）: fully_preserved - 广场环境与出口方位保留。
+<Subject 2>（出现在 [Shot 1]、[Shot 2]）: fully_preserved - 紫裙少女形象保留。
+<Subject 3>（出现在 [Shot 1]、[Shot 2]）: fully_preserved - 落魄少年形象保留。
+<Subject 4>（出现在 [Shot 2]）: fully_preserved - 人群构成保留。
+detailed_description:
+[Shot 1] 实景质感仙侠电影风格，真人实拍。中景：<Subject 2> 站在原地，望着 <Subject 3> 那道恍如与世隔绝的孤独背影，踌躇了一会。
+[Shot 2] At 00:03.500, the camera cuts to 广场侧景：她身后的 <Subject 4> 中响起一阵嫉妒的起哄声，<Subject 2> 快步追了上去，与少年并肩而行，两人的身影朝广场出口一同走去，机位目送而不拦停。
+overall_soundscape: 广场人声底噪贯穿；嫉妒的起哄声在薰儿迈步追赶时才从人群方向响起，随后随两人走远而压低。
+non_diegetic_music: N/A
+
+================================================================
+跨段接续与状态说明
+================================================================
+- 全部 27 段同属一个 Scene（萧家测验广场·白日），造型、光线、空间锚点连续；段与段之间在真实戏剧事件边界拆分，前段出口状态即后段入口状态，不重复已发生的动作与台词，不设开场站姿与片尾停留。
+- 段12→13 为萧媚连续内心声；段22→25 为萧炎与萧薰儿的连续对话场，段号连续、语气承接；段26→27 承接萧炎离场与薰儿追赶。
+- 本文件约 3.4 万字符，未超 30 万字符上限，27 段在同一文件内按段号连续排列，无需拆分。
+- 所有图片与声音资产状态为"待生成/待绑定"；真实图片、音色与视频需另行生成并在接收端绑定后方可验收，文本导入稿本身不证明媒体已存在。
