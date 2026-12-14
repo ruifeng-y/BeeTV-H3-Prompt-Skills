@@ -564,10 +564,8 @@ def _entry_to_text(project: dict, segment: dict, refs: list[dict], export: dict,
         for shot_index, shot_text in enumerate(shot_blocks[1:], 2):
             lines.append('[Shot %d] %s' % (shot_index, _safe_prompt_text(shot_text)))
 
-    if not authored_detail:
-        # Compatibility fallback for older project files. New Skill output must use
-        # h3_detailed_description whenever dialogue and visual beats interleave.
-
+    # Compatibility fallback for older project files. New Skill output must use
+    # h3_detailed_description whenever dialogue and visual beats interleave.
     for entry in ([] if authored_detail else segment.get('dialogue', [])):
         if entry.get('channel') == 'on_screen_text':
             continue
