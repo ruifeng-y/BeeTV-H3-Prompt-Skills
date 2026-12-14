@@ -665,14 +665,20 @@ def _entry_to_text(project: dict, segment: dict, refs: list[dict], export: dict,
     complete_silence = prompt_data.get('complete_silence') is True
     if soundscape_value.casefold() == 'n/a' and not complete_silence:
         raise ValueError('段 %s 只有用户明确要求整段完全静音时，overall_soundscape 才能使用 N/A' % segment.get('id'))
+    music = _music_text(prompt_data.get('music'))
     if complete_silence:
+        if soundscape_value and soundscape_value.casefold() != 'n/a':
+            raise ValueError('段 %s 设置 complete_silence=true 时，不得同时填写环境声内容' % segment.get('id'))
+        if music != 'N/A':
+            raise ValueError('段 %s 设置 complete_silence=true 时，non_diegetic_music 也必须为 N/A' % segment.get('id'))
+        if audio:
+            raise ValueError('段 %s 设置 complete_silence=true 时，不得引用音频资产' % segment.get('id'))
         if any(entry.get('channel') != 'on_screen_text' and _line_for_dialogue(project, entry)
                for entry in segment.get('dialogue', [])):
             raise ValueError('段 %s 含有声对白，不能将 overall_soundscape 标记为整段完全静音' % segment.get('id'))
         soundscape = 'N/A'
     else:
         soundscape = soundscape_value or '无额外环境声；仅保留画面动作自然产生的声音。'
-    music = _music_text(prompt_data.get('music'))
     lines.append('overall_soundscape: %s' % _safe_prompt_text(soundscape))
     lines.append('non_diegetic_music: %s' % _safe_prompt_text(music))
     lines.append('')
