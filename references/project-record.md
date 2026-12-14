@@ -106,7 +106,7 @@ assert source_text[start:end] == line_text
 | `segments[]` 字段 | 类型及约束 |
 |---|---|
 | `id`、`scene_id` | 非空字符串；`scene_id` 若有场景表则必须登记。数组顺序就是 Sequence 生成顺序，不代表剪辑镜头列表。每项必须承载完整连续戏剧事件，不得仅承载单句对白或单个反应。 |
-| `sequence_plan` | 必填对象，保存本段 Sequence 的戏剧事件、源台本覆盖范围、连续目标、Beat 发展、转折/结果、入口/出口动作、时长预算，以及 `boundary_before` 的逐对合并审查。首段使用 `reason_code=scene_opening`；其余段必须提供逐项合并判断、尝试过的合并方式和允许的具体拆分原因。字段定义见 [Sequence规划门禁](sequence-planning-gate.md)。缺失时不得导出正式导入稿。 |
+| `sequence_plan` | 必填对象，保存本段 Sequence 的戏剧事件、源台本覆盖范围、连续目标、Beat 发展、转折/结果、入口/出口动作、时长预算、与本段 `dialogue[].line_id` 顺序完全一致的 `dialogue_line_ids`，以及 `boundary_before` 的逐对合并审查。首段使用 `reason_code=scene_opening`；其余段必须提供逐项合并判断、尝试过的合并方式和允许的具体拆分原因。字段定义见 [Sequence规划门禁](sequence-planning-gate.md)。缺失时不得导出正式导入稿。 |
 | `duration` | 实际生成秒数，有限正数，并满足项目已配置的上下限；所有事件和对白区间以它为界，画布导入段头按原值导出。 |
 | `target_duration` | 可选的成片镜头计划参考秒数，填写时须为有限正数；独立记录计划用途，不作为片段生成边界或必填条件。不表示实际媒体足够长。 |
 | `mode` | 固定 `Ref2VA`，且在 `settings.supported_modes` 内。 |
