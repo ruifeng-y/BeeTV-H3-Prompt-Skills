@@ -313,12 +313,12 @@ def _music_text(value: str) -> str:
 
 
 
-SHOT_CUT = re.compile(r'At\\s+(\\d{2}:\\d{2}\\.\\d{3}),\\s*the camera cuts to', re.IGNORECASE)
+SHOT_CUT = re.compile(r'At\s+(\d{2}:\d{2}\.\d{3}),\s*the camera cuts to', re.IGNORECASE)
 
 
 def _compile_shot_blocks(description: str) -> list[str]:
     """Normalize authored Shot labels; each official cut anchor starts one new Shot."""
-    value = re.sub(r'\\[Shot\\s+\\d+\\]', '', str(description or '')).strip()
+    value = re.sub(r'\[Shot\s+\d+\]', '', str(description or '')).strip()
     if not value:
         return []
     starts = [match.start() for match in SHOT_CUT.finditer(value)]
@@ -560,13 +560,13 @@ def structural_check(text: str, project: dict, export: dict) -> tuple[int, int]:
         fields = parse_six_fields(block, index)
         # Each declared visual/audio reference must be used again within detailed_description.
         detail = fields['detailed_description']
-        shot_labels = [int(value) for value in re.findall(r'\\[Shot\\s+(\\d+)\\]', detail)]
+        shot_labels = [int(value) for value in re.findall(r'\[Shot\s+(\d+)\]', detail)]
         cut_anchors = list(SHOT_CUT.finditer(detail))
         if not shot_labels or shot_labels != list(range(1, len(shot_labels) + 1)):
             raise ValueError('第 %s 段镜头编号必须从 Shot 1 开始且连续唯一' % index)
         if len(cut_anchors) != len(shot_labels) - 1:
             raise ValueError('第 %s 段镜头数量必须与真实切点数量一致' % index)
-        if re.search(r'\\bN/A\\b|\\[reference generation[^\\]]*\\]', '\\n'.join(fields.values()), re.IGNORECASE):
+        if re.search(r'\bN/A\b|\[reference generation[^\]]*\]', '\n'.join(fields.values()), re.IGNORECASE):
             raise ValueError('第 %s 段六字段正文含未允许的英文模板占位词' % index)
         declared_subjects = set(re.findall(r'<Subject \d+>', fields['subject_definitions']))
         declared_pictures = set(re.findall(r'<Picture \d+>', fields['subject_definitions']))
