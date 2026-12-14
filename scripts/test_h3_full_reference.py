@@ -278,17 +278,33 @@ class FullReferenceExportTest(unittest.TestCase):
         blocks = full._compile_shot_blocks(source)
         self.assertEqual(len(blocks), 3)
         rendered = ''.join('[Shot %d] %s' % (i, block) for i, block in enumerate(blocks, 1))
-        self.assertEqual(re.findall(r'\\[Shot (\\d+)\\]', rendered), ['1', '2', '3'])
+        self.assertEqual(re.findall(r'\[Shot (\d+)\]', rendered), ['1', '2', '3'])
         self.assertEqual(len(full.SHOT_CUT.findall(rendered)), 2)
         self.assertIn('At 00:03.000, the camera cuts to', rendered)
         self.assertIn('At 00:06.500, the camera cuts to', rendered)
+
+
+    def test_render_compiles_multiple_shots_once_with_consistent_retention(self):
+        project = copy.deepcopy(self.project)
+        project['segments'][0]['prompt']['camera'] = (
+            '[Shot 1] 固定中景，人物抬头。 '
+            '[Shot 1] At 00:03.000, the camera cuts to 人物近景：他握紧拳头。 '
+            '[Shot 9] At 00:06.000, the camera cuts to 石碑特写：碑面亮起。')
+        text = full.render_full(project, self.numbering)
+        block = text.split('【第1段｜8秒】', 1)[1].split('【第2段', 1)[0]
+        fields = full.parse_six_fields(block, 1)
+        detail = fields['detailed_description']
+        self.assertEqual(re.findall(r'\[Shot (\d+)\]', detail), ['1', '2', '3'])
+        self.assertEqual(len(full.SHOT_CUT.findall(detail)), 2)
+        self.assertIn('本 Sequence 的实际出镜镜头', fields['retention_analysis'])
+        self.assertEqual(full.structural_check(text, project, self.numbering), (2, 5))
 
     def test_render_uses_chinese_summary_and_no_na_placeholders(self):
         project = copy.deepcopy(self.project)
         project['segments'][0]['prompt']['music'] = 'No BGM'
         project['segments'][0]['prompt']['soundscape'] = ''
         text = full.render_full(project, self.numbering)
-        block = text.split('【第1段｜8秒】', 1)[1]
+        block = text.split('【第1段｜8秒】', 1)[1].split('【第2段', 1)[0]
         fields = full.parse_six_fields(block, 1)
         self.assertIn('本次为一个连续戏剧事件的单次生成', fields['summary'])
         self.assertNotIn('[reference generation', text)
