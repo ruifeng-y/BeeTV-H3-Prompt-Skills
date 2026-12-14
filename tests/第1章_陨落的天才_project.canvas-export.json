@@ -1,0 +1,33 @@
+{
+  "asset_numbering": {
+    "xiaoyan-portrait": "C1",
+    "xiaomei-portrait": "C2",
+    "xiaoer-portrait": "C3",
+    "examiner-portrait": "C4",
+    "plaza-scene": "SC1",
+    "xiaoyan-voice": "V1",
+    "xiaomei-voice": "V2",
+    "xiaoer-voice": "V3",
+    "examiner-voice": "V4",
+    "crowd-voice": "V5"
+  },
+  "speaker_numbering": {
+    "xiaoyan": "S1",
+    "xiaomei": "S2",
+    "xiaoer": "S3",
+    "examiner": "S4",
+    "crowd": "S5"
+  },
+  "asset_names": {
+    "xiaoyan-portrait": "萧炎_测验当日",
+    "xiaomei-portrait": "萧媚_测验当日",
+    "xiaoer-portrait": "萧薰儿_测验当日",
+    "examiner-portrait": "中年测验员_测验当日",
+    "plaza-scene": "萧家广场_魔石碑测验场",
+    "xiaoyan-voice": "萧炎_声音参考",
+    "xiaomei-voice": "萧媚_声音参考",
+    "xiaoer-voice": "萧薰儿_声音参考",
+    "examiner-voice": "中年测验员_声音参考",
+    "crowd-voice": "人群众声_声音参考"
+  }
+}
