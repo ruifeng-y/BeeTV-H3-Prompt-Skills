@@ -13,7 +13,7 @@
 | 字段 | 作用 |
 | --- | --- |
 | `subject_definitions` | 定义被引用的内容及其引用标签 |
-| `summary` | 概括任务类型、目标视频与主要引用关系 |
+| `summary` | 用中文概括本次连续生成的目标画面、主要主体与引用关系；不添加英文任务类型前缀 |
 | `retention_analysis` | 说明被引用内容如何被保留、迁移或复用 |
 | `detailed_description` | 按播放顺序描述画面、动作、镜头、声音与台词 |
 | `overall_soundscape` | 概括环境声与物理声 |
@@ -120,36 +120,15 @@
 
 ## 3. `summary`
 
-该字段用一小段中文概括目标视频与它的引用关系，开头是方括号内的任务类型前缀。前缀是固定英文枚举，不要翻译：
+该字段用一小段中文概括本次连续生成的目标画面、主要主体和引用关系。正文使用中文，不添加英文任务类型前缀；任务类型由项目上下文确定，不属于 H3 必需结构锚点。
+
+`summary` 用前面已定义的 `<Subject N>`、`<Picture N>`、`<Video N>`、`<Audio N>` 标签描述主要主体、连续事件与参考素材职责。本节不引入新的引用标签。
+
+示例：
 
 ```text
-[reference generation] ……
-[video editing + reference generation + audio reuse] ……
-```
-
-按每个参考素材在目标视频中的实际职责选择任务类型：
-
-| 任务类型 | 适用情形 |
-| --- | --- |
-| `keyframe completion` | 一张图作为目标视频的首帧、关键帧、尾帧、改后关键帧或其他具体画面锚点 |
-| `reference generation` | 图片、视频或音频为人物、场景、风格、动作、运镜、分镜等提供生成指导，但本身不作为具体画面，也不是被剪辑或续接的源视频 |
-| `video editing` | 对既有源视频直接修改；修改图片或在静帧之间生成不属于此类 |
-| `video continuation` | 新内容从既有源视频继续、延长、接续或过渡 |
-| `audio reuse` | 同一条音频信号被整体或部分复用 |
-| `audio reference` | 不直接复制音频信号，只参考其音乐风格、音色、台词或歌词内容、音效质感、节拍或连续性 |
-
-同时满足多种关系时，用 ` + ` 连接任务类型，不重复同一类型。例如从源视频续接、同时用一张图作为尾帧，写作 `[video continuation + keyframe completion]`；剪辑源视频并保留其原声，可写作 `[video editing + audio reuse]`。
-
-有视频或音频不等于自动产生对应任务类型。参考视频只提供运镜、剪辑或节奏时，通常属于 `reference generation`；只有确实对它进行剪辑或续接时，才用 `video editing` 或 `video continuation`。
-
-剪辑源视频时，如果其原声仍在成片中可听，同时使用 `audio reuse`。续接源视频但不直接复制音频信号时，如果新音频只延续原音轨的可听特征，使用 `audio reference`。
-
-`summary` 用前面已定义的 `<Subject N>`、`<Picture N>`、`<Video N>`、`<Audio N>` 标签描述主要主体、镜头流向与参考素材的职责。本节不引入新的引用标签。
-
-视频剪辑类任务，在前缀之后这样开头：
-
-```text
-目标视频是 <Video 1> 的剪辑版本。
+summary:
+本次连续生成中 <Subject 3> 在 <Subject 1> 中吃饼干，<Subject 4> 牵着 <Subject 2> 进来，狗扑向饼干。三段对话以 <Audio 1> 作为 <Subject 3> 的音色参考，结尾配一声罐头笑声。
 ```
 
 ## 4. `retention_analysis`
@@ -320,7 +299,7 @@ subject_definitions:
 <Audio 1> 是 <Subject 3> (S1) 的音色参考，含一层英文人声。
 
 summary:
-[reference generation + audio reference] 目标视频里 <Subject 3> 在 <Subject 1> 中吃饼干，<Subject 4> 牵着 <Subject 2> 进来，狗扑向饼干。三段对话以 <Audio 1> 作为 <Subject 3> 的音色参考，结尾配一声罐头笑声。
+本次连续生成中 <Subject 3> 在 <Subject 1> 中吃饼干，<Subject 4> 牵着 <Subject 2> 进来，狗扑向饼干。三段对话以 <Audio 1> 作为 <Subject 3> 的音色参考，结尾配一声罐头笑声。
 
 retention_analysis:
 <Subject 1>（出现在 [Shot 1]、[Shot 2]、[Shot 3]）: fully_preserved - 裸砖墙、橙色拉扣沙发、花纹靠垫、霓虹招牌与木质咖啡桌全部保留。
@@ -339,7 +318,7 @@ overall_soundscape:
 咖啡馆室内柔和底噪贯穿整场。
 
 non_diegetic_music:
-N/A
+无非叙事配乐。
 ```
 
 </details>

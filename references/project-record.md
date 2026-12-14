@@ -97,11 +97,15 @@ assert source_text[start:end] == line_text
 
 真实素材准备度检查使用 `python scripts/studio_project.py validate 项目.json --ready`；这是项目检查参数，不是 `canvas_bundle.py export/check` 的选项。
 
-## 片段与模式
+## Sequence 生成单元与项目片段
+
+本项目的 `segments[]` 不是任意剪辑镜头列表，而是 H3 生成任务列表：**一个 segment = 一个 Sequence = 默认一次 MiniMax H3 单次生成**。一个 segment 内可包含多条 `dialogue[]`、多个 `events[]` 和多个内部 Shot/Beat。不得按台本行、`source_lines[]`、说话人轮次或反应动作逐条创建 segment。创建第二个相邻 segment 前，必须完成合并审查并记录真实拆分理由；项目约定的时长上限与平台实测能力必须分开记录。
+
+## Sequence 片段字段与模式
 
 | `segments[]` 字段 | 类型及约束 |
 |---|---|
-| `id`、`scene_id` | 非空字符串；`scene_id` 若有场景表则必须登记。数组顺序就是项目片段顺序。 |
+| `id`、`scene_id` | 非空字符串；`scene_id` 若有场景表则必须登记。数组顺序就是 Sequence 生成顺序，不代表剪辑镜头列表。每项必须承载完整连续戏剧事件，不得仅承载单句对白或单个反应。 |
 | `duration` | 实际生成秒数，有限正数，并满足项目已配置的上下限；所有事件和对白区间以它为界，画布导入段头按原值导出。 |
 | `target_duration` | 可选的成片镜头计划参考秒数，填写时须为有限正数；独立记录计划用途，不作为片段生成边界或必填条件。不表示实际媒体足够长。 |
 | `mode` | 固定 `Ref2VA`，且在 `settings.supported_modes` 内。 |
