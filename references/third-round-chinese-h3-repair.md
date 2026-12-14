@@ -30,7 +30,7 @@
 
 ### 素材保留分析
 
-`retention_analysis` 按引用逐项生成。项目可通过：
+`retention_analysis` 按引用逐项生成。在对应的 `segments[i]` 对象内，可通过：
 
 ```json
 {
@@ -43,7 +43,7 @@
 }
 ```
 
-指定素材级关系。视觉引用允许 `fully_preserved`、`partially_preserved`、`attribute_transfer`、`weak_reference`；音频引用允许 `fully_copy`、`partially_copy`、`reference`、`weak_reference`。
+指定该 Sequence 内的素材级关系。视觉引用允许 `fully_preserved`、`partially_preserved`、`attribute_transfer`、`weak_reference`；音频引用允许 `fully_copy`、`partially_copy`、`reference`、`weak_reference`。
 
 ### 播放顺序与对白
 
