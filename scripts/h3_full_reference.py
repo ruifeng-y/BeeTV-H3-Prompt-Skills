@@ -624,8 +624,16 @@ def _entry_to_text(project: dict, segment: dict, refs: list[dict], export: dict,
             lines.append('若剧本动作中的非语言声音使用 <%s>，只参考其既定声音质感；不生成台词，也不播放试听文本。'
                          % a_labels[item['id']])
 
-    soundscape = (segment.get('prompt') or {}).get('soundscape') or '无额外环境声；仅保留画面动作自然产生的声音。'
-    music = _music_text((segment.get('prompt') or {}).get('music'))
+    prompt_data = segment.get('prompt') or {}
+    soundscape_value = _safe_prompt_text(prompt_data.get('soundscape'))
+    complete_silence = prompt_data.get('complete_silence') is True
+    if soundscape_value.casefold() == 'n/a' and not complete_silence:
+        raise ValueError('段 %s 只有用户明确要求整段完全静音时，overall_soundscape 才能使用 N/A' % segment.get('id'))
+    if complete_silence:
+        soundscape = 'N/A'
+    else:
+        soundscape = soundscape_value or '无额外环境声；仅保留画面动作自然产生的声音。'
+    music = _music_text(prompt_data.get('music'))
     lines.append('overall_soundscape: %s' % _safe_prompt_text(soundscape))
     lines.append('non_diegetic_music: %s' % _safe_prompt_text(music))
     lines.append('')
