@@ -345,6 +345,7 @@ class FullReferenceExportTest(unittest.TestCase):
         project['segments'][0]['prompt']['soundscape'] = 'N/A'
         with self.assertRaisesRegex(ValueError, '完全静音'):
             full.render_full(project, self.numbering)
+        project['segments'][0]['prompt']['soundscape'] = '广场环境底噪。'
         project['segments'][1]['prompt']['soundscape'] = 'N/A'
         project['segments'][1]['prompt']['complete_silence'] = True
         rendered = full.render_full(project, self.numbering)
