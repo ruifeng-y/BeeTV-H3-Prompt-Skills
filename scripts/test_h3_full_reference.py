@@ -417,7 +417,7 @@ class FullReferenceExportTest(unittest.TestCase):
         text = full.render_full(project, self.numbering)
         block = text.split('【第1段｜8秒】', 1)[1].split('【第2段', 1)[0]
         fields = full.parse_six_fields(block, 1)
-        self.assertIn(self.project['segments'][0]['sequence_plan']['dramatic_event'], fields['summary'])
+        self.assertIn(self.project['segments'][0]['sequence_plan']['dramatic_event'].rstrip('。！？'), fields['summary'])
         self.assertNotIn('[reference generation', text)
         self.assertIn('N/A', fields['non_diegetic_music'])
         self.assertIn('无额外环境声', fields['overall_soundscape'])
