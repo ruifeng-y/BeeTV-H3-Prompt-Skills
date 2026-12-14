@@ -611,8 +611,8 @@ def _entry_to_text(project: dict, segment: dict, refs: list[dict], export: dict,
             wording = _line_for_dialogue(project, entry)
             speaker_marker = '(%s) says:' % speakers[owner]
             dialogue_pattern = re.compile(
-                re.escape(speaker_marker) + r'\\s*<d>\\s*\\[[^\\]]+\\]\\s*'
-                + re.escape(wording) + r'\\s*</d>')
+                re.escape(speaker_marker) + r'\s*<d>\s*\[[^\]]+\]\s*'
+                + re.escape(wording) + r'\s*</d>')
             matches = list(dialogue_pattern.finditer(authored_detail))
             if len(matches) != 1:
                 raise ValueError('段 %s 的台词必须恰好一次绑定到正确声音身份 (%s)' %
