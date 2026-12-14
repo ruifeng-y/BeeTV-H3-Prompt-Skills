@@ -513,8 +513,7 @@ def _entry_to_text(project: dict, segment: dict, refs: list[dict], export: dict,
     subject_list = '、'.join('<%s>' % s_labels[item['id']] for item in visuals)
     audio_list = '、'.join('<%s>' % a_labels[item['id']] for item in audio)
     plan = segment.get('sequence_plan') or {}
-    event_summary = str((segment.get('prompt') or {}).get('h3_summary')
-                        or plan.get('dramatic_event') or '').strip()
+    event_summary = str(plan.get('dramatic_event') or '').strip()
     if not event_summary:
         raise ValueError('段 %s 缺少真实戏剧事件摘要：请在 sequence_plan.dramatic_event 中概括本段实际变化' % segment.get('id'))
     lines.extend(['summary:', '本次单次生成呈现：%s。画面主体为%s%s。' %
@@ -525,9 +524,13 @@ def _entry_to_text(project: dict, segment: dict, refs: list[dict], export: dict,
     # Retention is per-reference, not a blanket status. A project may override the
     # default with segment.reference_retention[asset_id] = {status, rationale}.
     retention = segment.get('reference_retention') or {}
+    if not isinstance(retention, dict):
+        raise ValueError('段 %s 的 reference_retention 必须是以 asset_id 为键的对象' % segment.get('id'))
     for item in visuals:
         subject = s_labels[item['id']]
         configured = retention.get(item['id'], {})
+        if not isinstance(configured, dict):
+            raise ValueError('资产 %s 的 reference_retention 必须是包含 status/rationale 的对象' % item['id'])
         role = item.get('role')
         default_status = ('fully_preserved' if role in ('identity', 'space', 'continuity')
                           else 'attribute_transfer' if role == 'style'
@@ -548,14 +551,20 @@ def _entry_to_text(project: dict, segment: dict, refs: list[dict], export: dict,
             '仅弱参考该素材的可见类别或大致特征，不将其视为精确身份锁定。')
         if status not in ('fully_preserved', 'partially_preserved', 'attribute_transfer', 'weak_reference'):
             raise ValueError('资产 %s 的视觉保留状态无效：%s' % (item['id'], status))
-        lines.append('<%s>: %s - %s' % (subject, status, rationale))
+        if not isinstance(rationale, str) or not rationale.strip():
+            raise ValueError('资产 %s 的视觉保留理由必须为非空文本' % item['id'])
+        lines.append('<%s>: %s - %s' % (subject, status, rationale.strip()))
     for item in audio:
         configured = retention.get(item['id'], {})
+        if not isinstance(configured, dict):
+            raise ValueError('音频资产 %s 的 reference_retention 必须是包含 status/rationale 的对象' % item['id'])
         status = configured.get('status') or 'reference'
         rationale = configured.get('rationale') or '仅参考稳定音色与发声特征，不复制试听文本或无关环境声。'
         if status not in ('fully_copy', 'partially_copy', 'reference', 'weak_reference'):
             raise ValueError('音频资产 %s 的保留状态无效：%s' % (item['id'], status))
-        lines.append('<%s>: %s - %s' % (a_labels[item['id']], status, rationale))
+        if not isinstance(rationale, str) or not rationale.strip():
+            raise ValueError('音频资产 %s 的保留理由必须为非空文本' % item['id'])
+        lines.append('<%s>: %s - %s' % (a_labels[item['id']], status, rationale.strip()))
 
     lines.append('detailed_description:')
     settings = project.get('settings', {})
@@ -586,10 +595,10 @@ def _entry_to_text(project: dict, segment: dict, refs: list[dict], export: dict,
         lines.append(authored_detail)
         spoken = [_line_for_dialogue(project, entry) for entry in segment.get('dialogue', [])
                   if entry.get('channel') != 'on_screen_text' and _line_for_dialogue(project, entry)]
-        for wording in spoken:
-            if authored_detail.count(wording) != 1:
-                raise ValueError('段 %s 的 h3_detailed_description 必须按播放顺序逐句包含每条原对白且恰好一次：%s' %
-                                 (segment.get('id'), wording))
+        authored_dialogue = [match.strip() for match in support.SPOKEN.findall(authored_detail)]
+        if authored_dialogue != spoken:
+            raise ValueError('段 %s 的 h3_detailed_description 必须按项目原顺序逐句包含全部对白且每句恰好一次' %
+                             segment.get('id'))
         for entry in segment.get('dialogue', []):
             if entry.get('channel') == 'on_screen_text':
                 continue
