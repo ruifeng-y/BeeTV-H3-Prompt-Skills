@@ -157,6 +157,24 @@ class FullReferenceExportTest(unittest.TestCase):
             shot = copy.deepcopy(self.original['segments'][1])
             shot['id'] = 'silent-%d' % i
             shot['depends_on'] = []
+            shot['sequence_plan'] = copy.deepcopy(shot['sequence_plan'])
+            shot['sequence_plan']['sequence_id'] = 'silent-seq-%d' % i
+            if i == 0:
+                shot['sequence_plan']['boundary_before'] = {
+                    'reason_code': 'scene_opening',
+                    'reason_detail': '测试文件的第一个生成单元。'
+                }
+            else:
+                shot['sequence_plan']['boundary_before'] = {
+                    'reason_code': 'previous_event_completed',
+                    'reason_detail': '测试夹具模拟前一事件完成后的独立静默片段。',
+                    'merge_review': {
+                        'same_scene': True, 'same_time': True, 'same_goal': False,
+                        'causal_continuity': False, 'dialogue_continuity': False,
+                        'emotional_continuity': False,
+                        'merge_attempt': '仅用于验证大于30段的单文件导出，不代表真实创作建议。'
+                    }
+                }
             expanded['segments'].append(shot)
         made = full.prepare_project(expanded)
         number = support.build_numbering(made, {})
@@ -269,6 +287,28 @@ class FullReferenceExportTest(unittest.TestCase):
         self.assertEqual(fields['non_diegetic_music'], '无非叙事配乐。')
         self.assertEqual(fields['overall_soundscape'], project['segments'][0]['prompt']['soundscape'])
         self.assertEqual(project['segments'][0]['prompt']['music'], 'No non-diegetic music.')
+
+
+    def test_sequence_plan_is_required_before_formal_export(self):
+        project = copy.deepcopy(self.project)
+        project['segments'][0].pop('sequence_plan')
+        with self.assertRaisesRegex(ValueError, 'Sequence Map'):
+            full.render_full(project, self.numbering)
+
+    def test_sequence_split_requires_pairwise_merge_review(self):
+        project = copy.deepcopy(self.project)
+        boundary = project['segments'][1]['sequence_plan']['boundary_before']
+        boundary.pop('merge_review')
+        with self.assertRaisesRegex(ValueError, '逐对审查'):
+            full.render_full(project, self.numbering)
+
+    def test_project_duration_cap_must_be_proven_not_assumed_platform_limit(self):
+        project = copy.deepcopy(self.project)
+        boundary = project['segments'][1]['sequence_plan']['boundary_before']
+        boundary['combined_estimated_seconds'] = 10
+        with self.assertRaisesRegex(ValueError, '超过项目 generation_max_seconds'):
+            full.render_full(project, self.numbering)
+
 
 
     def test_shot_compiler_normalizes_duplicate_labels_and_preserves_cut_order(self):
