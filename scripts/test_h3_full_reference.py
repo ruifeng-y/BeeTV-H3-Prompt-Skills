@@ -300,7 +300,7 @@ class FullReferenceExportTest(unittest.TestCase):
         base = full.render_full(project, self.numbering)
         block = base.split('【第1段｜8秒】', 1)[1].split('【第2段', 1)[0]
         fields = full.parse_six_fields(block, 1)
-        declared = sorted(set(re.findall(r'<(?:Subject|Picture|Audio|Video) \\d+>', fields['subject_definitions'])))
+        declared = sorted(set(re.findall(r'<(?:Subject|Picture|Audio|Video) \d+>', fields['subject_definitions'])))
         dialogue = [full._line_for_dialogue(project, item) for item in segment['dialogue']
                     if item.get('channel') != 'on_screen_text']
         ordered = '[Shot 1] 连续中景，' + ' '.join(declared) + '。'
