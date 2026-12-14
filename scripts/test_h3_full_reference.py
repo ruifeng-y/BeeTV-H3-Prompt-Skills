@@ -279,7 +279,7 @@ class FullReferenceExportTest(unittest.TestCase):
     def test_absent_music_is_explicit_chinese_and_soundscape_stays_authored(self):
         for value in ('', 'No non-diegetic music.', 'NO BGM', '无配乐。', 'N/A'):
             with self.subTest(value=value):
-                self.assertEqual(full._music_text(value), '无非叙事配乐。')
+                self.assertEqual(full._music_text(value), 'N/A')
         self.assertEqual(full._music_text('Soft piano.'), 'Soft piano.')
         project = copy.deepcopy(self.project)
         project['segments'][0]['prompt']['music'] = 'No non-diegetic music.'
@@ -287,10 +287,51 @@ class FullReferenceExportTest(unittest.TestCase):
         text = full.render_full(project, self.numbering)
         block = text.split('【第1段｜8秒】', 1)[1].split('【第2段', 1)[0]
         fields = full.parse_six_fields(block, 1)
-        self.assertEqual(fields['non_diegetic_music'], '无非叙事配乐。')
+        self.assertEqual(fields['non_diegetic_music'], 'N/A')
         self.assertEqual(fields['overall_soundscape'], project['segments'][0]['prompt']['soundscape'])
         self.assertEqual(project['segments'][0]['prompt']['music'], 'No non-diegetic music.')
 
+
+
+    def test_authored_playback_ordered_detail_is_not_followed_by_appended_dialogue(self):
+        project = copy.deepcopy(self.project)
+        segment = project['segments'][0]
+        base = full.render_full(project, self.numbering)
+        block = base.split('【第1段｜8秒】', 1)[1].split('【第2段', 1)[0]
+        fields = full.parse_six_fields(block, 1)
+        declared = sorted(set(re.findall(r'<(?:Subject|Picture|Audio|Video) \\d+>', fields['subject_definitions'])))
+        dialogue = [full._line_for_dialogue(project, item) for item in segment['dialogue']
+                    if item.get('channel') != 'on_screen_text']
+        ordered = '[Shot 1] 连续中景，' + ' '.join(declared) + '。'
+        for wording in dialogue:
+            ordered += ' 角色在动作过程中开口：<d>[Chinese] ' + wording + '</d>'
+        segment['prompt']['h3_detailed_description'] = ordered
+        rendered = full.render_full(project, self.numbering)
+        block = rendered.split('【第1段｜8秒】', 1)[1].split('【第2段', 1)[0]
+        fields = full.parse_six_fields(block, 1)
+        self.assertEqual(fields['detailed_description'], ordered)
+        for wording in dialogue:
+            self.assertEqual(fields['detailed_description'].count(wording), 1)
+        self.assertEqual(full.structural_check(rendered, project, self.numbering), (2, 5))
+
+    def test_previous_event_completed_cannot_claim_same_goal_and_causal_continuity(self):
+        project = copy.deepcopy(self.project)
+        review = project['segments'][1]['sequence_plan']['boundary_before']['merge_review']
+        review['same_goal'] = True
+        review['causal_continuity'] = True
+        with self.assertRaisesRegex(ValueError, '矛盾'):
+            full.render_full(project, self.numbering)
+
+    def test_visual_retention_can_be_overridden_per_asset(self):
+        project = copy.deepcopy(self.project)
+        visual = next(item for item in project['segments'][0]['references']
+                      if item.get('asset_id') == 'man-portrait')
+        project['segments'][0]['reference_retention'] = {
+            visual['asset_id']: {'status': 'partially_preserved', 'rationale': '只保留人物身份与面部特征，本段服装按剧情更换。'}
+        }
+        rendered = full.render_full(project, self.numbering)
+        block = rendered.split('【第1段｜8秒】', 1)[1].split('【第2段', 1)[0]
+        self.assertIn('partially_preserved', full.parse_six_fields(block, 1)['retention_analysis'])
 
     def test_sequence_plan_is_required_before_formal_export(self):
         project = copy.deepcopy(self.project)
@@ -358,18 +399,18 @@ class FullReferenceExportTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, '切点时间必须严格递增'):
             full.structural_check(text, project, self.numbering)
 
-    def test_render_uses_chinese_summary_and_no_na_placeholders(self):
+    def test_render_uses_event_summary_and_official_empty_music_sentinel(self):
         project = copy.deepcopy(self.project)
         project['segments'][0]['prompt']['music'] = 'No BGM'
         project['segments'][0]['prompt']['soundscape'] = ''
         text = full.render_full(project, self.numbering)
         block = text.split('【第1段｜8秒】', 1)[1].split('【第2段', 1)[0]
         fields = full.parse_six_fields(block, 1)
-        self.assertIn('本次为一个连续戏剧事件的单次生成', fields['summary'])
+        self.assertIn(self.project['segments'][0]['sequence_plan']['dramatic_event'], fields['summary'])
         self.assertNotIn('[reference generation', text)
-        self.assertNotIn('N/A', text)
+        self.assertIn('N/A', fields['non_diegetic_music'])
         self.assertIn('无额外环境声', fields['overall_soundscape'])
-        self.assertEqual(fields['non_diegetic_music'], '无非叙事配乐。')
+        self.assertEqual(fields['non_diegetic_music'], 'N/A')
 
 
 if __name__ == '__main__':
