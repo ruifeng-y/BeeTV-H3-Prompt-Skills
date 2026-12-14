@@ -528,13 +528,24 @@ def _entry_to_text(project: dict, segment: dict, refs: list[dict], export: dict,
     for item in visuals:
         subject = s_labels[item['id']]
         configured = retention.get(item['id'], {})
-        status = configured.get('status') or 'fully_preserved'
+        role = item.get('role')
+        default_status = ('fully_preserved' if role in ('identity', 'space', 'continuity')
+                          else 'attribute_transfer' if role == 'style'
+                          else 'partially_preserved' if role in ('first_frame', 'last_frame')
+                          else 'weak_reference')
+        status = configured.get('status') or default_status
         rationale = configured.get('rationale') or (
             '保留人物身份、脸部特征与已确认服装；只改变本段实际发生的动作、表情和机位。'
-            if item.get('role') == 'identity' else
+            if role == 'identity' else
             '保留场景空间布局、建筑关系、材质与光照基准；只呈现本段剧情需要的可见变化。'
-            if item.get('role') == 'space' else
-            '保留该视觉参考的既定风格或画面职责，不将其扩展为新的剧情事实。')
+            if role == 'space' else
+            '将参考中的色彩、材质和影像质感迁移到目标画面，不复制其具体构图或剧情内容。'
+            if role == 'style' else
+            '只将参考帧作为对应时刻的构图/状态锚点，不要求整段持续复制该帧。'
+            if role in ('first_frame', 'last_frame') else
+            '保留已确立的连续性约束，允许当前动作按剧情发展。'
+            if role == 'continuity' else
+            '仅弱参考该素材的可见类别或大致特征，不将其视为精确身份锁定。')
         if status not in ('fully_preserved', 'partially_preserved', 'attribute_transfer', 'weak_reference'):
             raise ValueError('资产 %s 的视觉保留状态无效：%s' % (item['id'], status))
         lines.append('<%s>: %s - %s' % (subject, status, rationale))
@@ -558,7 +569,6 @@ def _entry_to_text(project: dict, segment: dict, refs: list[dict], export: dict,
     # supplied in prompt.h3_detailed_description. It must contain the exact dialogue
     # once, in its actual temporal position. The exporter never translates or appends
     # dialogue after all shots on this path.
-    authored_detail = str((segment.get('prompt') or {}).get('h3_detailed_description') or '').strip()
     if not authored_detail:
         lines.append('[Shot 1] 视觉风格：%s。保持符合年龄的角色体态与既定光照，动作中按以下方式使用精确视觉参考：' % style)
         for item in visuals:
