@@ -172,7 +172,7 @@ class FullReferenceExportTest(unittest.TestCase):
                         'same_scene': True, 'same_time': True, 'same_goal': False,
                         'causal_continuity': False, 'dialogue_continuity': False,
                         'emotional_continuity': False,
-                        'merge_attempt': '仅用于验证大于30段的单文件导出，不代表真实创作建议。'
+                        'merge_attempt': '仅用于验证大于30段的单文件导出，第%d个虚拟边界采用独立测试描述。' % i
                     }
                 }
             expanded['segments'].append(shot)
@@ -332,6 +332,17 @@ class FullReferenceExportTest(unittest.TestCase):
         rendered = full.render_full(project, self.numbering)
         block = rendered.split('【第1段｜8秒】', 1)[1].split('【第2段', 1)[0]
         self.assertIn('partially_preserved', full.parse_six_fields(block, 1)['retention_analysis'])
+
+
+    def test_soundscape_na_requires_explicit_complete_silence(self):
+        project = copy.deepcopy(self.project)
+        project['segments'][0]['prompt']['soundscape'] = 'N/A'
+        with self.assertRaisesRegex(ValueError, '完全静音'):
+            full.render_full(project, self.numbering)
+        project['segments'][0]['prompt']['complete_silence'] = True
+        rendered = full.render_full(project, self.numbering)
+        block = rendered.split('【第1段｜8秒】', 1)[1].split('【第2段', 1)[0]
+        self.assertEqual(full.parse_six_fields(block, 1)['overall_soundscape'], 'N/A')
 
     def test_sequence_plan_is_required_before_formal_export(self):
         project = copy.deepcopy(self.project)
