@@ -34,7 +34,7 @@ subject_definitions:
 <Subject 2> 引自 <Picture 2>，是场景（项目 SC2_客厅夜景）。
 <Audio 1> 是 <Subject 1>（S3）的声音参考，项目 V2_成年客人_主声。
 summary:
-[reference generation] 引用场景内人物的一句短对白。
+本次连续生成呈现场景内人物的一句短对白。
 retention_analysis:
 <Subject 1>: fully_preserved - 成年体态、脸部与服装。
 <Subject 2>: fully_preserved - 家具、空间几何与光线。
@@ -42,7 +42,7 @@ retention_analysis:
 detailed_description:
 [Shot 1] 在 <Picture 2> 的 <Subject 2> 中，<Picture 1> 里的成年 <Subject 1> 使用 <Audio 1> 开口。(S3) says: <d>[Chinese] 这么久，才有合适的吗？</d>
 overall_soundscape: 安静的室内底噪与自然脚步。
-non_diegetic_music: N/A
+non_diegetic_music: 无非叙事配乐。
 ```
 
 音频试听文本不能代替该段已确认台词。书面信息保留其原有载体，内心声不对口型，画外声音不自动变成画内人物说话。

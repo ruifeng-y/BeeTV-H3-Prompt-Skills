@@ -87,11 +87,11 @@ description: 将小说、故事或原创创意开发为可表演中文剧本，�
 
 每句正式声音明确实际主人、渠道与对应音色。稳定声音身份使用 `(SN)`，台词写作 `(S1) says: <d>[Chinese] 原句</d>`（`says:` 为 H3 发声标记，保留英文；`[Chinese]` 是语言标记，原文为其他语言时替换），演绎说明在标签之外，用中文写。内心声只约束其声音主人的相应时段闭唇；现场对白正常口型，画外声不让画内旁人代说。试听句只建立音色，不并入剧情。
 
-保留剧情内必要文字的实际载体和阅读时间，不加外挂字幕；不加BGM，`non_diegetic_music` 写 `N/A`。环境音与原有非语言反应声按真实来源保留。每段时长按项目实际安排记录，不换算倍率，不设全片镜数上限。
+保留剧情内必要文字的实际载体和阅读时间，不加外挂字幕；不加BGM时，`non_diegetic_music` 写中文 `无非叙事配乐。`；不得输出 `N/A` 或英文占位词。环境音与原有非语言反应声按真实来源保留。每段时长按项目实际安排记录，不换算倍率，不设全片镜数上限。
 
 ## 交付与项目记录
 
-默认一份完整TXT：先列本次所需全部人物、场景与声音资产，再给连续六字段分镜；不以“同上”省略用户要求的完整内容。一个镜头记录生成中文说明、H3正文和导入稿，台词、时长与资产引用共用来源。
+默认一份完整TXT：先列本次所需全部人物、场景与声音资产，再给连续六字段分镜；不以“同上”省略用户要求的完整内容。正式导入TXT必须由项目JSON经 `scripts/canvas_bundle.py export` 编译生成，不得绕过项目数据让模型手写一份外观相似的六字段终稿。一个镜头记录生成中文说明、H3正文和导入稿，台词、时长与资产引用共用来源。
 
 ```bash
 python scripts/canvas_bundle.py export 项目.json -o 完整资产与H3分镜.txt
@@ -103,7 +103,7 @@ python scripts/canvas_bundle.py export 项目.json -o 完整资产与H3分镜.tx
 python scripts/canvas_bundle.py check 完整资产与H3分镜.txt --project 项目.json
 ```
 
-默认一次完成，不自动增加候选、评分报告、重复审批或多轮润色。按当前写作完成事实、声音、自然时长与连续性判断，用户明确的局部修改只处理受影响内容及必要接点。
+默认一次完成，不自动增加候选、评分报告、重复审批或多轮润色。Sequence Map 是内部规划门禁，不要求用户逐步审批，也不作为额外交付物。按当前写作完成事实、声音、自然时长与连续性判断，用户明确的局部修改只处理受影响内容及必要接点。
 
 小说母版、创作简报、中文台本与制作源文分别保存。制作 `source` 使用确定的台本快照，来源切片、声音和事件精确对应；文字覆盖与哈希不自动证明文学忠实。跨轮工作使用[剧本记录](references/screenplay-record.md)与[制作项目记录](references/project-record.md)，稳定ID、变更依据和依赖记录帮助局部修订，未受影响部分直接复用。
 
@@ -116,6 +116,7 @@ python scripts/canvas_bundle.py check 完整资产与H3分镜.txt --project 项�
 | 分集、细纲、兑现和自然预算 | [分集方法](references/short-drama-outline.md) |
 | 完成剧本转镜头 | [制作流程](references/production-workflow.md)、[短剧生产](references/short-drama-production.md) |
 | 音色、台词、内心声、画外声 | [声音与归属](references/short-drama-speech-and-sound.md) |
+| Sequence规划、相邻合并审查与生成边界 | [Sequence规划门禁](references/sequence-planning-gate.md)、[连续场景式生成契约](references/continuous-sequence-generation.md) |
 | 自然语速、生成片段和接续 | [时间轴](references/short-drama-timeline-format.md)、[时间表](references/plan-contract.md) |
 | 持物、自然表演、自拍或DV | [自然表演](references/natural-direction.md) |
 | 真人电影级单次生成导演设计 | [电影级导演规范](references/cinematic-single-generation.md)、[连续场景式生成契约](references/continuous-sequence-generation.md)、[叙事运镜](references/narrative-camera.md) |
@@ -133,8 +134,8 @@ python scripts/canvas_bundle.py check 完整资产与H3分镜.txt --project 项�
 
 ## 连续场景式生成（生产层级硬规则）
 
-制作分镜时必须先读取[连续场景式生成契约](references/continuous-sequence-generation.md)。生产层级固定为 Scene（连续性容器）→ Sequence（默认一次 H3 生成单元）→ Shot（Sequence 内部摄影机视点）→ Beat（动作/对白/反应节拍）。**Shot 不等于一次生成，Beat 不等于 Shot**；禁止逐句对白、逐个反应或逐镜头自动拆成独立视频。
+制作分镜时必须先读取[连续场景式生成契约](references/continuous-sequence-generation.md)和[Sequence规划门禁](references/sequence-planning-gate.md)。生产层级固定为 Scene（连续性容器）→ Sequence（默认一次 H3 生成单元）→ Shot（Sequence 内部摄影机视点）→ Beat（动作/对白/反应节拍）。**Shot 不等于一次生成，Beat 不等于 Shot**；禁止逐句对白、逐个反应或逐镜头自动拆成独立视频。
 
-先完成整场事件分析与相邻事件合并审查，再按连续戏剧事件划分 Sequence，最后设计内部镜头。项目数据中的每个 `segments[]` 必须对应一个 Sequence，也就是一次 MiniMax H3 生成任务；不得把台本行、对白条目或 Beat 直接转换成 segment。每个 Sequence 可包含多轮对白、动作、反应和多个 Beat，也可在一次 H3 调用内包含有叙事必要的多个 Shot。只有真实戏剧事件边界、时间/地点跳跃或已核实的单次生成能力边界才允许拆分；拆分时必须记录不能与前后段合并的具体原因。
+先按[Sequence规划门禁](references/sequence-planning-gate.md)形成内部 Sequence Map，逐对完成相邻候选段合并审查，再把最终 Sequence Map 派生成项目 `segments[]`，最后设计内部镜头。不得根据台本编号、自然段、对白行数或 `source_lines[]` 数量推导 Sequence 数量。项目数据中的每个 `segments[]` 必须对应一个 Sequence，也就是一次 MiniMax H3 生成任务；不得把台本行、对白条目或 Beat 直接转换成 segment。每个 Sequence 可包含多轮对白、动作、反应和多个 Beat，也可在一次 H3 调用内包含有叙事必要的多个 Shot。只有真实戏剧事件边界、时间/地点跳跃或已核实的单次生成能力边界才允许拆分；拆分时必须记录不能与前后段合并的具体原因。
 
-Sequence 划分必须经过相邻合并审查：逐对检查相邻段是否处于同一连续事件、目标是否仍一致、动作/对白能否自然承接；若不能合并，记录具体边界依据。Scene 连续性基准、Sequence 入口/出口状态属于内部上下文，不得编译成重复的静态开场或结尾画面。每段直接进入有效动作/对白/变化，自然结束并交接；不默认要求“构图落定”“静止保持”或固定尾部留白。完整规则见上述契约。
+Sequence 划分必须经过逐对相邻合并审查，并将每个边界的审查结果、拆分理由和时长依据保存在项目 JSON 的 `sequence_plan` 中；缺少 `sequence_plan` 不得导出正式导入稿。Scene 连续性基准、Sequence 入口/出口状态属于内部上下文，不得编译成重复的静态开场或结尾画面。每段直接进入有效动作/对白/变化，自然结束并交接；不默认要求“构图落定”“静止保持”或固定尾部留白。完整规则见上述契约。

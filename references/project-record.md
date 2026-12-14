@@ -99,13 +99,14 @@ assert source_text[start:end] == line_text
 
 ## Sequence 生成单元与项目片段
 
-本项目的 `segments[]` 不是任意剪辑镜头列表，而是 H3 生成任务列表：**一个 segment = 一个 Sequence = 默认一次 MiniMax H3 单次生成**。一个 segment 内可包含多条 `dialogue[]`、多个 `events[]` 和多个内部 Shot/Beat。不得按台本行、`source_lines[]`、说话人轮次或反应动作逐条创建 segment。创建第二个相邻 segment 前，必须完成合并审查并记录真实拆分理由；项目约定的时长上限与平台实测能力必须分开记录。
+本项目的 `segments[]` 不是任意剪辑镜头列表，而是 H3 生成任务列表：**一个 segment = 一个 Sequence = 默认一次 MiniMax H3 单次生成**。一个 segment 内可包含多条 `dialogue[]`、多个 `events[]` 和多个内部 Shot/Beat。不得按台本行、`source_lines[]`、说话人轮次或反应动作逐条创建 segment。创建第二个相邻 segment 前，必须完成合并审查并记录真实拆分理由；项目约定的时长上限与平台实测能力必须分开记录。Sequence Map 的字段、逐对合并审查和允许的边界原因见 [Sequence规划门禁](sequence-planning-gate.md)。
 
 ## Sequence 片段字段与模式
 
 | `segments[]` 字段 | 类型及约束 |
 |---|---|
 | `id`、`scene_id` | 非空字符串；`scene_id` 若有场景表则必须登记。数组顺序就是 Sequence 生成顺序，不代表剪辑镜头列表。每项必须承载完整连续戏剧事件，不得仅承载单句对白或单个反应。 |
+| `sequence_plan` | 必填对象，保存本段 Sequence 的戏剧事件、源台本覆盖范围、连续目标、Beat 发展、转折/结果、入口/出口动作、时长预算、与本段 `dialogue[].line_id` 顺序完全一致的 `dialogue_line_ids`，以及 `boundary_before` 的逐对合并审查。首段使用 `reason_code=scene_opening`；其余段必须提供逐项合并判断、尝试过的合并方式和允许的具体拆分原因。字段定义见 [Sequence规划门禁](sequence-planning-gate.md)。缺失时不得导出正式导入稿。 |
 | `duration` | 实际生成秒数，有限正数，并满足项目已配置的上下限；所有事件和对白区间以它为界，画布导入段头按原值导出。 |
 | `target_duration` | 可选的成片镜头计划参考秒数，填写时须为有限正数；独立记录计划用途，不作为片段生成边界或必填条件。不表示实际媒体足够长。 |
 | `mode` | 固定 `Ref2VA`，且在 `settings.supported_modes` 内。 |
@@ -122,7 +123,7 @@ assert source_text[start:end] == line_text
 
 `Ref2VA` 至少包含一个参考资产，每种首帧或尾帧角色至多一个。以上是本地结构要求；接收端实际支持的参考类型、数量与时长仍须核实，不能因本地校验通过而推断平台支持。
 
-导出器根据 `prompt`、状态、逐句声音与参考映射组装六字段。`prompt.visual` 等是内部创作数据，不是另一种 H3 交付格式。已经写好的完整六字段稿可直接按[画布格式](canvas-production-profile.md)交付并进行所请求的结构检查，不将整套六字段塞进 `prompt.visual` 再次拼接。
+导出器根据 `prompt`、状态、逐句声音与参考映射组装六字段；`sequence_plan` 只用于证明生成边界的规划依据，不编译进 H3 六字段。`prompt.visual` 等是内部创作数据，不是另一种 H3 交付格式。已经写好的完整六字段稿可直接按[画布格式](canvas-production-profile.md)交付并进行所请求的结构检查，不将整套六字段塞进 `prompt.visual` 再次拼接。
 
 | `dialogue[]` 字段 | 类型及约束 |
 |---|---|
