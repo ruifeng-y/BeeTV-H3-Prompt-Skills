@@ -647,6 +647,9 @@ def _entry_to_text(project: dict, segment: dict, refs: list[dict], export: dict,
     if soundscape_value.casefold() == 'n/a' and not complete_silence:
         raise ValueError('段 %s 只有用户明确要求整段完全静音时，overall_soundscape 才能使用 N/A' % segment.get('id'))
     if complete_silence:
+        if any(entry.get('channel') != 'on_screen_text' and _line_for_dialogue(project, entry)
+               for entry in segment.get('dialogue', [])):
+            raise ValueError('段 %s 含有声对白，不能将 overall_soundscape 标记为整段完全静音' % segment.get('id'))
         soundscape = 'N/A'
     else:
         soundscape = soundscape_value or '无额外环境声；仅保留画面动作自然产生的声音。'
