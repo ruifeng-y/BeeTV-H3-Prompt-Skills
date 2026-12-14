@@ -671,11 +671,11 @@ def _entry_to_text(project: dict, segment: dict, refs: list[dict], export: dict,
             raise ValueError('段 %s 设置 complete_silence=true 时，不得同时填写环境声内容' % segment.get('id'))
         if music != 'N/A':
             raise ValueError('段 %s 设置 complete_silence=true 时，non_diegetic_music 也必须为 N/A' % segment.get('id'))
-        if audio:
-            raise ValueError('段 %s 设置 complete_silence=true 时，不得引用音频资产' % segment.get('id'))
         if any(entry.get('channel') != 'on_screen_text' and _line_for_dialogue(project, entry)
                for entry in segment.get('dialogue', [])):
             raise ValueError('段 %s 含有声对白，不能将 overall_soundscape 标记为整段完全静音' % segment.get('id'))
+        if audio:
+            raise ValueError('段 %s 设置 complete_silence=true 时，不得引用音频资产' % segment.get('id'))
         soundscape = 'N/A'
     else:
         soundscape = soundscape_value or '无额外环境声；仅保留画面动作自然产生的声音。'
