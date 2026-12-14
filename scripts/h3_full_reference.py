@@ -301,15 +301,44 @@ def _safe_prompt_text(text: str) -> str:
 
 
 def _music_text(value: str) -> str:
-    """Use N/A for absent music while preserving an authored music description."""
+    """Render absent non-diegetic music as an explicit Chinese instruction."""
     text = _safe_prompt_text(value)
     normalized = ' '.join(text.casefold().split()).rstrip(' .。!！;；')
     absent = {'', 'n/a', 'none', 'no music', 'no bgm', 'no background music',
               'no non-diegetic music', 'no non diegetic music', 'silence',
               '无', '无配乐', '无背景音乐', '无bgm', '不加配乐', '不添加配乐',
               '不要背景音乐', '不需要配乐'}
-    return 'N/A' if normalized in absent else text
+    return '无非叙事配乐。' if normalized in absent else text
 
+
+
+
+SHOT_CUT = re.compile(r'At\\s+(\\d{2}:\\d{2}\\.\\d{3}),\\s*the camera cuts to', re.IGNORECASE)
+
+
+def _compile_shot_blocks(description: str) -> list[str]:
+    """Normalize authored Shot labels; each official cut anchor starts one new Shot."""
+    value = re.sub(r'\\[Shot\\s+\\d+\\]', '', str(description or '')).strip()
+    if not value:
+        return []
+    starts = [match.start() for match in SHOT_CUT.finditer(value)]
+    if not starts:
+        return [value]
+    blocks = []
+    cursor = 0
+    for start in starts:
+        chunk = value[cursor:start].strip()
+        if chunk:
+            blocks.append(chunk)
+        cursor = start
+    tail = value[cursor:].strip()
+    if tail:
+        blocks.append(tail)
+    return blocks
+
+
+def _shot_count(description: str) -> int:
+    return len(_compile_shot_blocks(description)) or 1
 
 def _entry_to_text(project: dict, segment: dict, refs: list[dict], export: dict, index: int) -> str:
     visuals = [item for item in refs if item.get('role') != 'voice' and item.get('kind') != 'audio']
@@ -380,22 +409,26 @@ def _entry_to_text(project: dict, segment: dict, refs: list[dict], export: dict,
 
     subject_list = '、'.join('<%s>' % s_labels[item['id']] for item in visuals)
     audio_list = '、'.join('<%s>' % a_labels[item['id']] for item in audio)
-    mode = 'reference generation + audio reference' if audio else 'reference generation'
-    lines.extend(['summary:', '[%s] 本段成片，使用 %s%s；沿用原有叙事节奏与信息渠道。' %
-                  (mode, subject_list or '原有构图',
-                   ('，人声稳定音色取自 ' + audio_list) if audio else ''),
+    lines.extend(['summary:', '本次为一个连续戏剧事件的单次生成，画面主体为%s%s；保持既定叙事节奏、空间关系与信息渠道。' %
+                  (subject_list or '当前场景主体',
+                   ('，人物声音身份参考 ' + audio_list) if audio else ''),
                   'retention_analysis:'])
 
+    shot_count = _shot_count(support._segment_description(project, segment))
+    shot_scope = '全部镜头' if shot_count == 1 else 'Shot 1 至 Shot %d' % shot_count
     for item in visuals:
         subject = s_labels[item['id']]
-        lines.append('<%s>（出现在 [Shot 1]）: fully_preserved - 保留引用的%s；只按本镜需要变化动作、视角或表情。' %
-                     (subject, '人物身份与服装' if item.get('role') == 'identity' else '场景设计与空间锚点'))
+        lines.append('<%s>（贯穿%s）: fully_preserved - 保留引用的%s；只按各镜头实际需要变化动作、视角或表情。' %
+                     (subject, shot_scope, '人物身份与服装' if item.get('role') == 'identity' else '场景设计与空间锚点'))
     for item in audio:
         lines.append('<%s>: reference - 只保留声音身份与发声方式，不带入无关试听语句及其原有环境声。' % a_labels[item['id']])
 
     lines.append('detailed_description:')
     settings = project.get('settings', {})
     style = settings.get('style_words') or settings.get('visual_style') or '项目已确认的视觉风格'
+    shot_blocks = _compile_shot_blocks(support._segment_description(project, segment))
+    if not shot_blocks:
+        raise ValueError('段 %s 缺少可见镜头正文' % segment.get('id'))
     lines.append('[Shot 1] 视觉风格：%s。保持符合年龄的角色体态与既定光照，动作中按以下方式使用精确视觉参考：' % style)
     for item in visuals:
         sub = s_labels[item['id']]
@@ -408,10 +441,9 @@ def _entry_to_text(project: dict, segment: dict, refs: list[dict], export: dict,
             lines.append('将 <%s> 作为来自 <%s> 的%s参考使用，保留其既定职责，不新造剧情元素。' %
                          (sub, pic, item.get('role') or '视觉'))
 
-    description = support._segment_description(project, segment)
-    if not description:
-        raise ValueError('段 %s 缺少可见镜头正文' % segment.get('id'))
-    lines.append(_safe_prompt_text(description))
+    lines.append(_safe_prompt_text(shot_blocks[0]))
+    for shot_index, shot_text in enumerate(shot_blocks[1:], 2):
+        lines.append('[Shot %d] %s' % (shot_index, _safe_prompt_text(shot_text)))
 
     source = {record['id']: record for record in project.get('source_lines', [])}
     for entry in segment.get('dialogue', []):
@@ -453,7 +485,7 @@ def _entry_to_text(project: dict, segment: dict, refs: list[dict], export: dict,
             lines.append('若剧本动作中的非语言声音使用 <%s>，只参考其既定声音质感；不生成台词，也不播放试听文本。'
                          % a_labels[item['id']])
 
-    soundscape = (segment.get('prompt') or {}).get('soundscape') or 'N/A'
+    soundscape = (segment.get('prompt') or {}).get('soundscape') or '无额外环境声；仅保留画面动作自然产生的声音。'
     music = _music_text((segment.get('prompt') or {}).get('music'))
     lines.append('overall_soundscape: %s' % _safe_prompt_text(soundscape))
     lines.append('non_diegetic_music: %s' % _safe_prompt_text(music))
@@ -528,6 +560,14 @@ def structural_check(text: str, project: dict, export: dict) -> tuple[int, int]:
         fields = parse_six_fields(block, index)
         # Each declared visual/audio reference must be used again within detailed_description.
         detail = fields['detailed_description']
+        shot_labels = [int(value) for value in re.findall(r'\\[Shot\\s+(\\d+)\\]', detail)]
+        cut_anchors = list(SHOT_CUT.finditer(detail))
+        if not shot_labels or shot_labels != list(range(1, len(shot_labels) + 1)):
+            raise ValueError('第 %s 段镜头编号必须从 Shot 1 开始且连续唯一' % index)
+        if len(cut_anchors) != len(shot_labels) - 1:
+            raise ValueError('第 %s 段镜头数量必须与真实切点数量一致' % index)
+        if re.search(r'\\bN/A\\b|\\[reference generation[^\\]]*\\]', '\\n'.join(fields.values()), re.IGNORECASE):
+            raise ValueError('第 %s 段六字段正文含未允许的英文模板占位词' % index)
         declared_subjects = set(re.findall(r'<Subject \d+>', fields['subject_definitions']))
         declared_pictures = set(re.findall(r'<Picture \d+>', fields['subject_definitions']))
         declared_audio = set(re.findall(r'<Audio \d+>', fields['subject_definitions']))
