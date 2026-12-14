@@ -345,10 +345,14 @@ class FullReferenceExportTest(unittest.TestCase):
         project['segments'][0]['prompt']['soundscape'] = 'N/A'
         with self.assertRaisesRegex(ValueError, '完全静音'):
             full.render_full(project, self.numbering)
-        project['segments'][0]['prompt']['complete_silence'] = True
+        project['segments'][1]['prompt']['soundscape'] = 'N/A'
+        project['segments'][1]['prompt']['complete_silence'] = True
         rendered = full.render_full(project, self.numbering)
-        block = rendered.split('【第1段｜8秒】', 1)[1].split('【第2段', 1)[0]
-        self.assertEqual(full.parse_six_fields(block, 1)['overall_soundscape'], 'N/A')
+        block = rendered.split('【第2段｜6秒】', 1)[1]
+        self.assertEqual(full.parse_six_fields(block, 2)['overall_soundscape'], 'N/A')
+        project['segments'][0]['prompt']['complete_silence'] = True
+        with self.assertRaisesRegex(ValueError, '含有声对白'):
+            full.render_full(project, self.numbering)
 
     def test_sequence_plan_is_required_before_formal_export(self):
         project = copy.deepcopy(self.project)
