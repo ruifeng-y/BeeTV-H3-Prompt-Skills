@@ -382,6 +382,7 @@ class FullReferenceExportTest(unittest.TestCase):
             full.render_full(project, self.numbering)
         silent = copy.deepcopy(self.project)
         silent['segments'][1]['prompt']['complete_silence'] = True
+        silent['segments'][1]['prompt']['soundscape'] = 'N/A'
         silent['segments'][1]['prompt']['music'] = '柔和钢琴配乐。'
         with self.assertRaisesRegex(ValueError, 'non_diegetic_music'):
             full.render_full(silent, self.numbering)
