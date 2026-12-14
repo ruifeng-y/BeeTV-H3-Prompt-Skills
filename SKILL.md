@@ -77,7 +77,7 @@ description: 将小说、故事或原创创意开发为可表演中文剧本，�
 
 具体结构见[全参考写作指南](references/h3-ref-cn.txt)和[资产与逐段绑定契约](references/h3-full-reference-asset-contract.md)。**六个字段的正文全部使用中文书写**，不写英文句子；字段名（`subject_definitions` 等）、槽位标签（`<Subject N>`/`<Picture N>`/`<Video N>`/`<Audio N>`）、`[Shot N]` 镜头标记、`(SN)` 声音编号和 `fully_preserved`/`reference` 保留状态值保持英文原样，作为接收端解析锚点，中文说明写在其后。`<d>` 内台词与必要画内文字保留原语言。每段标 `【第N段｜M秒】`，并以 `引用资产：@编号_名称` 列出实际所需资产（`@` 仅用于引用资产行）；局部 `<Picture N>` 与全局资产不一致时，导出器在引用资产行下补 `本段映射：<Picture N> = 编号_名称` 行。
 
-六字段质量规则：`summary` 必须依据 `sequence_plan.dramatic_event` 概括本段真实事件，不得使用跨段重复的通用句；`retention_analysis` 必须逐个引用分析保留关系，禁止所有素材默认套用相同状态。需要偏离按资产职责推导的默认状态时，在 `reference_retention[asset_id]` 写入 `status` 与具体 `rationale`。新项目的 `prompt.h3_detailed_description` 必须是按真实播放顺序编排的完整中文正文，镜头、动作、对白和反应交错呈现；每句正式对白按原文、原顺序且恰好出现一次（导出器按 `<d>` 提取结果与项目台词数组逐项比对），并保留正确 `(Sx)` 与对应 `<Audio N>`。不得把所有对白集中追加到所有镜头之后。
+六字段质量规则：`summary` 必须依据 `sequence_plan.dramatic_event` 概括本段真实事件，不得使用跨段重复的通用句；`retention_analysis` 必须逐个引用分析保留关系，禁止所有素材默认套用相同状态。需要偏离按资产职责推导的默认状态时，在对应 `segments[i].reference_retention[asset_id]` 写入 `status` 与具体 `rationale`。新项目的 `prompt.h3_detailed_description` 必须是按真实播放顺序编排的完整中文正文，镜头、动作、对白和反应交错呈现；每句正式对白按原文、原顺序且恰好出现一次（导出器按 `<d>` 提取结果与项目台词数组逐项比对），并保留正确 `(Sx)` 与对应 `<Audio N>`。不得把所有对白集中追加到所有镜头之后。
 
 中文正文不是把英文逐字直译：用来描述画面的句子要按中文导演口述习惯写清楚景别、机位、人物位置、动作顺序、持物、反应和声音落点，避免翻译腔、避免“这是一个……”式套话。必要的英文专有名词（品牌、术语、作品名）原样保留，不强行音译。
 
