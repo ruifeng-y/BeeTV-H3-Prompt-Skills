@@ -301,14 +301,14 @@ def _safe_prompt_text(text: str) -> str:
 
 
 def _music_text(value: str) -> str:
-    """Render absent non-diegetic music as an explicit Chinese instruction."""
+    """Use the accepted empty-music sentinel; Chinese authored descriptions stay Chinese."""
     text = _safe_prompt_text(value)
     normalized = ' '.join(text.casefold().split()).rstrip(' .。!！;；')
     absent = {'', 'n/a', 'none', 'no music', 'no bgm', 'no background music',
               'no non-diegetic music', 'no non diegetic music', 'silence',
               '无', '无配乐', '无背景音乐', '无bgm', '不加配乐', '不添加配乐',
               '不要背景音乐', '不需要配乐'}
-    return '无非叙事配乐。' if normalized in absent else text
+    return 'N/A' if normalized in absent else text
 
 
 
@@ -493,19 +493,39 @@ def _entry_to_text(project: dict, segment: dict, refs: list[dict], export: dict,
 
     subject_list = '、'.join('<%s>' % s_labels[item['id']] for item in visuals)
     audio_list = '、'.join('<%s>' % a_labels[item['id']] for item in audio)
-    lines.extend(['summary:', '本次为一个连续戏剧事件的单次生成，画面主体为%s%s；保持既定叙事节奏、空间关系与信息渠道。' %
-                  (subject_list or '当前场景主体',
-                   ('，人物声音身份参考 ' + audio_list) if audio else ''),
+    plan = segment.get('sequence_plan') or {}
+    event_summary = str((segment.get('prompt') or {}).get('h3_summary')
+                        or plan.get('dramatic_event') or '').strip()
+    if not event_summary:
+        raise ValueError('段 %s 缺少真实戏剧事件摘要：请在 sequence_plan.dramatic_event 中概括本段实际变化' % segment.get('id'))
+    lines.extend(['summary:', '本次单次生成呈现：%s。画面主体为%s%s。' %
+                  (event_summary.rstrip('。！？'), subject_list or '当前场景主体',
+                   ('；声音身份参考 ' + audio_list) if audio else ''),
                   'retention_analysis:'])
 
-    shot_count = _shot_count(support._segment_description(project, segment))
-    shot_scope = '本 Sequence 的实际出镜镜头' if shot_count >= 1 else '本段镜头'
+    # Retention is per-reference, not a blanket status. A project may override the
+    # default with segment.reference_retention[asset_id] = {status, rationale}.
+    retention = segment.get('reference_retention') or {}
     for item in visuals:
         subject = s_labels[item['id']]
-        lines.append('<%s>（贯穿%s）: fully_preserved - 保留引用的%s；只按各镜头实际需要变化动作、视角或表情。' %
-                     (subject, shot_scope, '人物身份与服装' if item.get('role') == 'identity' else '场景设计与空间锚点'))
+        configured = retention.get(item['id'], {})
+        status = configured.get('status') or 'fully_preserved'
+        rationale = configured.get('rationale') or (
+            '保留人物身份、脸部特征与已确认服装；只改变本段实际发生的动作、表情和机位。'
+            if item.get('role') == 'identity' else
+            '保留场景空间布局、建筑关系、材质与光照基准；只呈现本段剧情需要的可见变化。'
+            if item.get('role') == 'space' else
+            '保留该视觉参考的既定风格或画面职责，不将其扩展为新的剧情事实。')
+        if status not in ('fully_preserved', 'partially_preserved', 'attribute_transfer', 'weak_reference'):
+            raise ValueError('资产 %s 的视觉保留状态无效：%s' % (item['id'], status))
+        lines.append('<%s>: %s - %s' % (subject, status, rationale))
     for item in audio:
-        lines.append('<%s>: reference - 只保留声音身份与发声方式，不带入无关试听语句及其原有环境声。' % a_labels[item['id']])
+        configured = retention.get(item['id'], {})
+        status = configured.get('status') or 'reference'
+        rationale = configured.get('rationale') or '仅参考稳定音色与发声特征，不复制试听文本或无关环境声。'
+        if status not in ('fully_copy', 'partially_copy', 'reference', 'weak_reference'):
+            raise ValueError('音频资产 %s 的保留状态无效：%s' % (item['id'], status))
+        lines.append('<%s>: %s - %s' % (a_labels[item['id']], status, rationale))
 
     lines.append('detailed_description:')
     settings = project.get('settings', {})
@@ -525,12 +545,30 @@ def _entry_to_text(project: dict, segment: dict, refs: list[dict], export: dict,
             lines.append('将 <%s> 作为来自 <%s> 的%s参考使用，保留其既定职责，不新造剧情元素。' %
                          (sub, pic, item.get('role') or '视觉'))
 
-    lines.append(_safe_prompt_text(shot_blocks[0]))
-    for shot_index, shot_text in enumerate(shot_blocks[1:], 2):
-        lines.append('[Shot %d] %s' % (shot_index, _safe_prompt_text(shot_text)))
-
+    # Preferred authoring path: a complete, playback-ordered Chinese H3 body may be
+    # supplied in prompt.h3_detailed_description. It must contain the exact dialogue
+    # once, in its actual temporal position. The exporter never translates or appends
+    # dialogue after all shots on this path.
+    authored_detail = str((segment.get('prompt') or {}).get('h3_detailed_description') or '').strip()
     source = {record['id']: record for record in project.get('source_lines', [])}
-    for entry in segment.get('dialogue', []):
+    if authored_detail:
+        lines.append(authored_detail)
+        spoken = [_line_for_dialogue(project, entry) for entry in segment.get('dialogue', [])
+                  if entry.get('channel') != 'on_screen_text' and _line_for_dialogue(project, entry)]
+        for wording in spoken:
+            if authored_detail.count(wording) != 1:
+                raise ValueError('段 %s 的 h3_detailed_description 必须按播放顺序逐句包含每条原对白且恰好一次：%s' %
+                                 (segment.get('id'), wording))
+    else:
+        lines.append(_safe_prompt_text(shot_blocks[0]))
+        for shot_index, shot_text in enumerate(shot_blocks[1:], 2):
+            lines.append('[Shot %d] %s' % (shot_index, _safe_prompt_text(shot_text)))
+
+    if not authored_detail:
+        # Compatibility fallback for older project files. New Skill output must use
+        # h3_detailed_description whenever dialogue and visual beats interleave.
+
+    for entry in ([] if authored_detail else segment.get('dialogue', [])):
         if entry.get('channel') == 'on_screen_text':
             continue
         who = entry.get('speaker_id') or source.get(entry.get('line_id'), {}).get('speaker_id')
