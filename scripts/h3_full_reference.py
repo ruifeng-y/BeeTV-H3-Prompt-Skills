@@ -270,8 +270,57 @@ def prepare_project(project: dict) -> dict:
                       '初始试听文本': str(first_spoken.get(cid) or '你好，我已经准备好了。')+'（仅试听，不新增剧情台词）',
                   },
                   'depends_on': []}
+        if person.get('entity_type') == 'group':
+            profile = record.get('asset_profile') or {}
+            if not isinstance(profile, dict):
+                profile = {}
+            group_voice = (
+                '群体分层干声：分别建立数名不同年龄、声区和音色的男女成员声线，再以自然先后与松散重叠方式组合；'
+                '不使用单人独白模板；无配乐、环境音、混响或设备滤波。')
+            current_requirement = str(profile.get('初始参考音频生成要求') or '')
+            if not current_requirement or '单人' in current_requirement or '独白' in current_requirement:
+                profile['初始参考音频生成要求'] = group_voice
+            current_identity = str(profile.get('核心声音身份') or '')
+            if not current_identity:
+                profile['核心声音身份'] = str(person.get('voice_description') or
+                    '多名男女成员的独立声线自然错落叠合，具有真实人群的高低参差；不是单人独白或整齐合唱。')
+            if not profile.get('初始试听文本'):
+                profile['初始试听文本'] = (
+                    '「人都到齐了么？」\n「快看，测验开始了。」\n「不知道这次谁会出风头。」'
+                    '表演要求：不同声部依次接续并有少量自然重叠，不齐声朗读。')
+            record['asset_profile'] = profile
         assets.append(record)
         by_id[aid] = record
+
+    # Make the selected G asset explicit in each segment's references so project
+    # validation and TXT export consume the same visual input.
+    for segment in data.get('segments', []):
+        group_ids = []
+        instances = segment.get('visible_instances', [])
+        if instances:
+            group_ids = [entry.get('character_id') for entry in instances
+                         if entry.get('representation') == 'group' and entry.get('character_id')]
+        else:
+            group_ids = [cid for cid in support._physical_people(segment)
+                         if characters.get(cid, {}).get('entity_type') == 'group']
+        if not group_ids:
+            continue
+        references = segment.setdefault('references', [])
+        if not isinstance(references, list):
+            raise ValueError('段 %s 的 references 必须是数组' % segment.get('id'))
+        for group_id in dict.fromkeys(group_ids):
+            choices = [item for item in assets if item.get('role') == 'group'
+                       and item.get('character_id') == group_id]
+            existing = [item for item in references if isinstance(item, dict)
+                        and item.get('role') == 'group'
+                        and next((asset for asset in assets
+                                  if asset.get('id') == item.get('asset_id')), {}).get('character_id') == group_id]
+            if existing:
+                continue
+            if len(choices) != 1:
+                raise ValueError('段 %s 的群体 %s 缺少唯一群像资产，请显式选择对应 G 资产' %
+                                 (segment.get('id'), characters[group_id].get('name') or group_id))
+            references.append({'asset_id': choices[0]['id'], 'role': 'group'})
     return data
 
 
