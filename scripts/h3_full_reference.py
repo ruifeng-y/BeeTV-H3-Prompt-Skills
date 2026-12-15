@@ -14,7 +14,9 @@ import sys
 from pathlib import Path
 
 import canvas_assets as support
-from asset_prompt_frame import character_prompt, character_fields, character_negative, appearance_priority, scene_prompt, SCENE_NEGATIVE
+from asset_prompt_frame import (character_prompt, character_fields, character_negative,
+                                appearance_priority, scene_prompt, SCENE_NEGATIVE,
+                                group_fields, group_prompt)
 
 ASSET_REF = re.compile(support.ASSET_REF_TOKEN)
 S_LABEL = re.compile(r'\(S\d+\)')
@@ -46,6 +48,14 @@ def _voice_prompt(character: dict, audition: str = '') -> str:
     voice = str(character.get('voice_description') or '').strip()
     if not voice:
         voice = '自然普通话中声区，咬字清楚，音色稳定可辨识。'
+    if character.get('entity_type') == 'group':
+        return (f'独立群体声音资产；声音主人：{name}（集体身份，不对应单张人物脸）。'
+                f'核心声音身份（不可随意改变）：{voice}。采用数名男女成员的分层干声，'
+                '分别保留不同年龄、音高、音色和说话节奏，再以自然先后与松散重叠方式组合；'
+                '不是单人独白，不是整齐齐声合唱。嘲讽、惋惜、附和和哄笑按具体群体反应分配，'
+                '不得把不同独立露脸角色的台词都伪装成群声。无配乐、环境音、混响或设备滤波。'
+                f'初始试听文本仅用于建立群体声部：『{audition or "人都到齐了么？快看，测验开始了。"}』。'
+                '真实群体音频未提供时标为待生成/待绑定。')
     return (f'独立声音资产；声音主人：{name}。核心声音身份（不可随意改变）：{voice}'
             '以干净单人干声从零建立固定声纹，年龄感与声线不得成熟化或幼态化；'
             '语速、停顿及情绪按具体镜头演绎，情绪表演不得改变基础声纹；现场对白与内心声使用同一身份，'
@@ -82,7 +92,17 @@ def prepare_project(project: dict) -> dict:
     # Only cards with no prompt receive a new prompt from the reusable attribute frame.
     for record in assets:
         role = record.get('role')
-        if role == 'identity' and record.get('character_id') in characters:
+        if role == 'group' and record.get('character_id') in characters:
+            if record.get('status') == 'accepted' or str(record.get('prompt') or '').strip():
+                continue
+            owner = characters[record['character_id']]
+            if owner.get('entity_type') != 'group':
+                raise ValueError('群像资产 %s 的归属角色必须声明 entity_type=group' % record.get('id'))
+            style = settings.get('style_words') or settings.get('visual_style') or ''
+            record['asset_profile'] = group_fields(owner, visual_style=style)
+            record['prompt'] = group_prompt(owner, visual_style=style)
+            record.setdefault('negative', record['asset_profile']['负面约束'])
+        elif role == 'identity' and record.get('character_id') in characters:
             if record.get('status') == 'accepted' or str(record.get('prompt') or '').strip():
                 continue
             owner = characters[record['character_id']]
@@ -138,21 +158,54 @@ def prepare_project(project: dict) -> dict:
             assets.append(record)
             by_id[aid] = record
 
-    # If user provided no character identity art, synthesize a clearly distinguishable design
-    # ONLY for a visible character. Never create faces for invisible system narrators.
+    # Create a collective G reference for visible group instances, and C portraits only
+    # for individual characters. A group is never converted into one giant "person".
     visible = []
+    visible_groups = []
     for segment in data.get('segments', []):
         instances = segment.get('visible_instances', [])
         if instances:
             for entry in instances:
-                if entry.get('representation') in ('physical', 'phone_image', 'memory'):
-                    cid = entry.get('character_id')
-                    if cid and cid not in visible:
-                        visible.append(cid)
+                representation = entry.get('representation')
+                cid = entry.get('character_id')
+                if not cid:
+                    continue
+                if representation == 'group' or characters.get(cid, {}).get('entity_type') == 'group':
+                    if cid not in visible_groups:
+                        visible_groups.append(cid)
+                elif representation in ('physical', 'phone_image', 'memory') and cid not in visible:
+                    visible.append(cid)
         else:
             for cid in support._physical_people(segment):
-                if cid not in visible:
+                if characters.get(cid, {}).get('entity_type') == 'group':
+                    if cid not in visible_groups:
+                        visible_groups.append(cid)
+                elif cid not in visible:
                     visible.append(cid)
+
+    for cid in visible_groups:
+        if cid not in characters:
+            continue
+        person = characters[cid]
+        if person.get('entity_type') != 'group':
+            raise ValueError('可见群像角色 %s 必须声明 entity_type=group' % cid)
+        if any(record.get('role') == 'group' and record.get('character_id') == cid for record in assets):
+            continue
+        aid = 'auto-group-' + cid
+        if aid in by_id:
+            raise ValueError('自动群像资产ID冲突：' + aid)
+        style = settings.get('style_words') or settings.get('visual_style') or ''
+        profile = group_fields(person, visual_style=style)
+        record = {
+            'id': aid, 'kind': 'image', 'role': 'group', 'character_id': cid,
+            'status': 'planned', 'name': str(person.get('name') or cid) + '_群像',
+            'asset_profile': profile, 'prompt': group_prompt(person, visual_style=style),
+            'negative': profile['负面约束'], 'depends_on': [],
+        }
+        assets.append(record)
+        by_id[aid] = record
+
+    # An individual who is clearly visible still needs an individual identity image.
     for cid in visible:
         if cid not in characters or any(record.get('role') == 'identity' and record.get('character_id') == cid for record in assets):
             continue
