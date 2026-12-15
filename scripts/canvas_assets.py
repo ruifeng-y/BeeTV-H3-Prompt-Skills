@@ -338,7 +338,7 @@ def _ratio_for(record: dict, export: dict, project_ratio, warnings: list):
     - 侧车里的 asset_ratios 覆盖优先；
     - 首帧/尾帧/连续性参考是图像，必须与视频画幅一致，取项目 settings.aspect_ratio；
     - 声音参考是音频，没有画幅；
-    - 其余按角色默认（人物定妆 2:3、场景/风格 16:9）。
+    - 其余按角色默认（人物定妆 2:3、群像/场景/风格 16:9）。
     """
     role = record.get('role')
     if role in RATIO_LESS_ROLES:
@@ -557,6 +557,14 @@ def _asset_profile(record: dict, project: dict, export: dict) -> dict[str, str]:
                     '声音一致性约束': '所有现场对白、内心声与画外声使用同一声音身份，禁止声纹漂移',
                     '初始参考音频生成要求': '单人纯人声干声，无配乐、环境音、混响和设备滤波，不添加额外对白',
                     '初始试听文本': '你好，我已经准备好了。（仅试听，不新增剧情台词）'}
+        if owner.get('entity_type') == 'group':
+            defaults.update({
+                '对应人物': str(owner.get('name') or record.get('name') or '已登记群体') + '（集体身份，不对应单张人物肖像）',
+                '核心声音身份': str(owner.get('voice_description') or '多名男女成员的独立声线自然错落叠合，具有真实人群的高低参差与先后错落；不是单人独白或整齐合唱。'),
+                '发声与语言习惯': '多名成员按不同音高、音色和语速先后接续，必要时自然重叠；不是齐声朗读。',
+                '初始参考音频生成要求': '群体分层干声：分别建立数名不同年龄、声区和音色的男女成员声线，再以自然先后与松散重叠方式组合；不使用单人独白模板；无配乐、环境音、混响或设备滤波。',
+                '初始试听文本': '「人都到齐了么？」\\n「快看，测验开始了。」\\n「不知道这次谁会出风头。」表演要求：不同声部依次接续并有少量自然重叠，不齐声朗读。',
+            })
     elif is_group:
         from asset_prompt_frame import group_fields
         defaults = group_fields(owner, visual_style=style)
@@ -581,9 +589,6 @@ def _asset_profile(record: dict, project: dict, export: dict) -> dict[str, str]:
     result['类型'] = defaults['类型']
     result['用途'] = defaults['用途']
     if is_voice:
-        if owner.get('entity_type') == 'group':
-            result['核心声音身份'] = result.get('核心声音身份') or '多人男女声线松散叠合，具有自然的高低参差与先后错落，不是单人独白或整齐合唱。'
-            result['初始参考音频生成要求'] = result.get('初始参考音频生成要求') or '群体分层干声：分别建立数名不同年龄与声区的男女成员声线，再以自然错落方式叠合；不使用单人独白模板；无配乐、环境音、混响或设备滤波。'
         cid = record.get('character_id')
         sid = export.get('speaker_numbering', {}).get(cid)
         if sid:
@@ -591,7 +596,7 @@ def _asset_profile(record: dict, project: dict, export: dict) -> dict[str, str]:
         names_map = export.get('asset_names') or {}
         linked = []
         for item in project.get('assets', []):
-            if item.get('role') == 'identity' and item.get('character_id') == cid:
+            if item.get('role') in ('identity', 'group') and item.get('character_id') == cid:
                 num = export.get('asset_numbering', {}).get(item.get('id'))
                 base = names_map.get(item.get('id'))
                 if num:
@@ -611,13 +616,14 @@ def _asset_block(project: dict, export: dict, warnings: list) -> list[str]:
     numbers = export['asset_numbering']
     names = export.get('asset_names') or _build_asset_names(project, export)
     project_ratio = project.get('settings', {}).get('aspect_ratio')
-    lines = ['# 一、人物／场景／声音资产', '']
+    lines = ['# 一、人物／群像／场景／声音资产', '']
     for record in project.get('assets', []):
         ident = record.get('id')
         if ident not in numbers:
             continue
         role = record.get('role')
         is_voice = role == 'voice' or record.get('kind') == 'audio'
+        is_group = role == 'group'
         number, name = numbers[ident], names[ident]
         display = display_asset_name(number, name)
         profile = _asset_profile(record, project, export)
