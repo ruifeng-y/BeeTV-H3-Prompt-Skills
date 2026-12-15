@@ -379,9 +379,11 @@ def _get_references(project: dict, segment: dict) -> list[dict]:
         if len(choices) == 1:
             add(choices[0]['id'])
         elif len(choices) > 1:
-            label = '群像' if is_group else '人物形象'
-            raise ValueError('%s %s 有多套参考；段 %s 必须明确选择对应资产，禁止猜选' %
-                             (label, characters[cid].get('name') or cid, segment.get('id')))
+            if is_group:
+                raise ValueError('群像 %s 有多套群像参考；段 %s 必须明确选择对应资产，禁止猜选' %
+                                 (characters[cid].get('name') or cid, segment.get('id')))
+            raise ValueError('人物 %s 有多套形象参考；段 %s 必须明确选择对应造型图，禁止猜脸' %
+                             (characters[cid].get('name') or cid, segment.get('id')))
         else:
             label = '群像视觉资产' if is_group else '人物身份资产'
             raise ValueError('段 %s 的可见%s缺少对应资产：%s' %
