@@ -17,12 +17,12 @@ SPOKEN = re.compile(r'<d>\s*\[[^\]]+\]\s*(.*?)</d>', re.S)
 POSTURE_ZH = {'seated': '坐着', 'standing': '站着', 'lying': '躺着',
               'kneeling': '跪着', 'crouching': '蹲着', 'leaning': '倚靠着'}
 RATIOS = {'16:9', '9:16', '1:1', '4:3', '3:4', '3:2', '2:3', '21:9'}
-ROLE_LABEL = {'identity':'角色参考', 'space':'场景参考', 'style':'风格参考',
+ROLE_LABEL = {'identity':'角色参考', 'group':'群像参考', 'space':'场景参考', 'style':'风格参考',
               'first_frame':'首帧参考', 'last_frame':'尾帧参考',
               'continuity':'连续性参考', 'voice':'声音参考'}
 # 全局资产编号制式：类别字母前缀 + 类内连续数字；显示资产名 = 编号_主体_区别，纯下划线。
 # 引用资产行写作 @显示资产名；@ 只用于引用资产行，其余位置写裸名称。
-ROLE_PREFIX = {'identity': 'C', 'space': 'SC', 'voice': 'V', 'style': 'ST',
+ROLE_PREFIX = {'identity': 'C', 'group': 'G', 'space': 'SC', 'voice': 'V', 'style': 'ST',
                'first_frame': 'F', 'last_frame': 'L', 'continuity': 'K'}
 DEFAULT_ROLE_PREFIX = 'SC'
 ASSET_NUMBER_RE = r'(?:C|SC|V|G|PR|ST|F|L|K)\d+[A-Za-z]*'
@@ -33,7 +33,7 @@ ASSET_REF_TOKEN = re.compile(r'@((?:C|SC|V|G|PR|ST|F|L|K)\d+_[^\s；;，,、]+)'
 def display_asset_name(number: str, base: str) -> str:
     """显示资产名 = 编号_主体_区别；编号与基础名分开登记，拼接只发生在显示层。"""
     return '%s_%s' % (number, base)
-DEFAULT_RATIO = {'identity': '2:3', 'space': '16:9', 'style': '16:9'}
+DEFAULT_RATIO = {'identity': '2:3', 'group': '16:9', 'space': '16:9', 'style': '16:9'}
 PROJECT_RATIO_ROLES = {'first_frame', 'last_frame', 'continuity'}
 RATIO_LESS_ROLES = {'voice'}
 FALLBACK_RATIO = '16:9'
@@ -491,6 +491,9 @@ SCENE_KEYS = ('类型', '用途', '风格', '空间布局', '材质陈设', '光
 VOICE_KEYS = ('类型', '用途', '声音身份', '对应人物', '声音年龄', '语言',
               '核心声音身份', '发声与语言习惯', '角色情绪表达边界',
               '声音一致性约束', '初始参考音频生成要求', '初始试听文本')
+GROUP_KEYS = ('类型', '用途', '风格', '群体身份', '人群规模', '人群构成',
+              '个体辨识', '服饰差异', '空间分布', '表情与动作',
+              '构图与景深', '连续性锚点', '画面约束', '负面约束')
 
 
 def _prompt_fields(prompt: str, keys: tuple[str, ...]) -> dict[str, str]:
@@ -517,15 +520,17 @@ def _asset_profile(record: dict, project: dict, export: dict) -> dict[str, str]:
     """Resolve the current project profile without rewriting confirmed prompts."""
     role = record.get('role')
     is_voice = role == 'voice' or record.get('kind') == 'audio'
-    keys = VOICE_KEYS if is_voice else IDENTITY_KEYS if role == 'identity' else SCENE_KEYS
+    is_group = role == 'group'
+    keys = VOICE_KEYS if is_voice else GROUP_KEYS if is_group else IDENTITY_KEYS if role == 'identity' else SCENE_KEYS
     owner = next((person for person in project.get('characters', [])
                   if person.get('id') == record.get('character_id')), {})
     scene = next((item for item in project.get('scenes', [])
                   if item.get('id') == record.get('scene_id')), {})
     profile = record.get('asset_profile') or {}
     if not profile:
-        profile = (owner.get('voice_profile') if is_voice else owner.get('asset_profile')
-                   if role == 'identity' else scene.get('asset_profile')) or {}
+        profile = (owner.get('voice_profile') if is_voice else
+                   (owner.get('group_profile') or owner.get('asset_profile')) if is_group else
+                   owner.get('asset_profile') if role == 'identity' else scene.get('asset_profile')) or {}
     prompt = str(record.get('prompt') or record.get('description') or '').strip()
     if record.get('status') == 'accepted' and prompt:
         profile = _prompt_fields(prompt, keys)
@@ -534,7 +539,8 @@ def _asset_profile(record: dict, project: dict, export: dict) -> dict[str, str]:
     if not isinstance(profile, dict):
         raise ValueError('资产 %s 的 asset_profile 必须是对象' % record.get('id'))
     result = {str(k): str(v).strip() for k, v in profile.items() if v is not None and str(v).strip()}
-    primary = '核心声音身份' if is_voice else '外貌设定' if role == 'identity' else '空间布局'
+    primary = ('核心声音身份' if is_voice else '群体身份' if is_group else
+               '外貌设定' if role == 'identity' else '空间布局')
     if not result and prompt:
         result[primary] = prompt
     style = str(export.get('style_words') or project.get('settings', {}).get('style_words') or
@@ -551,6 +557,9 @@ def _asset_profile(record: dict, project: dict, export: dict) -> dict[str, str]:
                     '声音一致性约束': '所有现场对白、内心声与画外声使用同一声音身份，禁止声纹漂移',
                     '初始参考音频生成要求': '单人纯人声干声，无配乐、环境音、混响和设备滤波，不添加额外对白',
                     '初始试听文本': '你好，我已经准备好了。（仅试听，不新增剧情台词）'}
+    elif is_group:
+        from asset_prompt_frame import group_fields
+        defaults = group_fields(owner, visual_style=style)
     elif role == 'identity':
         from asset_prompt_frame import _age_label, _gender_label
         defaults = {'类型': '人物资产', '用途': '形象', '性别': _gender_label(owner),
@@ -572,6 +581,9 @@ def _asset_profile(record: dict, project: dict, export: dict) -> dict[str, str]:
     result['类型'] = defaults['类型']
     result['用途'] = defaults['用途']
     if is_voice:
+        if owner.get('entity_type') == 'group':
+            result['核心声音身份'] = result.get('核心声音身份') or '多人男女声线松散叠合，具有自然的高低参差与先后错落，不是单人独白或整齐合唱。'
+            result['初始参考音频生成要求'] = result.get('初始参考音频生成要求') or '群体分层干声：分别建立数名不同年龄与声区的男女成员声线，再以自然错落方式叠合；不使用单人独白模板；无配乐、环境音、混响或设备滤波。'
         cid = record.get('character_id')
         sid = export.get('speaker_numbering', {}).get(cid)
         if sid:
@@ -615,7 +627,7 @@ def _asset_block(project: dict, export: dict, warnings: list) -> list[str]:
         if ratio:
             lines.append('- 建议画幅：' + ratio)
         lines.append('')
-        keys = VOICE_KEYS if is_voice else IDENTITY_KEYS if role == 'identity' else SCENE_KEYS
+        keys = VOICE_KEYS if is_voice else GROUP_KEYS if is_group else IDENTITY_KEYS if role == 'identity' else SCENE_KEYS
         lines.extend(field_lines([(key, profile[key]) for key in keys]))
         lines.append('')
     return lines
