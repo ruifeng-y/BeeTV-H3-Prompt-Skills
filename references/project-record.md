@@ -83,7 +83,7 @@ assert source_text[start:end] == line_text
 
 ### 逐字段资产正文
 
-结构化导出读取 `assets[].asset_profile` 对象，键为下表中的中文标签，值为该资产的具体中文内容。人物还可填写 `characters[].asset_profile`，场景可填写 `scenes[].asset_profile`，声音可填写 `characters[].voice_profile`。新建资产应填齐对应长字段，避免用通用回退文字代替设计。卡片的类型、用途由资产职责确定；图号、声音身份及对应人物由项目映射生成。
+结构化导出读取 `assets[].asset_profile` 对象，键为下表中的中文标签，值为该资产的具体中文内容。人物还可填写 `characters[].asset_profile`，群像可填写集体角色的 `characters[].group_profile`，场景可填写 `scenes[].asset_profile`，声音可填写 `characters[].voice_profile`。新建资产应填齐对应长字段，避免用通用回退文字代替设计。卡片的类型、用途由资产职责确定；图号、声音身份及对应人物由项目映射生成。
 
 | 资产 | `asset_profile` 字段 |
 | --- | --- |
