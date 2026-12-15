@@ -747,6 +747,8 @@ def _visible_instance_text(project: dict, segment: dict) -> str:
             phrases.append('手机屏幕上出现%s的影像。' % name)
         elif representation == 'memory':
             phrases.append('以主观记忆画面呈现%s。' % name)
+        elif representation == 'group':
+            phrases.append('%s以群体形式在场，沿用对应G群像参考，保留成员差异、前中后景层次与群体空间分布。' % name)
         else:
             raise ValueError('instance_representation：未登记的人物呈现类型，不能静默变成实体')
     return ''.join(phrases)
