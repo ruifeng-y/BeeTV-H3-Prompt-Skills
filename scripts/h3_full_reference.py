@@ -305,21 +305,38 @@ def _get_references(project: dict, segment: dict) -> list[dict]:
                              (scene_id, segment.get('id')))
 
     instances = segment.get('visible_instances', [])
-    visual_ids = ([item.get('character_id') for item in instances
-                   if item.get('representation') in ('physical', 'phone_image', 'memory')]
-                  if instances else list(support._physical_people(segment)))
-    for cid in dict.fromkeys(visual_ids):
+    visual_entities = []
+    if instances:
+        for entry in instances:
+            representation = entry.get('representation')
+            if representation in ('physical', 'phone_image', 'memory', 'group'):
+                cid = entry.get('character_id')
+                if cid and (cid, representation) not in visual_entities:
+                    visual_entities.append((cid, representation))
+    else:
+        for cid in support._physical_people(segment):
+            representation = 'group' if characters.get(cid, {}).get('entity_type') == 'group' else 'physical'
+            if (cid, representation) not in visual_entities:
+                visual_entities.append((cid, representation))
+    for cid, representation in visual_entities:
         if not cid or cid not in characters:
             continue
-        if any(item.get('role') == 'identity' and item.get('character_id') == cid for item in refs):
+        is_group = representation == 'group' or characters[cid].get('entity_type') == 'group'
+        target_role = 'group' if is_group else 'identity'
+        if any(item.get('role') == target_role and item.get('character_id') == cid for item in refs):
             continue
         choices = [item for item in project.get('assets', [])
-                   if item.get('role') == 'identity' and item.get('character_id') == cid]
+                   if item.get('role') == target_role and item.get('character_id') == cid]
         if len(choices) == 1:
             add(choices[0]['id'])
         elif len(choices) > 1:
-            raise ValueError('人物 %s 有多套形象；段 %s 必须明确选择对应造型图，禁止猜脸' %
-                             (characters[cid].get('name') or cid, segment.get('id')))
+            label = '群像' if is_group else '人物形象'
+            raise ValueError('%s %s 有多套参考；段 %s 必须明确选择对应资产，禁止猜选' %
+                             (label, characters[cid].get('name') or cid, segment.get('id')))
+        else:
+            label = '群像视觉资产' if is_group else '人物身份资产'
+            raise ValueError('段 %s 的可见%s缺少对应资产：%s' %
+                             (segment.get('id'), label, characters[cid].get('name') or cid))
 
     for entry in segment.get('dialogue', []):
         if entry.get('channel') == 'on_screen_text':
@@ -534,6 +551,9 @@ def _entry_to_text(project: dict, segment: dict, refs: list[dict], export: dict,
         if item.get('role') == 'identity':
             noun = '出镜身份「%s」' % (person.get('name') if person else name)
             meaning = '脸部结构、符合年龄的体态比例、发型与已确认服装'
+        elif item.get('role') == 'group':
+            noun = '群体视觉身份「%s」' % (person.get('name') if person else name)
+            meaning = '主要可辨认成员各自不同的面部特征、服饰差异、前中后景层次和群体空间分布；群像不等于一张重复人脸'
         elif item.get('role') == 'space':
             noun = '视觉环境「%s」' % (scene.get('name') if scene else name)
             meaning = '原有建筑布局、陈设道具、材质、光照方向与空间关系'
@@ -585,7 +605,7 @@ def _entry_to_text(project: dict, segment: dict, refs: list[dict], export: dict,
         if not isinstance(configured, dict):
             raise ValueError('资产 %s 的 reference_retention 必须是包含 status/rationale 的对象' % item['id'])
         role = item.get('role')
-        default_status = ('fully_preserved' if role in ('identity', 'space', 'continuity')
+        default_status = ('fully_preserved' if role in ('identity', 'group', 'space', 'continuity')
                           else 'attribute_transfer' if role == 'style'
                           else 'partially_preserved' if role in ('first_frame', 'last_frame')
                           else 'weak_reference')
@@ -593,6 +613,8 @@ def _entry_to_text(project: dict, segment: dict, refs: list[dict], export: dict,
         rationale = configured.get('rationale') or (
             '保留人物身份、脸部特征与已确认服装；只改变本段实际发生的动作、表情和机位。'
             if role == 'identity' else
+            '保留群像中主要成员的面部差异、服饰体系、群体层次与空间分布；允许成员按当前剧情改变表情、视线和动作，不复制或合并人脸。'
+            if role == 'group' else
             '保留场景空间布局、建筑关系、材质与光照基准；只呈现本段剧情需要的可见变化。'
             if role == 'space' else
             '将参考中的色彩、材质和影像质感迁移到目标画面，不复制其具体构图或剧情内容。'
@@ -638,6 +660,8 @@ def _entry_to_text(project: dict, segment: dict, refs: list[dict], export: dict,
             pic = visual_labels[item['id']]
             if item.get('role') == 'identity':
                 lines.append('保持 <%s> 与 <%s> 一致，包括原有脸型几何、比例与服装；只在原构图实际出现的范围内呈现该主体。' % (sub, pic))
+            elif item.get('role') == 'group':
+                lines.append('将 <%s> / <%s> 作为同一群体的多人视觉参考；保持前景重点成员各自不同的脸部结构与服饰，保留前中后景空间层次，背景群众可自然降低细节但不能把前景脸模糊成色块；不同成员的表情、视线和动作按剧情分别呈现，禁止复制、镜像或合并人脸。' % (sub, pic))
             elif item.get('role') == 'space':
                 lines.append('动作发生在 <%s> 中，空间布局、家具几何与光照与 <%s> 一致；源场景参考为无人空镜，但本镜可以有剧本人物。' % (sub, pic))
             else:
