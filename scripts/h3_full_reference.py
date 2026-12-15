@@ -301,14 +301,14 @@ def _safe_prompt_text(text: str) -> str:
 
 
 def _music_text(value: str) -> str:
-    """Render absent non-diegetic music as an explicit Chinese instruction."""
+    """Use the accepted empty-music sentinel; Chinese authored descriptions stay Chinese."""
     text = _safe_prompt_text(value)
     normalized = ' '.join(text.casefold().split()).rstrip(' .。!！;；')
     absent = {'', 'n/a', 'none', 'no music', 'no bgm', 'no background music',
               'no non-diegetic music', 'no non diegetic music', 'silence',
               '无', '无配乐', '无背景音乐', '无bgm', '不加配乐', '不添加配乐',
               '不要背景音乐', '不需要配乐'}
-    return '无非叙事配乐。' if normalized in absent else text
+    return 'N/A' if normalized in absent else text
 
 
 
@@ -362,6 +362,7 @@ def _validate_sequence_plans(project: dict) -> None:
     settings = project.get('settings', {})
     maximum = settings.get('generation_max_seconds')
     seen = set()
+    merge_attempts = set()
     for index, segment in enumerate(segments, 1):
         path = 'segments[%d].sequence_plan' % index
         plan = segment.get('sequence_plan')
@@ -381,6 +382,12 @@ def _validate_sequence_plans(project: dict) -> None:
         if sequence_id in seen:
             raise ValueError('%s.sequence_id 重复：%s' % (path, sequence_id))
         seen.add(sequence_id)
+        if index > 1:
+            previous = segments[index - 2].get('sequence_plan') or {}
+            current_event = re.sub(r'\s+', ' ', plan['dramatic_event']).strip().casefold()
+            previous_event = re.sub(r'\s+', ' ', str(previous.get('dramatic_event') or '')).strip().casefold()
+            if current_event and current_event == previous_event:
+                raise ValueError('%s.dramatic_event 与上一 Sequence 完全重复；摘要必须描述本段独立的戏剧变化，不能用模板填充' % path)
         boundary = plan.get('boundary_before')
         if not isinstance(boundary, dict):
             raise ValueError('%s.boundary_before 必须是结构化对象' % path)
@@ -403,8 +410,8 @@ def _validate_sequence_plans(project: dict) -> None:
             if not isinstance(review.get(field), bool):
                 raise ValueError('%s.boundary_before.merge_review.%s 必须是布尔值' % (path, field))
         attempt = review.get('merge_attempt')
-        if not isinstance(attempt, str) or not attempt.strip():
-            raise ValueError('%s.boundary_before.merge_review.merge_attempt 必须记录尝试过的合并方式' % path)
+        if not isinstance(attempt, str) or len(attempt.strip()) < 24:
+            raise ValueError('%s.boundary_before.merge_review.merge_attempt 必须具体记录尝试过的合并方式与判断依据，不能只填模板短句' % path)
         if reason_code == 'project_duration_cap':
             combined = boundary.get('combined_estimated_seconds')
             if not (review['same_scene'] and review['same_time'] and review['same_goal']):
@@ -413,6 +420,18 @@ def _validate_sequence_plans(project: dict) -> None:
                     or not isinstance(maximum, (int, float)) or isinstance(maximum, bool)
                     or combined <= maximum):
                 raise ValueError('%s 的 project_duration_cap 必须证明相邻事件合并后超过项目 generation_max_seconds；不得冒充平台限制' % path)
+        normalized_attempt = re.sub(r'\s+', ' ', attempt.strip()).casefold()
+        if normalized_attempt in merge_attempts:
+            raise ValueError('%s 的 merge_attempt 与其他边界完全重复；必须针对当前相邻事件记录实际尝试' % path)
+        merge_attempts.add(normalized_attempt)
+        if reason_code == 'previous_event_completed':
+            if review['same_goal'] and review['causal_continuity']:
+                raise ValueError('%s 的 previous_event_completed 与 same_goal/causal_continuity=true 矛盾；必须说明前一事件为何真正完成' % path)
+        if reason_code == 'project_duration_cap':
+            attempt_text = attempt.casefold()
+            generic_phrases = ('尝试过合并', '已尝试合并', '无法合并', '需要拆分')
+            if len(attempt.strip()) < 24 or any(phrase in attempt_text for phrase in generic_phrases):
+                raise ValueError('%s 的 merge_attempt 过于笼统；必须写明具体合并调度及失败原因' % path)
         if reason_code == 'verified_platform_limit':
             evidence = boundary.get('platform_evidence')
             if settings.get('platform_verified') is not True or not isinstance(evidence, str) or not evidence.strip():
@@ -493,44 +512,127 @@ def _entry_to_text(project: dict, segment: dict, refs: list[dict], export: dict,
 
     subject_list = '、'.join('<%s>' % s_labels[item['id']] for item in visuals)
     audio_list = '、'.join('<%s>' % a_labels[item['id']] for item in audio)
-    lines.extend(['summary:', '本次为一个连续戏剧事件的单次生成，画面主体为%s%s；保持既定叙事节奏、空间关系与信息渠道。' %
-                  (subject_list or '当前场景主体',
-                   ('，人物声音身份参考 ' + audio_list) if audio else ''),
+    plan = segment.get('sequence_plan') or {}
+    event_summary = str(plan.get('dramatic_event') or '').strip()
+    if not event_summary:
+        raise ValueError('段 %s 缺少真实戏剧事件摘要：请在 sequence_plan.dramatic_event 中概括本段实际变化' % segment.get('id'))
+    lines.extend(['summary:', '本次单次生成呈现：%s。画面主体为%s%s。' %
+                  (event_summary.rstrip('。！？'), subject_list or '当前场景主体',
+                   ('；声音身份参考 ' + audio_list) if audio else ''),
                   'retention_analysis:'])
 
-    shot_count = _shot_count(support._segment_description(project, segment))
-    shot_scope = '本 Sequence 的实际出镜镜头' if shot_count >= 1 else '本段镜头'
+    # Retention is per-reference, not a blanket status. A project may override the
+    # default with segment.reference_retention[asset_id] = {status, rationale}.
+    retention = segment.get('reference_retention') or {}
+    if not isinstance(retention, dict):
+        raise ValueError('段 %s 的 reference_retention 必须是以 asset_id 为键的对象' % segment.get('id'))
     for item in visuals:
         subject = s_labels[item['id']]
-        lines.append('<%s>（贯穿%s）: fully_preserved - 保留引用的%s；只按各镜头实际需要变化动作、视角或表情。' %
-                     (subject, shot_scope, '人物身份与服装' if item.get('role') == 'identity' else '场景设计与空间锚点'))
+        configured = retention.get(item['id'], {})
+        if not isinstance(configured, dict):
+            raise ValueError('资产 %s 的 reference_retention 必须是包含 status/rationale 的对象' % item['id'])
+        role = item.get('role')
+        default_status = ('fully_preserved' if role in ('identity', 'space', 'continuity')
+                          else 'attribute_transfer' if role == 'style'
+                          else 'partially_preserved' if role in ('first_frame', 'last_frame')
+                          else 'weak_reference')
+        status = configured.get('status') or default_status
+        rationale = configured.get('rationale') or (
+            '保留人物身份、脸部特征与已确认服装；只改变本段实际发生的动作、表情和机位。'
+            if role == 'identity' else
+            '保留场景空间布局、建筑关系、材质与光照基准；只呈现本段剧情需要的可见变化。'
+            if role == 'space' else
+            '将参考中的色彩、材质和影像质感迁移到目标画面，不复制其具体构图或剧情内容。'
+            if role == 'style' else
+            '只将参考帧作为对应时刻的构图/状态锚点，不要求整段持续复制该帧。'
+            if role in ('first_frame', 'last_frame') else
+            '保留已确立的连续性约束，允许当前动作按剧情发展。'
+            if role == 'continuity' else
+            '仅弱参考该素材的可见类别或大致特征，不将其视为精确身份锁定。')
+        if status not in ('fully_preserved', 'partially_preserved', 'attribute_transfer', 'weak_reference'):
+            raise ValueError('资产 %s 的视觉保留状态无效：%s' % (item['id'], status))
+        if not isinstance(rationale, str) or not rationale.strip():
+            raise ValueError('资产 %s 的视觉保留理由必须为非空文本' % item['id'])
+        lines.append('<%s>: %s - %s' % (subject, status, rationale.strip()))
     for item in audio:
-        lines.append('<%s>: reference - 只保留声音身份与发声方式，不带入无关试听语句及其原有环境声。' % a_labels[item['id']])
+        configured = retention.get(item['id'], {})
+        if not isinstance(configured, dict):
+            raise ValueError('音频资产 %s 的 reference_retention 必须是包含 status/rationale 的对象' % item['id'])
+        status = configured.get('status') or 'reference'
+        rationale = configured.get('rationale') or '仅参考稳定音色与发声特征，不复制试听文本或无关环境声。'
+        if status not in ('fully_copy', 'partially_copy', 'reference', 'weak_reference'):
+            raise ValueError('音频资产 %s 的保留状态无效：%s' % (item['id'], status))
+        if not isinstance(rationale, str) or not rationale.strip():
+            raise ValueError('音频资产 %s 的保留理由必须为非空文本' % item['id'])
+        lines.append('<%s>: %s - %s' % (a_labels[item['id']], status, rationale.strip()))
 
     lines.append('detailed_description:')
     settings = project.get('settings', {})
     style = settings.get('style_words') or settings.get('visual_style') or '项目已确认的视觉风格'
-    shot_blocks = _compile_shot_blocks(support._segment_description(project, segment))
-    if not shot_blocks:
+    authored_detail = str((segment.get('prompt') or {}).get('h3_detailed_description') or '').strip()
+    shot_blocks = ([] if authored_detail else
+                   _compile_shot_blocks(support._segment_description(project, segment)))
+    if not shot_blocks and not authored_detail:
         raise ValueError('段 %s 缺少可见镜头正文' % segment.get('id'))
-    lines.append('[Shot 1] 视觉风格：%s。保持符合年龄的角色体态与既定光照，动作中按以下方式使用精确视觉参考：' % style)
-    for item in visuals:
-        sub = s_labels[item['id']]
-        pic = visual_labels[item['id']]
-        if item.get('role') == 'identity':
-            lines.append('保持 <%s> 与 <%s> 一致，包括原有脸型几何、比例与服装；只在原构图实际出现的范围内呈现该主体。' % (sub, pic))
-        elif item.get('role') == 'space':
-            lines.append('动作发生在 <%s> 中，空间布局、家具几何与光照与 <%s> 一致；源场景参考为无人空镜，但本镜可以有剧本人物。' % (sub, pic))
-        else:
-            lines.append('将 <%s> 作为来自 <%s> 的%s参考使用，保留其既定职责，不新造剧情元素。' %
-                         (sub, pic, item.get('role') or '视觉'))
-
-    lines.append(_safe_prompt_text(shot_blocks[0]))
-    for shot_index, shot_text in enumerate(shot_blocks[1:], 2):
-        lines.append('[Shot %d] %s' % (shot_index, _safe_prompt_text(shot_text)))
-
+    # Preferred authoring path: a complete, playback-ordered Chinese H3 body may be
+    # supplied in prompt.h3_detailed_description. It must contain the exact dialogue
+    # once, in its actual temporal position. The exporter never translates or appends
+    # dialogue after all shots on this path.
+    if not authored_detail:
+        lines.append('[Shot 1] 视觉风格：%s。保持符合年龄的角色体态与既定光照，动作中按以下方式使用精确视觉参考：' % style)
+        for item in visuals:
+            sub = s_labels[item['id']]
+            pic = visual_labels[item['id']]
+            if item.get('role') == 'identity':
+                lines.append('保持 <%s> 与 <%s> 一致，包括原有脸型几何、比例与服装；只在原构图实际出现的范围内呈现该主体。' % (sub, pic))
+            elif item.get('role') == 'space':
+                lines.append('动作发生在 <%s> 中，空间布局、家具几何与光照与 <%s> 一致；源场景参考为无人空镜，但本镜可以有剧本人物。' % (sub, pic))
+            else:
+                lines.append('将 <%s> 作为来自 <%s> 的%s参考使用，保留其既定职责，不新造剧情元素。' %
+                             (sub, pic, item.get('role') or '视觉'))
     source = {record['id']: record for record in project.get('source_lines', [])}
-    for entry in segment.get('dialogue', []):
+    if authored_detail:
+        lines.append(authored_detail)
+        spoken = [_line_for_dialogue(project, entry) for entry in segment.get('dialogue', [])
+                  if entry.get('channel') != 'on_screen_text' and _line_for_dialogue(project, entry)]
+        authored_dialogue = [match.strip() for match in support.SPOKEN.findall(authored_detail)]
+        if authored_dialogue != spoken:
+            raise ValueError('段 %s 的 h3_detailed_description 必须按项目原顺序逐句包含全部对白且每句恰好一次' %
+                             segment.get('id'))
+        for entry in segment.get('dialogue', []):
+            if entry.get('channel') == 'on_screen_text':
+                continue
+            owner = entry.get('speaker_id') or source.get(entry.get('line_id'), {}).get('speaker_id')
+            if not owner or owner not in speakers:
+                raise ValueError('段 %s 的有声台词缺少稳定说话人身份' % segment.get('id'))
+            voice_asset = next((item for item in audio if item.get('character_id') == owner), None)
+            if not voice_asset:
+                raise ValueError('段 %s 的台词没有引用对应声音资产：%s' % (segment.get('id'), owner))
+            wording = _line_for_dialogue(project, entry)
+            speaker_marker = '(%s) says:' % speakers[owner]
+            dialogue_pattern = re.compile(
+                re.escape(speaker_marker) + r'\s*<d>\s*\[[^\]]+\]\s*'
+                + re.escape(wording) + r'\s*</d>')
+            matches = list(dialogue_pattern.finditer(authored_detail))
+            if len(matches) != 1:
+                raise ValueError('段 %s 的台词必须恰好一次绑定到正确声音身份 (%s)' %
+                                 (segment.get('id'), speakers[owner]))
+            previous_end = authored_detail.rfind('</d>', 0, matches[0].start())
+            previous_shot = authored_detail.rfind('[Shot ', 0, matches[0].start())
+            clause_start = max(previous_end + len('</d>'), previous_shot)
+            clause_prefix = authored_detail[clause_start:matches[0].start()]
+            audio_token = '<%s>' % a_labels[voice_asset['id']]
+            if audio_token not in clause_prefix:
+                raise ValueError('段 %s 的该句台词前必须在同一镜头/台词单元中引用对应音频资产 <%s>' %
+                                 (segment.get('id'), a_labels[voice_asset['id']]))
+    else:
+        lines.append(_safe_prompt_text(shot_blocks[0]))
+        for shot_index, shot_text in enumerate(shot_blocks[1:], 2):
+            lines.append('[Shot %d] %s' % (shot_index, _safe_prompt_text(shot_text)))
+
+    # Compatibility fallback for older project files. New Skill output must use
+    # h3_detailed_description whenever dialogue and visual beats interleave.
+    for entry in ([] if authored_detail else segment.get('dialogue', [])):
         if entry.get('channel') == 'on_screen_text':
             continue
         who = entry.get('speaker_id') or source.get(entry.get('line_id'), {}).get('speaker_id')
@@ -569,8 +671,25 @@ def _entry_to_text(project: dict, segment: dict, refs: list[dict], export: dict,
             lines.append('若剧本动作中的非语言声音使用 <%s>，只参考其既定声音质感；不生成台词，也不播放试听文本。'
                          % a_labels[item['id']])
 
-    soundscape = (segment.get('prompt') or {}).get('soundscape') or '无额外环境声；仅保留画面动作自然产生的声音。'
-    music = _music_text((segment.get('prompt') or {}).get('music'))
+    prompt_data = segment.get('prompt') or {}
+    soundscape_value = _safe_prompt_text(prompt_data.get('soundscape'))
+    complete_silence = prompt_data.get('complete_silence') is True
+    if soundscape_value.casefold() == 'n/a' and not complete_silence:
+        raise ValueError('段 %s 只有用户明确要求整段完全静音时，overall_soundscape 才能使用 N/A' % segment.get('id'))
+    music = _music_text(prompt_data.get('music'))
+    if complete_silence:
+        if soundscape_value and soundscape_value.casefold() != 'n/a':
+            raise ValueError('段 %s 设置 complete_silence=true 时，不得同时填写环境声内容' % segment.get('id'))
+        if music != 'N/A':
+            raise ValueError('段 %s 设置 complete_silence=true 时，non_diegetic_music 也必须为 N/A' % segment.get('id'))
+        if any(entry.get('channel') != 'on_screen_text' and _line_for_dialogue(project, entry)
+               for entry in segment.get('dialogue', [])):
+            raise ValueError('段 %s 含有声对白，不能将 overall_soundscape 标记为整段完全静音' % segment.get('id'))
+        if audio:
+            raise ValueError('段 %s 设置 complete_silence=true 时，不得引用音频资产' % segment.get('id'))
+        soundscape = 'N/A'
+    else:
+        soundscape = soundscape_value or '无额外环境声；仅保留画面动作自然产生的声音。'
     lines.append('overall_soundscape: %s' % _safe_prompt_text(soundscape))
     lines.append('non_diegetic_music: %s' % _safe_prompt_text(music))
     lines.append('')
@@ -660,8 +779,6 @@ def structural_check(text: str, project: dict, export: dict) -> tuple[int, int]:
             raise ValueError('第 %s 段切点时间必须严格递增' % index)
         if cut_seconds and cut_seconds[-1] >= float(segment['duration']):
             raise ValueError('第 %s 段切点必须早于本段生成时长' % index)
-        if re.search(r'\bN/A\b|\[reference generation[^\]]*\]', '\n'.join(fields.values()), re.IGNORECASE):
-            raise ValueError('第 %s 段六字段正文含未允许的英文模板占位词' % index)
         declared_subjects = set(re.findall(r'<Subject \d+>', fields['subject_definitions']))
         declared_pictures = set(re.findall(r'<Picture \d+>', fields['subject_definitions']))
         declared_audio = set(re.findall(r'<Audio \d+>', fields['subject_definitions']))

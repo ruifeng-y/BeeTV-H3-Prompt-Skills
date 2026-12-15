@@ -159,6 +159,7 @@ class FullReferenceExportTest(unittest.TestCase):
             shot['depends_on'] = []
             shot['sequence_plan'] = copy.deepcopy(shot['sequence_plan'])
             shot['sequence_plan']['sequence_id'] = 'silent-seq-%d' % i
+            shot['sequence_plan']['dramatic_event'] = '第%d个独立测试静默动作，用于验证长文件导出。' % i
             if i == 0:
                 shot['sequence_plan']['boundary_before'] = {
                     'reason_code': 'scene_opening',
@@ -172,7 +173,7 @@ class FullReferenceExportTest(unittest.TestCase):
                         'same_scene': True, 'same_time': True, 'same_goal': False,
                         'causal_continuity': False, 'dialogue_continuity': False,
                         'emotional_continuity': False,
-                        'merge_attempt': '仅用于验证大于30段的单文件导出，不代表真实创作建议。'
+                        'merge_attempt': '仅用于验证大于30段的单文件导出，第%d个虚拟边界采用独立测试描述。' % i
                     }
                 }
             expanded['segments'].append(shot)
@@ -276,10 +277,10 @@ class FullReferenceExportTest(unittest.TestCase):
             full.structural_check(text.replace('引用资产：' + first, '引用资产：' + changed, 1),
                                   self.project, self.numbering)
 
-    def test_absent_music_is_explicit_chinese_and_soundscape_stays_authored(self):
+    def test_absent_music_uses_na_and_soundscape_stays_authored(self):
         for value in ('', 'No non-diegetic music.', 'NO BGM', '无配乐。', 'N/A'):
             with self.subTest(value=value):
-                self.assertEqual(full._music_text(value), '无非叙事配乐。')
+                self.assertEqual(full._music_text(value), 'N/A')
         self.assertEqual(full._music_text('Soft piano.'), 'Soft piano.')
         project = copy.deepcopy(self.project)
         project['segments'][0]['prompt']['music'] = 'No non-diegetic music.'
@@ -287,10 +288,108 @@ class FullReferenceExportTest(unittest.TestCase):
         text = full.render_full(project, self.numbering)
         block = text.split('【第1段｜8秒】', 1)[1].split('【第2段', 1)[0]
         fields = full.parse_six_fields(block, 1)
-        self.assertEqual(fields['non_diegetic_music'], '无非叙事配乐。')
+        self.assertEqual(fields['non_diegetic_music'], 'N/A')
         self.assertEqual(fields['overall_soundscape'], project['segments'][0]['prompt']['soundscape'])
         self.assertEqual(project['segments'][0]['prompt']['music'], 'No non-diegetic music.')
 
+
+
+    def test_authored_playback_ordered_detail_is_not_followed_by_appended_dialogue(self):
+        project = copy.deepcopy(self.project)
+        segment = project['segments'][0]
+        refs = full._get_references(project, segment)
+        visuals = [item for item in refs if item.get('role') != 'voice' and item.get('kind') != 'audio']
+        audio = [item for item in refs if item.get('role') == 'voice' or item.get('kind') == 'audio']
+        subject_tokens = ['<Subject %d>' % (i + 1) for i in range(len(visuals))]
+        picture_tokens = ['<Picture %d>' % (i + 1) for i, item in enumerate(
+            [x for x in visuals if x.get('kind') != 'video'])]
+        audio_tokens = {item['character_id']: '<Audio %d>' % (i + 1) for i, item in enumerate(audio)}
+        source = {item['id']: item for item in project.get('source_lines', [])}
+        entries = [entry for entry in segment['dialogue'] if entry.get('channel') != 'on_screen_text']
+
+        def dialogue_block(entry):
+            owner = entry.get('speaker_id') or source.get(entry.get('line_id'), {}).get('speaker_id')
+            speaker = self.numbering['speaker_numbering'][owner]
+            return '%s (%s) says: <d>[Chinese] %s</d>' % (
+                audio_tokens[owner], speaker, full._line_for_dialogue(project, entry))
+
+        first = dialogue_block(entries[0])
+        second = dialogue_block(entries[1])
+        opening = '[Shot 1] 固定双人中景，%s。%s。' % (
+            ' '.join(subject_tokens + picture_tokens), first)
+        continuation = '[Shot 2] At 00:05.200, the camera cuts to 女子面部近景，%s。' % (
+            ' '.join(subject_tokens + picture_tokens) + ' ' + second)
+        ordered = opening + ' ' + continuation
+        segment['prompt']['h3_detailed_description'] = ordered
+        rendered = full.render_full(project, self.numbering)
+        block = rendered.split('【第1段｜8秒】', 1)[1].split('【第2段', 1)[0]
+        fields = full.parse_six_fields(block, 1)
+        self.assertEqual(fields['detailed_description'], ordered)
+        self.assertEqual(support.SPOKEN.findall(fields['detailed_description']),
+                         [full._line_for_dialogue(project, item) for item in entries])
+        self.assertEqual(full.structural_check(rendered, project, self.numbering), (2, 5))
+
+        segment['prompt']['h3_detailed_description'] = opening.replace(first, second) + ' ' + continuation.replace(second, first)
+        with self.assertRaisesRegex(ValueError, '原顺序'):
+            full.render_full(project, self.numbering)
+
+    def test_event_summary_cannot_be_overridden_by_generic_prompt_summary(self):
+        project = copy.deepcopy(self.project)
+        event = project['segments'][0]['sequence_plan']['dramatic_event']
+        project['segments'][0]['prompt']['h3_summary'] = '本次为一个连续戏剧事件的单次生成。'
+        rendered = full.render_full(project, self.numbering)
+        block = rendered.split('【第1段｜8秒】', 1)[1].split('【第2段', 1)[0]
+        summary = full.parse_six_fields(block, 1)['summary']
+        self.assertIn(event.rstrip('。！？'), summary)
+        self.assertNotIn('本次为一个连续戏剧事件的单次生成', summary)
+
+    def test_previous_event_completed_cannot_claim_same_goal_and_causal_continuity(self):
+        project = copy.deepcopy(self.project)
+        boundary = project['segments'][1]['sequence_plan']['boundary_before']
+        boundary['reason_code'] = 'previous_event_completed'
+        review = boundary['merge_review']
+        review['same_goal'] = True
+        review['causal_continuity'] = True
+        with self.assertRaisesRegex(ValueError, '矛盾'):
+            full.render_full(project, self.numbering)
+
+    def test_visual_retention_can_be_overridden_per_asset(self):
+        project = copy.deepcopy(self.project)
+        visual = next(item for item in project['segments'][0]['references']
+                      if item.get('asset_id') == 'man-portrait')
+        project['segments'][0]['reference_retention'] = {
+            visual['asset_id']: {'status': 'partially_preserved', 'rationale': '只保留人物身份与面部特征，本段服装按剧情更换。'}
+        }
+        rendered = full.render_full(project, self.numbering)
+        block = rendered.split('【第1段｜8秒】', 1)[1].split('【第2段', 1)[0]
+        self.assertIn('partially_preserved', full.parse_six_fields(block, 1)['retention_analysis'])
+
+
+    def test_soundscape_na_requires_explicit_complete_silence(self):
+        project = copy.deepcopy(self.project)
+        project['segments'][0]['prompt']['soundscape'] = 'N/A'
+        with self.assertRaisesRegex(ValueError, '完全静音'):
+            full.render_full(project, self.numbering)
+        project['segments'][0]['prompt']['soundscape'] = '广场环境底噪。'
+        project['segments'][1]['prompt']['soundscape'] = 'N/A'
+        project['segments'][1]['prompt']['complete_silence'] = True
+        rendered = full.render_full(project, self.numbering)
+        block = rendered.split('【第2段｜6秒】', 1)[1]
+        self.assertEqual(full.parse_six_fields(block, 2)['overall_soundscape'], 'N/A')
+        project['segments'][0]['prompt']['soundscape'] = 'N/A'
+        project['segments'][0]['prompt']['complete_silence'] = True
+        with self.assertRaisesRegex(ValueError, '含有声对白'):
+            full.render_full(project, self.numbering)
+        silent = copy.deepcopy(self.project)
+        silent['segments'][1]['prompt']['complete_silence'] = True
+        silent['segments'][1]['prompt']['soundscape'] = 'N/A'
+        silent['segments'][1]['prompt']['music'] = '柔和钢琴配乐。'
+        with self.assertRaisesRegex(ValueError, 'non_diegetic_music'):
+            full.render_full(silent, self.numbering)
+        silent['segments'][1]['prompt']['music'] = '无配乐。'
+        silent['segments'][1]['prompt']['soundscape'] = '公交车发动机声。'
+        with self.assertRaisesRegex(ValueError, '不得同时填写环境声'):
+            full.render_full(silent, self.numbering)
 
     def test_sequence_plan_is_required_before_formal_export(self):
         project = copy.deepcopy(self.project)
@@ -345,7 +444,9 @@ class FullReferenceExportTest(unittest.TestCase):
         detail = fields['detailed_description']
         self.assertEqual(re.findall(r'\[Shot (\d+)\]', detail), ['1', '2', '3'])
         self.assertEqual(len(full.SHOT_CUT.findall(detail)), 2)
-        self.assertIn('本 Sequence 的实际出镜镜头', fields['retention_analysis'])
+        self.assertIn('<Subject 1>: fully_preserved', fields['retention_analysis'])
+        self.assertIn('<Subject 3>: fully_preserved', fields['retention_analysis'])
+        self.assertIn('<Audio 1>: reference', fields['retention_analysis'])
         self.assertEqual(full.structural_check(text, project, self.numbering), (2, 5))
 
 
@@ -358,18 +459,18 @@ class FullReferenceExportTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, '切点时间必须严格递增'):
             full.structural_check(text, project, self.numbering)
 
-    def test_render_uses_chinese_summary_and_no_na_placeholders(self):
+    def test_render_uses_event_summary_and_official_empty_music_sentinel(self):
         project = copy.deepcopy(self.project)
         project['segments'][0]['prompt']['music'] = 'No BGM'
         project['segments'][0]['prompt']['soundscape'] = ''
         text = full.render_full(project, self.numbering)
         block = text.split('【第1段｜8秒】', 1)[1].split('【第2段', 1)[0]
         fields = full.parse_six_fields(block, 1)
-        self.assertIn('本次为一个连续戏剧事件的单次生成', fields['summary'])
+        self.assertIn(self.project['segments'][0]['sequence_plan']['dramatic_event'].rstrip('。！？'), fields['summary'])
         self.assertNotIn('[reference generation', text)
-        self.assertNotIn('N/A', text)
+        self.assertIn('N/A', fields['non_diegetic_music'])
         self.assertIn('无额外环境声', fields['overall_soundscape'])
-        self.assertEqual(fields['non_diegetic_music'], '无非叙事配乐。')
+        self.assertEqual(fields['non_diegetic_music'], 'N/A')
 
 
 if __name__ == '__main__':
