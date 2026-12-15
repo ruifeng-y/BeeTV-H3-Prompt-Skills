@@ -284,7 +284,7 @@ def prepare_project(project: dict) -> dict:
             if not current_identity:
                 profile['核心声音身份'] = str(person.get('voice_description') or
                     '多名男女成员的独立声线自然错落叠合，具有真实人群的高低参差；不是单人独白或整齐合唱。')
-            if not profile.get('初始试听文本'):
+            if not person.get('voice_profile'):
                 profile['初始试听文本'] = (
                     '「人都到齐了么？」\n「快看，测验开始了。」\n「不知道这次谁会出风头。」'
                     '表演要求：不同声部依次接续并有少量自然重叠，不齐声朗读。')
