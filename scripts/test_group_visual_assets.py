@@ -149,7 +149,7 @@ class GroupVisualAssetTests(unittest.TestCase):
         self.assertEqual(len(voices), 1)
         voice = voices[0]
         self.assertIn("群体分层干声", voice["asset_profile"]["初始参考音频生成要求"])
-        self.assertNotIn("单人独白", voice["asset_profile"]["初始参考音频生成要求"])
+        self.assertIn("不使用单人独白模板", voice["asset_profile"]["初始参考音频生成要求"])
         self.assertGreaterEqual(voice["asset_profile"]["初始试听文本"].count("\n"), 2)
         resolved = full._get_references(prepared, segment)
         self.assertTrue(any(asset["id"] == voice["id"] for asset in resolved))
