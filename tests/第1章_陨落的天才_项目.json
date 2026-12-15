@@ -1,0 +1,2874 @@
+{
+  "schema_version": 1,
+  "project_id": "yuluo-tiancai-chapter1",
+  "name": "第1章 陨落的天才（萧家测验广场）",
+  "revision": 0,
+  "source": {
+    "path": "第1章_陨落的天才_制作稿.txt",
+    "sha256": "e3b64ae7f8c1fcebe8876f3514ee2669062afea08cefe31151d94d10c7abd3d9"
+  },
+  "settings": {
+    "aspect_ratio": "16:9",
+    "generation_min_seconds": 4,
+    "generation_max_seconds": 15,
+    "supported_modes": [
+      "Ref2VA"
+    ],
+    "platform_verified": false,
+    "video_model": "MiniMax H3",
+    "speaker_scope": "project",
+    "adaptation_level": "performance",
+    "creation_mode": "adaptation",
+    "style_words": "实景仙侠真人电影质感，自然日光，真实布料与皮肤质感，低饱和古典色调",
+    "master_source_path": "D:/AI/WorkSpace/WorkBuddy/ai短剧研究/第1章 陨落的天才.txt",
+    "adaptation_note": "performance 等级：保留关键事件、动机、关系与关键句；普通对白与内心独白精炼；人群嘲讽第5句、萧媚背景叙述与测验员褒奖句按制作稿精炼。"
+  },
+  "characters": [
+    {
+      "id": "xiaoyan",
+      "name": "萧炎",
+      "gender": "男",
+      "age": "十四五岁",
+      "role_type": "protagonist",
+      "description": "十四五岁清瘦少年，曾经名闻乌坦城的天才，三年前斗之气旋化为乌有，如今斗之力仅剩三段；清秀稚嫩的脸庞，漆黑的眸子，气质压抑自嘲。",
+      "voice_id": "v-xiaoyan",
+      "voice_description": "清薄微哑的少年中低音，共鸣靠前，语速偏慢，尾音下沉收敛。",
+      "portrait_asset_id": "a-xiaoyan"
+    },
+    {
+      "id": "xiaomei",
+      "name": "萧媚",
+      "gender": "女",
+      "age": "十四岁",
+      "appearance_priority": "normal",
+      "description": "十四岁少女，稚气未脱的小脸蕴含淡淡妩媚，清纯与妩媚并存，并非绝色；家族重点培养的种子人物。",
+      "voice_id": "v-xiaomei",
+      "voice_description": "清亮圆润的少女中高音，语调明快上扬，尾音带娇俏弹跳感。",
+      "portrait_asset_id": "a-xiaomei"
+    },
+    {
+      "id": "xiaoxuner",
+      "name": "萧薰儿",
+      "gender": "女",
+      "age": "十四岁",
+      "beauty_key_to_plot": true,
+      "description": "十四岁紫裙少女，清冷淡然的气质犹如清莲初绽，美貌比萧媚更胜几分；萧炎落魄后仍对其保持尊敬的极少数人。",
+      "voice_id": "v-xiaoxuner",
+      "voice_description": "中低偏静的少女声区，气息柔和，音色清冷干净，音量轻而字字清楚。",
+      "portrait_asset_id": "a-xiaoxuner"
+    },
+    {
+      "id": "examiner",
+      "name": "中年测验员",
+      "gender": "男",
+      "age": "四十岁上下",
+      "appearance_priority": "normal",
+      "description": "萧家执事中年男子，语气漠然公事公办，面对优异子弟会浮现罕见的恭谨笑意。",
+      "voice_id": "v-examiner",
+      "voice_description": "中低音中年男声，胸腔共鸣为主，吐字平板干脆，语调起伏小。",
+      "portrait_asset_id": "a-examiner"
+    },
+    {
+      "id": "crowd",
+      "name": "围观族人",
+      "gender": "男女混合人群",
+      "description": "萧家测验广场上围观测验的族中子弟与族人，男女老少皆有；构成人群议论、嘲讽、羡慕与敬畏的群体声部，不出单人脸。",
+      "voice_id": "v-crowd",
+      "voice_description": "多声线松散叠合的人群声部，真实人群的高低参差与先后错落。"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "sc-plaza",
+      "name": "萧家测验广场_白天",
+      "description": "无人空镜。萧家族群山门内的石砌测验广场，中央偏侧矗立丈高漆黑测验魔石碑，碑前空旷测试区，四周环形人群站位，后方青石阶道通向主建筑群。",
+      "asset_profile": {
+        "类型": "场景资产",
+        "用途": "场景",
+        "风格": "实景仙侠真人电影质感，自然日光，真实布料与皮肤质感，低饱和古典色调",
+        "空间布局": "无人空镜。萧家族群山门内的石砌测验广场，中央偏侧矗立一座丈高的漆黑测验魔石碑，碑身嵌在双层云纹石座上；碑前留出空旷测试区，四周环形留出人群站位，后方连接通往主建筑群的青石阶道，两侧立族规石柱与旗杆。",
+        "材质陈设": "青灰色石板地面带年代磨痕；魔石碑漆黑如墨、碑面光滑隐有微光；石座刻云纹；旗杆挂萧字旗；远处是黛瓦白墙的家族建筑轮廓。",
+        "光线机位": "白天自然日光，阳光从广场侧上方洒落，碑面在光下泛出冷光；机位取广场中轴略偏侧的平视角度，能同时容纳石碑与人群环形站位。",
+        "画面约束": "无人空镜单张场景参考；保留石碑居中偏侧的既定构图与广场环形空间关系，不引入人物与额外剧情物件。",
+        "负面约束": "人物，人群，路人，人脸，手，脚，人影，人物倒影，人体轮廓，假人，多画面拼贴，四宫格，文字水印，外挂字幕。"
+      }
+    }
+  ],
+  "assets": [
+    {
+      "id": "a-xiaoyan",
+      "kind": "image",
+      "role": "identity",
+      "status": "planned",
+      "character_id": "xiaoyan",
+      "name": "萧炎_测验日布衣",
+      "asset_profile": {
+        "类型": "人物资产",
+        "用途": "形象",
+        "性别": "男",
+        "年龄感": "十四五岁少年，身量未足但眉目渐开",
+        "风格": "实景仙侠真人电影质感，自然日光，真实布料与皮肤质感，低饱和古典色调",
+        "外貌设定": "清秀稚嫩的脸庞，脸型偏窄长，骨相清瘦；眉目清俊，漆黑的眸子，眼下的神采被多年消磨压得黯淡；唇形偏薄，唇角习惯性挂着一抹压抑的自嘲；容貌在同龄少年中出挑，但气质带着久病般的低沉，与三年前意气风发的模样判若两人。",
+        "发型": "黑色长发在头顶以深色木簪束成简单的少年髻，额侧垂落几缕碎发。",
+        "体型": "清瘦单薄，肩窄腰细，少年身量未足，站姿略含胸。",
+        "服装": "洗得发白的青灰色旧布长袍，袖口磨损起毛，腰束同色旧布带，脚穿黑色布鞋。",
+        "情绪基调": "压抑、自嘲、倔强；表面木然，内里仍有一股不肯认输的劲。",
+        "负面约束": "Q版，巨头小身，人体畸形，多人物，多视图拼贴，重复面孔，水印；不做幼态儿童脸，不做成年人脸"
+      },
+      "prompt": "人物资产，用途形象。萧炎，十四五岁清瘦少年：清秀稚嫩的窄长脸庞，骨相清瘦，眉目清俊，漆黑眸子神采黯淡，唇角挂压抑自嘲；黑发木簪束少年髻，额侧碎发；清瘦单薄略含胸；洗得发白的青灰旧布长袍、磨损袖口、同色布带、黑布鞋；气质压抑自嘲倔强。实景仙侠真人电影质感，自然日光，真实布料与皮肤质感，低饱和古典色调。负面：Q版，巨头小身，人体畸形，多人物，多视图拼贴，重复面孔，水印；不做幼态儿童脸，不做成年人脸。"
+    },
+    {
+      "id": "a-xiaomei",
+      "kind": "image",
+      "role": "identity",
+      "status": "planned",
+      "character_id": "xiaomei",
+      "name": "萧媚_测验日黄裙",
+      "asset_profile": {
+        "类型": "人物资产",
+        "用途": "形象",
+        "性别": "女",
+        "年龄感": "十四岁少女，稚气未脱",
+        "风格": "实景仙侠真人电影质感，自然日光，真实布料与皮肤质感，低饱和古典色调",
+        "外貌设定": "稚气未脱的小脸，脸颊尚带圆润，眉眼弯弯，却蕴含着淡淡的妩媚，清纯与妩媚并存；相貌在同龄少女中惹眼，但并非绝色。",
+        "发型": "乌黑长发梳成垂鬟分肖髻，系浅黄色丝带。",
+        "体型": "少女身形，娇小纤细。",
+        "服装": "鹅黄色织花裙衫，浅色绣鞋。",
+        "情绪基调": "明媚、虚荣、在意他人目光。",
+        "负面约束": "Q版，巨头小身，人体畸形，多人物，多视图拼贴，重复面孔，水印；不做幼态儿童脸，不做成年人脸"
+      },
+      "prompt": "人物资产，用途形象。萧媚，十四岁少女：稚气未脱的圆润小脸，眉眼弯弯带淡淡妩媚，清纯与妩媚并存，非绝色；乌黑垂鬟分肖髻系浅黄丝带；娇小纤细；鹅黄色织花裙衫、浅色绣鞋；神情明媚虚荣。实景仙侠真人电影质感，自然日光，真实布料与皮肤质感，低饱和古典色调。负面：Q版，巨头小身，人体畸形，多人物，多视图拼贴，重复面孔，水印；不做幼态儿童脸，不做成年人脸。"
+    },
+    {
+      "id": "a-xiaoxuner",
+      "kind": "image",
+      "role": "identity",
+      "status": "planned",
+      "character_id": "xiaoxuner",
+      "name": "萧薰儿_测验日紫裙",
+      "asset_profile": {
+        "类型": "人物资产",
+        "用途": "形象",
+        "性别": "女",
+        "年龄感": "十四岁少女，稚嫩俏脸已具脱俗气质",
+        "风格": "实景仙侠真人电影质感，自然日光，真实布料与皮肤质感，低饱和古典色调",
+        "外貌设定": "清淡雅致的鹅蛋脸，肤白如雪，眉如远山含黛，眸子漆黑沉静，鼻梁秀挺，唇色浅淡；清冷淡然的气质犹如清莲初绽，小小年纪已具脱俗气质，美貌比萧媚更胜几分。",
+        "发型": "乌黑如瀑的长发半束半披，以紫色发带系住，鬓边垂落一缕。",
+        "体型": "少女身形，纤细挺直，姿态沉静。",
+        "服装": "紫色衣裙，袖口镶黑金丝纹，裙料垂坠有光泽感，同色绣鞋。",
+        "情绪基调": "清冷、平静、内敛温柔；情绪极少外露，唯独面对萧炎时透出认真与羞涩。",
+        "负面约束": "Q版，巨头小身，人体畸形，多人物，多视图拼贴，重复面孔，水印；不做幼态儿童脸，不做成年人脸"
+      },
+      "prompt": "人物资产，用途形象。萧薰儿，十四岁少女：清淡雅致的鹅蛋脸，肤白如雪，远山眉，漆黑沉静眸子，秀挺鼻梁，浅淡唇色，清莲初绽般的脱俗气质；乌黑长发半束半披系紫色发带；纤细挺直沉静；紫色衣裙镶黑金丝袖纹，裙料垂坠。实景仙侠真人电影质感，自然日光，真实布料与皮肤质感，低饱和古典色调。负面：Q版，巨头小身，人体畸形，多人物，多视图拼贴，重复面孔，水印；不做幼态儿童脸，不做成年人脸。"
+    },
+    {
+      "id": "a-examiner",
+      "kind": "image",
+      "role": "identity",
+      "status": "planned",
+      "character_id": "examiner",
+      "name": "中年测验员_灰袍执事",
+      "asset_profile": {
+        "类型": "人物资产",
+        "用途": "形象",
+        "性别": "男",
+        "年龄感": "四十岁上下中年",
+        "风格": "实景仙侠真人电影质感，自然日光，真实布料与皮肤质感，低饱和古典色调",
+        "外貌设定": "中年男子，面容端正普通，下颌线条偏硬，眉眼平淡，常年的公事让他神情漠然；鬓角有零星灰白；相貌自然可信，不刻意美化或丑化。",
+        "发型": "灰黑头发束起，戴族中执事的深色幞头。",
+        "体型": "中等偏瘦，站姿笔直。",
+        "服装": "萧家执事深灰色长袍，腰系深色革带，袖口绣家族暗纹。",
+        "情绪基调": "漠然、公事公办；面对优异子弟会浮现罕见的恭谨笑意。",
+        "负面约束": "Q版，巨头小身，人体畸形，多人物，多视图拼贴，重复面孔，水印；不做幼态儿童脸，不做成年人脸"
+      },
+      "prompt": "人物资产，用途形象。中年测验员，四十岁上下：面容端正普通的执事中年男子，下颌偏硬，眉眼平淡漠然，鬓角零星灰白；深色幞头束灰黑发；中等偏瘦站姿笔直；深灰执事长袍、深色革带、袖口家族暗纹。实景仙侠真人电影质感，自然日光，真实布料与皮肤质感，低饱和古典色调。负面：Q版，巨头小身，人体畸形，多人物，多视图拼贴，重复面孔，水印；不做幼态儿童脸，不做成年人脸。"
+    },
+    {
+      "id": "a-scene-plaza",
+      "kind": "image",
+      "role": "space",
+      "status": "planned",
+      "scene_id": "sc-plaza",
+      "name": "萧家测验广场_白天",
+      "asset_profile": {
+        "类型": "场景资产",
+        "用途": "场景",
+        "风格": "实景仙侠真人电影质感，自然日光，真实布料与皮肤质感，低饱和古典色调",
+        "空间布局": "无人空镜。萧家族群山门内的石砌测验广场，中央偏侧矗立一座丈高的漆黑测验魔石碑，碑身嵌在双层云纹石座上；碑前留出空旷测试区，四周环形留出人群站位，后方连接通往主建筑群的青石阶道，两侧立族规石柱与旗杆。",
+        "材质陈设": "青灰色石板地面带年代磨痕；魔石碑漆黑如墨、碑面光滑隐有微光；石座刻云纹；旗杆挂萧字旗；远处是黛瓦白墙的家族建筑轮廓。",
+        "光线机位": "白天自然日光，阳光从广场侧上方洒落，碑面在光下泛出冷光；机位取广场中轴略偏侧的平视角度，能同时容纳石碑与人群环形站位。",
+        "画面约束": "无人空镜单张场景参考；保留石碑居中偏侧的既定构图与广场环形空间关系，不引入人物与额外剧情物件。",
+        "负面约束": "人物，人群，路人，人脸，手，脚，人影，人物倒影，人体轮廓，假人，多画面拼贴，四宫格，文字水印，外挂字幕。"
+      },
+      "prompt": "场景资产，用途场景。无人空镜：萧家山门内石砌测验广场，中央偏侧丈高漆黑测验魔石碑嵌双层云纹石座，碑前空旷测试区，四周环形人群站位，后方青石阶道通向黛瓦白墙的家族建筑群；青灰石板带年代磨痕，旗杆挂萧字旗；白天自然日光自侧上方洒落，碑面泛冷光；单张横幅场景主图。实景仙侠真人电影质感，自然日光，真实布料与皮肤质感，低饱和古典色调。"
+    },
+    {
+      "id": "v-xiaoyan",
+      "kind": "audio",
+      "role": "voice",
+      "status": "planned",
+      "character_id": "xiaoyan",
+      "name": "萧炎_声音参考",
+      "asset_profile": {
+        "类型": "声音资产",
+        "用途": "声音参考",
+        "对应人物": "萧炎",
+        "声音年龄": "十四五岁少年声区，变声期前后的清薄少年音",
+        "语言": "标准自然普通话",
+        "核心声音身份": "中低偏薄的少年声区，共鸣位置靠前，音色清瘦微哑，尾音常带一点收敛的钝感；不是浑厚男声，不是成熟青年声，更不是清亮高亢的少年音。核心辨识特征：清薄微哑的少年中低音。",
+        "发声与语言习惯": "基础语速偏慢；咬字轻而含蓄，气声略多；气息短，长句中段常自然换气；句尾多下沉收住，少见上扬；停顿习惯性偏长，像在斟酌要不要说；音量偏轻。",
+        "角色情绪表达边界": "平静时近乎木然的低音量；自嘲时尾音带一丝笑意却更沉；被刺痛时呼吸声明显、咬字发紧；坚定时音量不高但字字变实。所有变化属于表演变化，不得改变基础声纹。",
+        "声音一致性约束": "所有后续现场对白、内心独白与画外音均使用同一声音身份；保持登记的声纹要点；禁止成熟化、幼态化、过度沙哑、机械音、声纹漂移、背景音乐与混响。",
+        "初始参考音频生成要求": "从零建立该声音身份的单人纯人声生成要求，不依赖已有参考音频；录音要求：单人独白；干净自然的近距离录音；无背景音乐、无环境音；无混响、无设备滤波；不添加其他人物声音；保留自然呼吸和真实口腔发声质感。",
+        "初始试听文本": "「今天广场上的人很多。」\n「他们的笑声，我一句也不想记住。」\n「可我不会一直这样下去，绝不会。」\n表演要求：三句保持同一声音身份，逐句由平静到压抑再到暗下决心，情绪递进，不改变基础声线。"
+      },
+      "prompt": "独立声音资产；声音主人：萧炎。核心声音身份：清薄微哑的少年中低音，共鸣靠前，语速偏慢，尾音下沉收敛；不是浑厚男声，不是成熟青年声。以干净单人干声从零建立固定声纹；现场对白与内心声使用同一身份；无配乐、环境音、混响或设备滤波。"
+    },
+    {
+      "id": "v-xiaomei",
+      "kind": "audio",
+      "role": "voice",
+      "status": "planned",
+      "character_id": "xiaomei",
+      "name": "萧媚_声音参考",
+      "asset_profile": {
+        "类型": "声音资产",
+        "用途": "声音参考",
+        "对应人物": "萧媚",
+        "声音年龄": "十四岁少女声区，清亮圆润的少女音",
+        "语言": "标准自然普通话",
+        "核心声音身份": "清亮圆润的少女中高音区，共鸣靠前，语调上扬明快，尾音常带娇俏的弹跳感；不是低沉女声，也不是做作的甜腻腔。核心辨识特征：清亮明快、带娇俏弹跳感的少女音。",
+        "发声与语言习惯": "基础语速中等偏快；咬字轻快利落；气息顺畅；句尾常上扬；停顿短；音量自然偏亮。",
+        "角色情绪表达边界": "得意时音调明快上扬；羡慕被戳中时一瞬收涩；对亲近姐妹语调松快；面对已不合阶层的人时语调里带疏离的客套。所有变化属于表演变化，不得改变基础声纹。",
+        "声音一致性约束": "所有后续现场对白、内心独白与画外音均使用同一声音身份；保持登记的声纹要点；禁止成熟化、幼态化、过度沙哑、机械音、声纹漂移、背景音乐与混响。",
+        "初始参考音频生成要求": "从零建立该声音身份的单人纯人声生成要求，不依赖已有参考音频；录音要求：单人独白；干净自然的近距离录音；无背景音乐、无环境音；无混响、无设备滤波；不添加其他人物声音；保留自然呼吸和真实口腔发声质感。",
+        "初始试听文本": "「今天的测验，我准备了很久。」\n「七段的成绩，应该不会太差吧。」\n「等结果一出来，大家一定会羡慕的。」\n表演要求：三句保持同一声音身份，逐句由期待到自信再到得意，情绪递进，不改变基础声线。"
+      },
+      "prompt": "独立声音资产；声音主人：萧媚。核心声音身份：清亮圆润的少女中高音，语调上扬明快，尾音带娇俏弹跳感；不是低沉女声，不是甜腻腔。以干净单人干声从零建立固定声纹；无配乐、环境音、混响或设备滤波。"
+    },
+    {
+      "id": "v-xiaoxuner",
+      "kind": "audio",
+      "role": "voice",
+      "status": "planned",
+      "character_id": "xiaoxuner",
+      "name": "萧薰儿_声音参考",
+      "asset_profile": {
+        "类型": "声音资产",
+        "用途": "声音参考",
+        "对应人物": "萧薰儿",
+        "声音年龄": "十四岁少女声区，清冷轻柔",
+        "语言": "标准自然普通话",
+        "核心声音身份": "中低偏静的少女声区，气息柔和，音色清冷干净，音量轻但字字清楚，像清莲初绽般不染烟火；不是甜腻少女音，不是高亮清脆声，也不是冷淡到无情绪的平板声。核心辨识特征：清冷轻柔、音量轻而字字清楚的少女声。",
+        "发声与语言习惯": "语速平缓；咬字轻而准确；气息绵长；句尾轻收；停顿从容；音量始终偏轻。",
+        "角色情绪表达边界": "日常平静清淡；唤萧炎哥哥时放柔；鼓励时字句变认真、力度微增而不提高音量；羞涩时音量更轻、气声更多。所有变化属于表演变化，不得改变基础声纹。",
+        "声音一致性约束": "所有后续现场对白、内心独白与画外音均使用同一声音身份；保持登记的声纹要点；禁止成熟化、幼态化、过度沙哑、机械音、声纹漂移、背景音乐与混响。",
+        "初始参考音频生成要求": "从零建立该声音身份的单人纯人声生成要求，不依赖已有参考音频；录音要求：单人独白；干净自然的近距离录音；无背景音乐、无环境音；无混响、无设备滤波；不添加其他人物声音；保留自然呼吸和真实口腔发声质感。",
+        "初始试听文本": "「今天的广场，比往常热闹许多。」\n「热闹是他们的事，与我关系不大。」\n「不过，有个人一直站在最后面。」\n表演要求：三句保持同一声音身份，逐句由平静到淡然再到一丝在意，情绪递进，不改变基础声线。"
+      },
+      "prompt": "独立声音资产；声音主人：萧薰儿。核心声音身份：中低偏静的少女声区，气息柔和，清冷干净，音量轻而字字清楚；不是甜腻少女音，不是高亮清脆声。以干净单人干声从零建立固定声纹；无配乐、环境音、混响或设备滤波。"
+    },
+    {
+      "id": "v-examiner",
+      "kind": "audio",
+      "role": "voice",
+      "status": "planned",
+      "character_id": "examiner",
+      "name": "中年测验员_声音参考",
+      "asset_profile": {
+        "类型": "声音资产",
+        "用途": "声音参考",
+        "对应人物": "中年测验员",
+        "声音年龄": "四十岁上下中年男声",
+        "语言": "标准自然普通话",
+        "核心声音身份": "中低音区，胸腔共鸣为主，吐字平板干脆，语调起伏小，公事公办的漠然感；面对优异成绩时语调会放软恭谨，但基础声线不变；不是青年亮嗓，也不是苍老沙哑声。核心辨识特征：平板干脆、胸腔共鸣的中年男声。",
+        "发声与语言习惯": "语速平稳；咬字规整清晰；气息沉稳；句尾平收；停顿按名册节奏；音量适中偏沉。",
+        "角色情绪表达边界": "公布成绩时平板漠然；点名时清亮利落；褒奖优秀者时语调放软、略带恭谨笑意。所有变化属于表演变化，不得改变基础声纹。",
+        "声音一致性约束": "所有后续现场对白、内心独白与画外音均使用同一声音身份；保持登记的声纹要点；禁止成熟化、幼态化、过度沙哑、机械音、声纹漂移、背景音乐与混响。",
+        "初始参考音频生成要求": "从零建立该声音身份的单人纯人声生成要求，不依赖已有参考音频；录音要求：单人独白；干净自然的近距离录音；无背景音乐、无环境音；无混响、无设备滤波；不添加其他人物声音；保留自然呼吸和真实口腔发声质感。",
+        "初始试听文本": "「今天要测验的子弟不少。」\n「成绩如何，碑上会写得清清楚楚。」\n「念到名字的，就上前触摸石碑。」\n表演要求：三句保持同一声音身份，逐句由平铺到强调再到指令感，情绪递进，不改变基础声线。"
+      },
+      "prompt": "独立声音资产；声音主人：中年测验员。核心声音身份：中低音中年男声，胸腔共鸣为主，吐字平板干脆，语调起伏小；不是青年亮嗓，不是苍老沙哑声。以干净单人干声从零建立固定声纹；无配乐、环境音、混响或设备滤波。"
+    },
+    {
+      "id": "v-crowd",
+      "kind": "audio",
+      "role": "voice",
+      "status": "planned",
+      "character_id": "crowd",
+      "name": "围观族人_群声参考",
+      "asset_profile": {
+        "类型": "声音资产",
+        "用途": "声音参考",
+        "对应人物": "围观族人",
+        "声音年龄": "混合人群声部，由十余岁至四五十岁的男女族人声线构成",
+        "语言": "标准自然普通话",
+        "核心声音身份": "由多名男女族人声线松散叠合构成的人群声部，声线间有真实人群的高低参差与先后错落；不是单人独白声，也不是整齐划一的合唱。核心辨识特征：多声线错落叠合、真实松散的人群质感。",
+        "发声与语言习惯": "多以议论、起哄、附和的节奏出现，句与句之间自然交叠；语速中等；咬字随口语松散；音量随围观情绪起伏。",
+        "角色情绪表达边界": "嘲讽时语调刻薄上扬；惋惜时低缓拖长；羡慕时热络明快；敬畏时压低放轻；起哄时嘈杂放大。所有变化属于群体表演变化，不改变人群声部的松散构成。",
+        "声音一致性约束": "所有后续现场对白、内心独白与画外音均使用同一声音身份；保持登记的声纹要点；禁止成熟化、幼态化、过度沙哑、机械音、声纹漂移、背景音乐与混响。",
+        "初始参考音频生成要求": "从零建立该声音身份的单人纯人声生成要求，不依赖已有参考音频；录音要求：单人独白；干净自然的近距离录音；无背景音乐、无环境音；无混响、无设备滤波；不添加其他人物声音；保留自然呼吸和真实口腔发声质感。",
+        "初始试听文本": "「人都到齐了么？」\n「快看，又有人上前测验了。」\n「这一批年轻子弟里，不知谁最出色，谁又会出丑。」\n表演要求：群体分层干声，多声线错落接续，逐句由日常议论到起哄再到看热闹的兴味，不改变人群声部构成。"
+      },
+      "prompt": "独立声音资产；声音主人：围观族人（群体）。核心声音身份：多名男女族人声线松散叠合的人群声部，有真实人群的高低参差与先后错落；不是单人独白，不是整齐合唱。生成时按群体分层干声分层录制后松散叠合；无配乐、环境音、混响或设备滤波。"
+    }
+  ],
+  "source_lines": [
+    {
+      "id": "sl-001",
+      "start": 0,
+      "end": 7,
+      "text": "斗之力，三段！",
+      "kind": "message",
+      "audible": false,
+      "speaker_id": null,
+      "language": "Chinese",
+      "carrier": "测验魔石碑碑面"
+    },
+    {
+      "id": "sl-002",
+      "start": 8,
+      "end": 24,
+      "text": "萧炎，斗之力，三段！级别：低级！",
+      "kind": "spoken",
+      "audible": true,
+      "speaker_id": "examiner",
+      "language": "Chinese"
+    },
+    {
+      "id": "sl-003",
+      "start": 25,
+      "end": 56,
+      "text": "三段？嘿嘿，果然不出我所料，这个“天才”这一年又是在原地踏步！",
+      "kind": "spoken",
+      "audible": true,
+      "speaker_id": "crowd",
+      "language": "Chinese"
+    },
+    {
+      "id": "sl-004",
+      "start": 57,
+      "end": 75,
+      "text": "哎，这废物真是把家族的脸都给丢光了。",
+      "kind": "spoken",
+      "audible": true,
+      "speaker_id": "crowd",
+      "language": "Chinese"
+    },
+    {
+      "id": "sl-005",
+      "start": 76,
+      "end": 111,
+      "text": "要不是族长是他爹，这种废物早被赶出家族自生自灭了，哪还有机会白吃白喝。",
+      "kind": "spoken",
+      "audible": true,
+      "speaker_id": "crowd",
+      "language": "Chinese"
+    },
+    {
+      "id": "sl-006",
+      "start": 112,
+      "end": 142,
+      "text": "唉，昔年那名闻乌坦城的天才少年，如今怎么落魄成这般模样了啊？",
+      "kind": "spoken",
+      "audible": true,
+      "speaker_id": "crowd",
+      "language": "Chinese"
+    },
+    {
+      "id": "sl-007",
+      "start": 143,
+      "end": 168,
+      "text": "谁知道呢，或许做了什么亏心事，惹得神灵降怒了吧……",
+      "kind": "spoken",
+      "audible": true,
+      "speaker_id": "crowd",
+      "language": "Chinese"
+    },
+    {
+      "id": "sl-008",
+      "start": 169,
+      "end": 220,
+      "text": "这些人，都如此刻薄势力吗？或许是因为三年前，他们曾在我面前露出过最谦卑的笑容，如今，想要讨还回去吧……",
+      "kind": "inner",
+      "audible": true,
+      "speaker_id": "xiaoyan",
+      "language": "Chinese"
+    },
+    {
+      "id": "sl-009",
+      "start": 221,
+      "end": 228,
+      "text": "下一个，萧媚！",
+      "kind": "spoken",
+      "audible": true,
+      "speaker_id": "examiner",
+      "language": "Chinese"
+    },
+    {
+      "id": "sl-010",
+      "start": 229,
+      "end": 236,
+      "text": "斗之气：七段！",
+      "kind": "message",
+      "audible": false,
+      "speaker_id": null,
+      "language": "Chinese",
+      "carrier": "测验魔石碑碑面"
+    },
+    {
+      "id": "sl-011",
+      "start": 237,
+      "end": 253,
+      "text": "萧媚，斗之气：七段！级别：高级！",
+      "kind": "spoken",
+      "audible": true,
+      "speaker_id": "examiner",
+      "language": "Chinese"
+    },
+    {
+      "id": "sl-012",
+      "start": 254,
+      "end": 256,
+      "text": "耶！",
+      "kind": "spoken",
+      "audible": true,
+      "speaker_id": "xiaomei",
+      "language": "Chinese"
+    },
+    {
+      "id": "sl-013",
+      "start": 257,
+      "end": 295,
+      "text": "啧啧，七段斗之气，真了不起，照这进度，用不了三年她就能成为真正的斗者了吧……",
+      "kind": "spoken",
+      "audible": true,
+      "speaker_id": "crowd",
+      "language": "Chinese"
+    },
+    {
+      "id": "sl-014",
+      "start": 296,
+      "end": 312,
+      "text": "不愧是家族中种子级别的人物啊……",
+      "kind": "spoken",
+      "audible": true,
+      "speaker_id": "crowd",
+      "language": "Chinese"
+    },
+    {
+      "id": "sl-015",
+      "start": 313,
+      "end": 375,
+      "text": "唉……我们早就不在同一个阶层了。三年前，他还是那个十一岁便凝聚斗之气旋、家族百年之内最年轻的斗者……意气风发的天才少年啊……",
+      "kind": "inner",
+      "audible": true,
+      "speaker_id": "xiaomei",
+      "language": "Chinese"
+    },
+    {
+      "id": "sl-016",
+      "start": 376,
+      "end": 384,
+      "text": "下一个，萧薰儿！",
+      "kind": "spoken",
+      "audible": true,
+      "speaker_id": "examiner",
+      "language": "Chinese"
+    },
+    {
+      "id": "sl-017",
+      "start": 385,
+      "end": 398,
+      "text": "斗之气：九段！级别：高级！",
+      "kind": "message",
+      "audible": false,
+      "speaker_id": null,
+      "language": "Chinese",
+      "carrier": "测验魔石碑碑面"
+    },
+    {
+      "id": "sl-018",
+      "start": 399,
+      "end": 434,
+      "text": "竟然到九段了，真是恐怖！家族中年轻一辈的第一人，恐怕非薰儿小姐莫属了。",
+      "kind": "spoken",
+      "audible": true,
+      "speaker_id": "crowd",
+      "language": "Chinese"
+    },
+    {
+      "id": "sl-019",
+      "start": 435,
+      "end": 481,
+      "text": "薰儿小姐，半年之后您便能凝聚斗气之旋；若成功，您将以十四岁成为萧家百年内的第二位真正的斗者！",
+      "kind": "spoken",
+      "audible": true,
+      "speaker_id": "examiner",
+      "language": "Chinese"
+    },
+    {
+      "id": "sl-020",
+      "start": 482,
+      "end": 485,
+      "text": "谢谢。",
+      "kind": "spoken",
+      "audible": true,
+      "speaker_id": "xiaoxuner",
+      "language": "Chinese"
+    },
+    {
+      "id": "sl-021",
+      "start": 486,
+      "end": 491,
+      "text": "萧炎哥哥。",
+      "kind": "spoken",
+      "audible": true,
+      "speaker_id": "xiaoxuner",
+      "language": "Chinese"
+    },
+    {
+      "id": "sl-022",
+      "start": 492,
+      "end": 506,
+      "text": "我现在还有资格让你怎么叫么？",
+      "kind": "spoken",
+      "audible": true,
+      "speaker_id": "xiaoyan",
+      "language": "Chinese"
+    },
+    {
+      "id": "sl-023",
+      "start": 507,
+      "end": 543,
+      "text": "萧炎哥哥，以前你曾经与薰儿说过，要能放下，才能拿起，提放自如，是自在人！",
+      "kind": "spoken",
+      "audible": true,
+      "speaker_id": "xiaoxuner",
+      "language": "Chinese"
+    },
+    {
+      "id": "sl-024",
+      "start": 544,
+      "end": 590,
+      "text": "呵呵，自在人？我也只会说而已。你看我现在的模样，像自在人吗？而且……这世界，本来就不属于我。",
+      "kind": "spoken",
+      "audible": true,
+      "speaker_id": "xiaoyan",
+      "language": "Chinese"
+    },
+    {
+      "id": "sl-025",
+      "start": 591,
+      "end": 640,
+      "text": "萧炎哥哥，虽然并不知道你究竟是怎么回事，不过，薰儿相信，你会重新站起来，取回属于你的荣耀与尊严……",
+      "kind": "spoken",
+      "audible": true,
+      "speaker_id": "xiaoxuner",
+      "language": "Chinese"
+    },
+    {
+      "id": "sl-026",
+      "start": 641,
+      "end": 657,
+      "text": "当年的萧炎哥哥，的确很吸引人……",
+      "kind": "spoken",
+      "audible": true,
+      "speaker_id": "xiaoxuner",
+      "language": "Chinese"
+    }
+  ],
+  "segments": [
+    {
+      "id": "sg-01",
+      "scene_id": "sc-plaza",
+      "mode": "Ref2VA",
+      "duration": 12,
+      "characters": [
+        "xiaoyan",
+        "examiner"
+      ],
+      "references": [
+        {
+          "asset_id": "a-scene-plaza",
+          "role": "space"
+        },
+        {
+          "asset_id": "a-xiaoyan",
+          "role": "identity"
+        },
+        {
+          "asset_id": "a-examiner",
+          "role": "identity"
+        },
+        {
+          "asset_id": "v-examiner",
+          "role": "voice"
+        }
+      ],
+      "depends_on": [],
+      "transition": {
+        "kind": "continuous"
+      },
+      "occupancy_required": false,
+      "entry_state": {
+        "characters": {
+          "xiaoyan": {
+            "posture": "standing",
+            "position": "队伍前排",
+            "seat": null,
+            "holds": []
+          },
+          "examiner": {
+            "posture": "standing",
+            "position": "魔石碑旁",
+            "seat": null,
+            "holds": []
+          }
+        },
+        "seats": {},
+        "props": {}
+      },
+      "exit_state": {
+        "characters": {
+          "xiaoyan": {
+            "posture": "standing",
+            "position": "队伍前排",
+            "seat": null,
+            "holds": []
+          },
+          "examiner": {
+            "posture": "standing",
+            "position": "魔石碑旁",
+            "seat": null,
+            "holds": []
+          }
+        },
+        "seats": {},
+        "props": {}
+      },
+      "events": [],
+      "visible_instances": [],
+      "dialogue": [
+        {
+          "line_id": "sl-001",
+          "text": "斗之力，三段！",
+          "channel": "on_screen_text",
+          "start": 0.5,
+          "end": 3.5,
+          "delivery": "碑面发光大字浮现，在场众人可见"
+        },
+        {
+          "line_id": "sl-002",
+          "text": "萧炎，斗之力，三段！级别：低级！",
+          "channel": "diegetic",
+          "start": 4.0,
+          "end": 8.5,
+          "delivery": "漠然公布，语调平板，不带情绪",
+          "estimated_seconds": 4.3,
+          "voice_id": "v-examiner"
+        }
+      ],
+      "sequence_plan": {
+        "sequence_id": "seq-001",
+        "dramatic_event": "测验魔石碑亮出萧炎的斗之力三段，测验员漠然公布低级评级，萧炎掐痛掌心强自承受。",
+        "source_scope": "制作稿第1-2句：碑面文字与测验员公布。",
+        "trigger": "测验进行到萧炎，魔石碑显出成绩。",
+        "goal_or_conflict": "萧炎承受当众公布的低级评级。",
+        "progression": "碑面亮字→萧炎掐掌心特写→测验员公布→萧炎抬眼自嘲。",
+        "turning_point": "低级评级当众公布，全场目光聚焦萧炎。",
+        "outcome": "公布完毕，萧炎成为全场焦点。",
+        "continuity_in": "测验进行中，人群围拢在魔石碑前，萧炎立于队伍前排，测验员立于碑旁持名册。",
+        "visible_opening_action": "漆黑碑身骤然亮起，浮现斗之力三段的发光大字，萧炎指甲掐进掌心。",
+        "visible_outgoing_action": "测验员公布完毕，镜头摇回萧炎缓缓抬眼、唇角自嘲。",
+        "continuity_out": "萧炎仍立于队伍前排，碑面字样与低级评级已被全场听见。",
+        "dialogue_bundle": "测验员公布萧炎成绩；碑面文字由画面承载。",
+        "dialogue_line_ids": [
+          "sl-001",
+          "sl-002"
+        ],
+        "duration_basis": "公布台词约十五字按漠然平板语速约四秒半；碑文阅读约三秒；掐掌心与抬眼反应合计约四秒；合计约十二秒。",
+        "camera_note": "碑前中近景起幅接碑旁测验员中景，一个切点。",
+        "soundscape_note": "广场人声嗡嗡低噪，碑面发光的轻微嗡鸣；公布前人群只有低低的嗡声。",
+        "boundary_before": {
+          "reason_code": "scene_opening"
+        }
+      },
+      "prompt": {
+        "visual": "漆黑碑身骤然亮起，浮现斗之力三段的发光大字，萧炎指甲掐进掌心。",
+        "camera": "碑前中近景起幅接碑旁测验员中景，一个切点。",
+        "soundscape": "广场人声嗡嗡低噪，碑面发光的轻微嗡鸣；公布前人群只有低低的嗡声。",
+        "music": "N/A",
+        "h3_detailed_description": "画面采用实景仙侠真人电影质感：自然日光、真实布料与皮肤质感，低饱和古典色调，焦点干净。\n[Shot 1] 白天的<Subject 1>（引自<Picture 1>），石砌广场上人群围拢在漆黑的测验魔石碑前。碑身骤然亮起，浮现\"斗之力，三段！\"的刺眼发光大字。队伍前排的<Subject 2>（引自<Picture 2>）——清瘦布衣少年萧炎望着碑面，面无表情，特写可见他的指甲因大力深深掐进掌心，指节发白。\n[Shot 2] At 00:04.000, the camera cuts to 碑旁<Subject 3>（引自<Picture 3>）的中景：灰袍中年测验员低头扫了一眼碑面信息，抬起头面向人群，以<Audio 1>漠然平板的语调公布：(S4) says: <d>[Chinese] 萧炎，斗之力，三段！级别：低级！</d>\n话音落下，镜头缓缓摇回队伍前排的<Subject 2>，少年缓缓抬眼，唇角挂起一抹自嘲。"
+      }
+    },
+    {
+      "id": "sg-02",
+      "scene_id": "sc-plaza",
+      "mode": "Ref2VA",
+      "duration": 11,
+      "characters": [
+        "xiaoyan",
+        "crowd"
+      ],
+      "references": [
+        {
+          "asset_id": "a-scene-plaza",
+          "role": "space"
+        },
+        {
+          "asset_id": "a-xiaoyan",
+          "role": "identity"
+        },
+        {
+          "asset_id": "v-crowd",
+          "role": "voice"
+        }
+      ],
+      "depends_on": [],
+      "transition": {
+        "kind": "continuous"
+      },
+      "occupancy_required": false,
+      "entry_state": {
+        "characters": {
+          "xiaoyan": {
+            "posture": "standing",
+            "position": "队伍前排",
+            "seat": null,
+            "holds": []
+          }
+        },
+        "seats": {},
+        "props": {}
+      },
+      "exit_state": {
+        "characters": {
+          "xiaoyan": {
+            "posture": "standing",
+            "position": "队伍前排",
+            "seat": null,
+            "holds": []
+          }
+        },
+        "seats": {},
+        "props": {}
+      },
+      "events": [],
+      "visible_instances": [],
+      "dialogue": [
+        {
+          "line_id": "sl-003",
+          "text": "三段？嘿嘿，果然不出我所料，这个“天才”这一年又是在原地踏步！",
+          "channel": "diegetic",
+          "start": 0.0,
+          "end": 6.5,
+          "delivery": "刻薄上扬，带头起哄",
+          "estimated_seconds": 6.3,
+          "voice_id": "v-crowd"
+        },
+        {
+          "line_id": "sl-004",
+          "text": "哎，这废物真是把家族的脸都给丢光了。",
+          "channel": "diegetic",
+          "start": 6.5,
+          "end": 10.8,
+          "delivery": "摇头附和，加重贬损",
+          "estimated_seconds": 4.2,
+          "voice_id": "v-crowd"
+        }
+      ],
+      "sequence_plan": {
+        "sequence_id": "seq-002",
+        "dramatic_event": "广场人群对萧炎的成绩发起第一轮嘲讽，讥他原地踏步、丢尽家族颜面。",
+        "source_scope": "制作稿第3-4句：人群嘲讽两声。",
+        "trigger": "测验员公布完毕，话音在人群里炸开。",
+        "goal_or_conflict": "族人借机踩低萧炎，发泄看热闹的兴味。",
+        "progression": "骚动骤起→族人甲刻薄讥讽→哄笑四起→族人乙贬损附和。",
+        "turning_point": "废物之讥出口，羞辱落到明面上。",
+        "outcome": "嘲讽声浪未歇，移交下一轮更重的踩低。",
+        "continuity_in": "萧炎立于队伍前排承受目光，人群环形围拢。",
+        "visible_opening_action": "人群前排锦衣子弟斜睨队伍前排，率先开口讥讽。",
+        "visible_outgoing_action": "族人乙贬损话音落定，四周哄笑荡开未散。",
+        "continuity_out": "人群情绪已被点燃，议论声持续。",
+        "dialogue_bundle": "族人甲与族人乙的两句嘲讽，人群声部先后接续。",
+        "dialogue_line_ids": [
+          "sl-003",
+          "sl-004"
+        ],
+        "duration_basis": "两句嘲讽约四十四字按人群快口语速约十秒，加哄笑与反应余量约一秒；合计约十一秒。",
+        "camera_note": "碑前平视中景为主，前景人群层次分明。",
+        "soundscape_note": "公布话音落下前人群只有低低的嗡声，随后嘲讽与哄笑骤起；萧炎方向保持安静的反衬。",
+        "boundary_before": {
+          "reason_code": "project_duration_cap",
+          "reason_detail": "与第1段同属萧炎受辱这一连续事件，合并后合计约二十三秒，超过项目十五秒上限，碑文阅读与公布台词已占满第1段窗口。",
+          "combined_estimated_seconds": 23,
+          "merge_review": {
+            "same_scene": true,
+            "same_time": true,
+            "same_goal": true,
+            "causal_continuity": true,
+            "dialogue_continuity": true,
+            "emotional_continuity": true,
+            "merge_attempt": "曾把碑前特写与测验员公布顺延进嘲讽声浪连成一镜完成，但两段合计约二十三秒超出十五秒上限，人群骚动的独立声部也需要自己的声音窗口。"
+          }
+        }
+      },
+      "prompt": {
+        "visual": "人群前排锦衣子弟斜睨队伍前排，率先开口讥讽。",
+        "camera": "碑前平视中景为主，前景人群层次分明。",
+        "soundscape": "公布话音落下前人群只有低低的嗡声，随后嘲讽与哄笑骤起；萧炎方向保持安静的反衬。",
+        "music": "N/A",
+        "h3_detailed_description": "[Shot 1] <Subject 1>（引自<Picture 1>）里人群骚动骤起，嘲讽声压过其余议论。前排一名锦衣子弟斜睨着画面下缘<Subject 2>（引自<Picture 2>）的萧炎背影，以<Audio 1>群声中得意的男声带头开口：(S5) says: <d>[Chinese] 三段？嘿嘿，果然不出我所料，这个“天才”这一年又是在原地踏步！</d>\n周围荡开一片哄笑。人群中另一人摇头接腔，仍以<Audio 1>群声中贬损的男声说：(S5) says: <d>[Chinese] 哎，这废物真是把家族的脸都给丢光了。</d>\n哄笑未散，<Subject 2>的萧炎背影在画面下缘一动不动。"
+      }
+    },
+    {
+      "id": "sg-03",
+      "scene_id": "sc-plaza",
+      "mode": "Ref2VA",
+      "duration": 12,
+      "characters": [
+        "xiaoyan",
+        "crowd"
+      ],
+      "references": [
+        {
+          "asset_id": "a-scene-plaza",
+          "role": "space"
+        },
+        {
+          "asset_id": "a-xiaoyan",
+          "role": "identity"
+        },
+        {
+          "asset_id": "v-crowd",
+          "role": "voice"
+        }
+      ],
+      "depends_on": [],
+      "transition": {
+        "kind": "continuous"
+      },
+      "occupancy_required": false,
+      "entry_state": {
+        "characters": {
+          "xiaoyan": {
+            "posture": "standing",
+            "position": "队伍前排",
+            "seat": null,
+            "holds": []
+          }
+        },
+        "seats": {},
+        "props": {}
+      },
+      "exit_state": {
+        "characters": {
+          "xiaoyan": {
+            "posture": "standing",
+            "position": "队伍前排",
+            "seat": null,
+            "holds": []
+          }
+        },
+        "seats": {},
+        "props": {}
+      },
+      "events": [],
+      "visible_instances": [],
+      "dialogue": [
+        {
+          "line_id": "sl-005",
+          "text": "要不是族长是他爹，这种废物早被赶出家族自生自灭了，哪还有机会白吃白喝。",
+          "channel": "diegetic",
+          "start": 0.0,
+          "end": 9.0,
+          "delivery": "高声踩低，引人哄笑",
+          "estimated_seconds": 8.6,
+          "voice_id": "v-crowd"
+        }
+      ],
+      "sequence_plan": {
+        "sequence_id": "seq-003",
+        "dramatic_event": "嘲讽升级，族人直指萧炎靠父亲庇护才能留在家族白吃白喝。",
+        "source_scope": "制作稿第5句：人群嘲讽第三声。",
+        "trigger": "前一轮哄笑未散，踩低的火气继续上头。",
+        "goal_or_conflict": "族人要把萧炎贬到家族边缘人的位置。",
+        "progression": "族人丙高声翻出庇护之说→附和哄笑→萧炎攥拳。",
+        "turning_point": "白吃白喝的指控出口，羞辱分量加重。",
+        "outcome": "指控落地，人群兴味正浓，把惋惜声留给下段。",
+        "continuity_in": "萧炎立于队伍前排，人群围拢。",
+        "visible_opening_action": "人群左侧一名子弟抱着手臂高声开口。",
+        "visible_outgoing_action": "指控话音落定，哄笑更响，萧炎的手在袖中攥紧。",
+        "continuity_out": "人群情绪高涨，惋惜与揣测未出。",
+        "dialogue_bundle": "族人丙的指控台词，人群声部。",
+        "dialogue_line_ids": [
+          "sl-005"
+        ],
+        "duration_basis": "指控约三十四字按人群高声语速约八秒半，加哄笑与攥拳反应约三秒；合计约十二秒。",
+        "camera_note": "人群左侧半身中景起幅，落回萧炎袖中攥拳特写。",
+        "soundscape_note": "嘲讽哄笑持续，音量比上段更放肆。",
+        "boundary_before": {
+          "reason_code": "project_duration_cap",
+          "reason_detail": "与第2段同属一轮连续嘲讽事件，合并后合计约二十三秒，超过项目十五秒上限，两句贬损加一句指控的人群声部无法装进同一窗口。",
+          "combined_estimated_seconds": 23,
+          "merge_review": {
+            "same_scene": true,
+            "same_time": true,
+            "same_goal": true,
+            "causal_continuity": true,
+            "dialogue_continuity": true,
+            "emotional_continuity": true,
+            "merge_attempt": "考虑用同一构图前后景调度把族人乙的贬损与族人丙的指控并进一段连续接腔，但合计约二十三秒仍超上限，群体声部必须分两个声音窗口才不吞字。"
+          }
+        }
+      },
+      "prompt": {
+        "visual": "人群左侧一名子弟抱着手臂高声开口。",
+        "camera": "人群左侧半身中景起幅，落回萧炎袖中攥拳特写。",
+        "soundscape": "嘲讽哄笑持续，音量比上段更放肆。",
+        "music": "N/A",
+        "h3_detailed_description": "[Shot 1] <Subject 1>（引自<Picture 1>）的嘲讽声浪未歇。人群左侧一名子弟抱着手臂，以<Audio 1>群声中高声踩低的男声说：(S5) says: <d>[Chinese] 要不是族长是他爹，这种废物早被赶出家族自生自灭了，哪还有机会白吃白喝。</d>\n四周响起更放肆的附和哄笑。画面下缘，<Subject 2>（引自<Picture 2>）的萧炎垂在袖中的手缓缓攥紧。"
+      }
+    },
+    {
+      "id": "sg-04",
+      "scene_id": "sc-plaza",
+      "mode": "Ref2VA",
+      "duration": 14,
+      "characters": [
+        "xiaoyan",
+        "crowd"
+      ],
+      "references": [
+        {
+          "asset_id": "a-scene-plaza",
+          "role": "space"
+        },
+        {
+          "asset_id": "a-xiaoyan",
+          "role": "identity"
+        },
+        {
+          "asset_id": "v-crowd",
+          "role": "voice"
+        }
+      ],
+      "depends_on": [],
+      "transition": {
+        "kind": "continuous"
+      },
+      "occupancy_required": false,
+      "entry_state": {
+        "characters": {
+          "xiaoyan": {
+            "posture": "standing",
+            "position": "队伍前排",
+            "seat": null,
+            "holds": []
+          }
+        },
+        "seats": {},
+        "props": {}
+      },
+      "exit_state": {
+        "characters": {
+          "xiaoyan": {
+            "posture": "standing",
+            "position": "队伍前排",
+            "seat": null,
+            "holds": []
+          }
+        },
+        "seats": {},
+        "props": {}
+      },
+      "events": [],
+      "visible_instances": [],
+      "dialogue": [
+        {
+          "line_id": "sl-006",
+          "text": "唉，昔年那名闻乌坦城的天才少年，如今怎么落魄成这般模样了啊？",
+          "channel": "diegetic",
+          "start": 0.0,
+          "end": 7.0,
+          "delivery": "苍老低缓的惋惜轻叹",
+          "estimated_seconds": 6.7,
+          "voice_id": "v-crowd"
+        },
+        {
+          "line_id": "sl-007",
+          "text": "谁知道呢，或许做了什么亏心事，惹得神灵降怒了吧……",
+          "channel": "diegetic",
+          "start": 7.0,
+          "end": 12.4,
+          "delivery": "阴阳怪气地压低嗓子",
+          "estimated_seconds": 5.2,
+          "voice_id": "v-crowd"
+        }
+      ],
+      "sequence_plan": {
+        "sequence_id": "seq-004",
+        "dramatic_event": "人群由嘲讽转为惋惜与揣测，感叹昔日天才落魄，萧炎呼吸急促、缓缓抬头。",
+        "source_scope": "制作稿第6-7句：惋惜与揣测两声。",
+        "trigger": "嘲讽够多了，人群口风转向昔年天才的感慨。",
+        "goal_or_conflict": "族人感慨天才陨落，揣测落魄缘由。",
+        "progression": "族人丁苍老惋惜→同伴对视→族人戊阴阳怪气揣测→萧炎呼吸急促、缓缓抬头。",
+        "turning_point": "亏心事之说出，把羞辱推向诛心。",
+        "outcome": "揣测落地，萧炎抬头直面人群，把回应交给内心声。",
+        "continuity_in": "萧炎立于队伍前排，人群围拢议论。",
+        "visible_opening_action": "一名年长族人望着队伍前排苍老低叹。",
+        "visible_outgoing_action": "萧炎缓缓抬头，清秀稚嫩的脸庞转向人群。",
+        "continuity_out": "人群议论声渐低，萧炎已抬起头来。",
+        "dialogue_bundle": "族人丁的惋惜与族人戊的揣测，人群声部先后接续。",
+        "dialogue_line_ids": [
+          "sl-006",
+          "sl-007"
+        ],
+        "duration_basis": "两句约五十一字按人群语速约十二秒，加抬头反应约两秒；合计约十四秒。",
+        "camera_note": "人群半身中景起幅，切萧炎抬头近景收尾。",
+        "soundscape_note": "哄笑渐息，惋惜与低笑交替；萧炎呼吸声渐显。",
+        "boundary_before": {
+          "reason_code": "project_duration_cap",
+          "reason_detail": "与第3段同属人群围观萧炎的连续反应事件，合并后合计约二十六秒，超过项目十五秒上限，指控、惋惜与揣测三个声部装不进同一段。",
+          "combined_estimated_seconds": 26,
+          "merge_review": {
+            "same_scene": true,
+            "same_time": true,
+            "same_goal": true,
+            "causal_continuity": true,
+            "dialogue_continuity": true,
+            "emotional_continuity": true,
+            "merge_attempt": "曾设计族人丙指控后由年长族人惋惜接腔的一镜连续对话，加萧炎抬头反应合计约二十六秒超出十五秒上限，抬头特写只能移入本段作为出口。"
+          }
+        }
+      },
+      "prompt": {
+        "visual": "一名年长族人望着队伍前排苍老低叹。",
+        "camera": "人群半身中景起幅，切萧炎抬头近景收尾。",
+        "soundscape": "哄笑渐息，惋惜与低笑交替；萧炎呼吸声渐显。",
+        "music": "N/A",
+        "h3_detailed_description": "[Shot 1] <Subject 1>（引自<Picture 1>）里，一名年长族人望着画面下缘<Subject 2>（引自<Picture 2>）的萧炎，以<Audio 1>群声中苍老低缓的男声惋惜道：(S5) says: <d>[Chinese] 唉，昔年那名闻乌坦城的天才少年，如今怎么落魄成这般模样了啊？</d>\n身旁同伴与他对视一眼，摇头不语。\n[Shot 2] At 00:07.000, the camera cuts to 人群另一侧的半身镜头：一名子弟撇着嘴，以<Audio 1>群声中阴阳怪气、压低嗓子的男声接话：(S5) says: <d>[Chinese] 谁知道呢，或许做了什么亏心事，惹得神灵降怒了吧……</d>\n低笑在四周荡开。画面切向队伍前排，<Subject 2>的萧炎胸口起伏、呼吸微微急促，缓缓抬起头来，露出一张清秀稚嫩的脸庞，漆黑的眸子木然扫过周围嘲讽的同龄人。"
+      }
+    },
+    {
+      "id": "sg-05",
+      "scene_id": "sc-plaza",
+      "mode": "Ref2VA",
+      "duration": 14,
+      "characters": [
+        "xiaoyan"
+      ],
+      "references": [
+        {
+          "asset_id": "a-scene-plaza",
+          "role": "space"
+        },
+        {
+          "asset_id": "a-xiaoyan",
+          "role": "identity"
+        },
+        {
+          "asset_id": "v-xiaoyan",
+          "role": "voice"
+        }
+      ],
+      "depends_on": [],
+      "transition": {
+        "kind": "continuous"
+      },
+      "occupancy_required": false,
+      "entry_state": {
+        "characters": {
+          "xiaoyan": {
+            "posture": "standing",
+            "position": "队伍前排",
+            "seat": null,
+            "holds": []
+          }
+        },
+        "seats": {},
+        "props": {}
+      },
+      "exit_state": {
+        "characters": {
+          "xiaoyan": {
+            "posture": "standing",
+            "position": "队伍最后一排",
+            "seat": null,
+            "holds": []
+          }
+        },
+        "seats": {},
+        "props": {}
+      },
+      "events": [
+        {
+          "at": 10.0,
+          "kind": "walk",
+          "reason": "萧炎苦涩一笑，落寞转身，穿过人群走回队伍最后一排。",
+          "changes": [
+            {
+              "path": "characters.xiaoyan.position",
+              "from": "队伍前排",
+              "to": "队伍最后一排"
+            }
+          ]
+        }
+      ],
+      "visible_instances": [],
+      "dialogue": [
+        {
+          "line_id": "sl-008",
+          "text": "这些人，都如此刻薄势力吗？或许是因为三年前，他们曾在我面前露出过最谦卑的笑容，如今，想要讨还回去吧……",
+          "channel": "inner_voice",
+          "start": 0.5,
+          "end": 10.0,
+          "delivery": "萧炎内心声，双唇保持闭合，苦涩压抑",
+          "estimated_seconds": 9.2,
+          "voice_id": "v-xiaoyan"
+        }
+      ],
+      "sequence_plan": {
+        "sequence_id": "seq-005",
+        "dramatic_event": "萧炎压下内心苦涩的自问与对众人讨还讥笑的猜测，落寞转身走回队伍最后一排。",
+        "source_scope": "制作稿第8句：萧炎内心独白。",
+        "trigger": "抬眼扫过嘲讽的人群，旧日谦卑与今日讥笑的对照涌上心头。",
+        "goal_or_conflict": "萧炎要在心里消化这份落差，不让它显在脸上。",
+        "progression": "垂眼近景→内心声自问与猜测→苦涩一笑→转身走回队尾全景。",
+        "turning_point": "内心声给出了他对刻薄的原谅式解释，自嘲更深。",
+        "outcome": "孤单身影归于队伍最后一排，受辱事件收束。",
+        "continuity_in": "萧炎立于队伍前排，人群议论未息。",
+        "visible_opening_action": "近景里萧炎垂着眼，呼吸微促，内心声响起。",
+        "visible_outgoing_action": "萧炎转身走出画面边缘，走向队伍最后一排。",
+        "continuity_out": "萧炎立于队伍最后一排，人群议论声仍在。",
+        "dialogue_bundle": "萧炎内心声独白一段，萧炎声部。",
+        "dialogue_line_ids": [
+          "sl-008"
+        ],
+        "duration_basis": "内心独白约四十二字按偏慢语速约九秒；转身走位全景约四秒；合计约十四秒。",
+        "camera_note": "萧炎近景起幅，切全景走位收尾。",
+        "soundscape_note": "人群议论压低成背景底噪，萧炎呼吸声与内心声清晰。",
+        "boundary_before": {
+          "reason_code": "project_duration_cap",
+          "reason_detail": "与第4段同属萧炎承受羞辱的连续过程，合并后合计约二十八秒，超过项目十五秒上限，内心声与抬头反应只能分段承载。",
+          "combined_estimated_seconds": 28,
+          "merge_review": {
+            "same_scene": true,
+            "same_time": true,
+            "same_goal": true,
+            "causal_continuity": true,
+            "dialogue_continuity": true,
+            "emotional_continuity": true,
+            "merge_attempt": "曾把萧炎内心声接在抬头特写之后同段完成，但两段合计约二十八秒远超十五秒上限，内心声落定后还需要独立的全景走位镜头交接队尾位置。"
+          }
+        }
+      },
+      "prompt": {
+        "visual": "近景里萧炎垂着眼，呼吸微促，内心声响起。",
+        "camera": "萧炎近景起幅，切全景走位收尾。",
+        "soundscape": "人群议论压低成背景底噪，萧炎呼吸声与内心声清晰。",
+        "music": "N/A",
+        "h3_detailed_description": "[Shot 1] <Subject 1>（引自<Picture 1>）里的人群议论压成低低的底噪。近景对准<Subject 2>（引自<Picture 2>）的萧炎，他垂着眼，呼吸微促。作为内心声，<Subject 2>（S1）使用<Audio 1>清薄微哑的少年音，双唇保持闭合，不做口型，苦涩压抑地说：(S1) says: <d>[Chinese] 这些人，都如此刻薄势力吗？或许是因为三年前，他们曾在我面前露出过最谦卑的笑容，如今，想要讨还回去吧……</d>\n内心声落定，他嘴角的自嘲更加苦涩。\n[Shot 2] At 00:10.000, the camera cuts to 广场全景：<Subject 1>的人声继续，萧炎落寞地转身，穿过议论的人群，安静地走回队伍最后一排，孤单的身影与周围的世界格格不入。"
+      }
+    },
+    {
+      "id": "sg-06",
+      "scene_id": "sc-plaza",
+      "mode": "Ref2VA",
+      "duration": 14,
+      "characters": [
+        "xiaomei",
+        "examiner"
+      ],
+      "references": [
+        {
+          "asset_id": "a-scene-plaza",
+          "role": "space"
+        },
+        {
+          "asset_id": "a-xiaomei",
+          "role": "identity"
+        },
+        {
+          "asset_id": "a-examiner",
+          "role": "identity"
+        },
+        {
+          "asset_id": "v-examiner",
+          "role": "voice"
+        },
+        {
+          "asset_id": "v-xiaomei",
+          "role": "voice"
+        }
+      ],
+      "depends_on": [],
+      "transition": {
+        "kind": "continuous"
+      },
+      "occupancy_required": false,
+      "entry_state": {
+        "characters": {
+          "xiaomei": {
+            "posture": "standing",
+            "position": "人群中",
+            "seat": null,
+            "holds": []
+          },
+          "examiner": {
+            "posture": "standing",
+            "position": "魔石碑旁",
+            "seat": null,
+            "holds": []
+          }
+        },
+        "seats": {},
+        "props": {}
+      },
+      "exit_state": {
+        "characters": {
+          "xiaomei": {
+            "posture": "standing",
+            "position": "魔石碑前",
+            "seat": null,
+            "holds": []
+          },
+          "examiner": {
+            "posture": "standing",
+            "position": "魔石碑旁",
+            "seat": null,
+            "holds": []
+          }
+        },
+        "seats": {},
+        "props": {}
+      },
+      "events": [
+        {
+          "at": 2.0,
+          "kind": "walk",
+          "reason": "萧媚从人群中快步跑出，行至魔石碑前贴碑闭眼。",
+          "changes": [
+            {
+              "path": "characters.xiaomei.position",
+              "from": "人群中",
+              "to": "魔石碑前"
+            }
+          ]
+        }
+      ],
+      "visible_instances": [],
+      "dialogue": [
+        {
+          "line_id": "sl-009",
+          "text": "下一个，萧媚！",
+          "channel": "diegetic",
+          "start": 0.0,
+          "end": 2.0,
+          "delivery": "清声点名",
+          "estimated_seconds": 1.7,
+          "voice_id": "v-examiner"
+        },
+        {
+          "line_id": "sl-010",
+          "text": "斗之气：七段！",
+          "channel": "on_screen_text",
+          "start": 2.0,
+          "end": 5.0,
+          "delivery": "碑面发光大字浮现，在场众人可见"
+        },
+        {
+          "line_id": "sl-011",
+          "text": "萧媚，斗之气：七段！级别：高级！",
+          "channel": "diegetic",
+          "start": 5.0,
+          "end": 9.5,
+          "delivery": "漠然公布成绩",
+          "estimated_seconds": 4.2,
+          "voice_id": "v-examiner"
+        },
+        {
+          "line_id": "sl-012",
+          "text": "耶！",
+          "channel": "diegetic",
+          "start": 9.8,
+          "end": 11.0,
+          "delivery": "清亮雀跃的欢呼",
+          "estimated_seconds": 0.7,
+          "voice_id": "v-xiaomei"
+        }
+      ],
+      "sequence_plan": {
+        "sequence_id": "seq-006",
+        "dramatic_event": "测验员点名萧媚，萧媚触碑测出斗之气七段高级，雀跃应声。",
+        "source_scope": "制作稿第9-12句：点名、碑文、公布与应声。",
+        "trigger": "萧炎回到队尾，测验继续，轮到萧媚。",
+        "goal_or_conflict": "萧媚要在众人面前测出好成绩。",
+        "progression": "点名→萧媚跑出触碑闭眼→碑亮七段→公布高级→萧媚欢呼得意。",
+        "turning_point": "七段高级的成绩公布，萧媚得偿所望。",
+        "outcome": "萧媚立于碑前满面得意，移交人群羡慕反应。",
+        "continuity_in": "萧炎已回队尾，萧媚在人群中候测，测验员立于碑旁。",
+        "visible_opening_action": "测验员清声点名萧媚，一名黄裙少女从人群中快步跑出。",
+        "visible_outgoing_action": "萧媚睁眼轻快应声，脸颊扬起得意的笑容。",
+        "continuity_out": "萧媚立于魔石碑前，碑面字样与成绩已被全场听见。",
+        "dialogue_bundle": "测验员点名与公布两声、萧媚欢呼一声；碑面文字由画面承载。",
+        "dialogue_line_ids": [
+          "sl-009",
+          "sl-010",
+          "sl-011",
+          "sl-012"
+        ],
+        "duration_basis": "点名约七字一秒半；碑文阅读约三秒；公布约十五字四秒；欢呼一声约一秒；跑位触碑与反应约四秒；合计约十四秒。",
+        "camera_note": "碑前中景接萧媚跑位跟拍，切测验员中景公布。",
+        "soundscape_note": "人群议论声随点名骤小，落针可闻的期待感；碑面发光嗡鸣。",
+        "boundary_before": {
+          "reason_code": "previous_event_completed",
+          "reason_detail": "萧炎受辱事件已随他走回队伍最后一排收束，测验员点名萧媚开启的是全新人物的测验事件，前后目标与情绪重心不同，不宜硬接。",
+          "merge_review": {
+            "same_scene": true,
+            "same_time": true,
+            "same_goal": false,
+            "causal_continuity": true,
+            "dialogue_continuity": false,
+            "emotional_continuity": false,
+            "merge_attempt": "曾考虑让萧炎走回队尾的全景顺势接测验员点名萧媚，但萧炎受辱事件已在回到队尾时完成，点名开启萧媚测验这一全新事件，前后目标不同，合并会让两个事件挤在一段里互相削弱。"
+          }
+        }
+      },
+      "prompt": {
+        "visual": "测验员清声点名萧媚，一名黄裙少女从人群中快步跑出。",
+        "camera": "碑前中景接萧媚跑位跟拍，切测验员中景公布。",
+        "soundscape": "人群议论声随点名骤小，落针可闻的期待感；碑面发光嗡鸣。",
+        "music": "N/A",
+        "h3_detailed_description": "[Shot 1] <Subject 1>（引自<Picture 1>）的注意力转向队伍。碑旁的<Subject 3>（引自<Picture 3>）灰袍测验员翻看名册，以<Audio 1>清声点名：(S4) says: <d>[Chinese] 下一个，萧媚！</d>\n喧闹声顿时小了许多。人群中快步跑出一名黄裙少女——<Subject 2>（引自<Picture 2>）的萧媚，她小跑至碑前，小手轻车熟路地贴上漆黑碑身，缓缓闭眼。碑面光芒亮起，浮现\"斗之气：七段！\"的发光字样。\n[Shot 2] At 00:05.000, the camera cuts to <Subject 3>（引自<Picture 3>）的中景：测验员看向碑面信息，以<Audio 1>漠然公布：(S4) says: <d>[Chinese] 萧媚，斗之气：七段！级别：高级！</d>\n<Subject 2>睁开眼，脸颊扬起得意的笑容，轻快地以<Audio 2>清亮的少女音欢呼：(S2) says: <d>[Chinese] 耶！</d>\n她与身旁闻声围拢的姐妹笑作一团。"
+      }
+    },
+    {
+      "id": "sg-07",
+      "scene_id": "sc-plaza",
+      "mode": "Ref2VA",
+      "duration": 14,
+      "characters": [
+        "xiaomei",
+        "crowd"
+      ],
+      "references": [
+        {
+          "asset_id": "a-scene-plaza",
+          "role": "space"
+        },
+        {
+          "asset_id": "a-xiaomei",
+          "role": "identity"
+        },
+        {
+          "asset_id": "v-crowd",
+          "role": "voice"
+        }
+      ],
+      "depends_on": [],
+      "transition": {
+        "kind": "continuous"
+      },
+      "occupancy_required": false,
+      "entry_state": {
+        "characters": {
+          "xiaomei": {
+            "posture": "standing",
+            "position": "魔石碑前",
+            "seat": null,
+            "holds": []
+          }
+        },
+        "seats": {},
+        "props": {}
+      },
+      "exit_state": {
+        "characters": {
+          "xiaomei": {
+            "posture": "standing",
+            "position": "魔石碑前",
+            "seat": null,
+            "holds": []
+          }
+        },
+        "seats": {},
+        "props": {}
+      },
+      "events": [],
+      "visible_instances": [],
+      "dialogue": [
+        {
+          "line_id": "sl-013",
+          "text": "啧啧，七段斗之气，真了不起，照这进度，用不了三年她就能成为真正的斗者了吧……",
+          "channel": "diegetic",
+          "start": 0.0,
+          "end": 8.0,
+          "delivery": "热络的羡慕感叹",
+          "estimated_seconds": 7.6,
+          "voice_id": "v-crowd"
+        },
+        {
+          "line_id": "sl-014",
+          "text": "不愧是家族中种子级别的人物啊……",
+          "channel": "diegetic",
+          "start": 8.0,
+          "end": 12.0,
+          "delivery": "赞许附和",
+          "estimated_seconds": 3.6,
+          "voice_id": "v-crowd"
+        }
+      ],
+      "sequence_plan": {
+        "sequence_id": "seq-007",
+        "dramatic_event": "广场人群转而热络羡慕萧媚的天赋，萧媚笑容愈盛。",
+        "source_scope": "制作稿第13-14句：人群羡慕两声。",
+        "trigger": "七段高级的成绩在人群里传开。",
+        "goal_or_conflict": "族人夸赞种子人物的资质。",
+        "progression": "妇人热络感叹→族中长辈赞许附和→萧媚笑容愈明。",
+        "turning_point": "羡慕声坐实了萧媚的得意。",
+        "outcome": "萧媚立于碑前春风得意，把她的视线引向下段的萧炎。",
+        "continuity_in": "萧媚立于魔石碑前，人群围拢。",
+        "visible_opening_action": "人群中一名妇人拉着同伴低声感叹。",
+        "visible_outgoing_action": "萧媚立在碑前，脸上的笑容愈发明媚。",
+        "continuity_out": "人群羡慕声未歇，萧媚与姐妹笑谈。",
+        "dialogue_bundle": "妇人感叹与长辈赞许两句，人群声部。",
+        "dialogue_line_ids": [
+          "sl-013",
+          "sl-014"
+        ],
+        "duration_basis": "两句约四十八字按人群热络语速约十一秒，加反应约三秒；合计约十四秒。",
+        "camera_note": "人群分层中景接碑前萧媚反应。",
+        "soundscape_note": "羡慕声热络明快，与人群低噪交织。",
+        "boundary_before": {
+          "reason_code": "project_duration_cap",
+          "reason_detail": "与第6段同属萧媚成绩引发的连续反应事件，合并后合计约二十八秒，超过项目十五秒上限，点名、碑文、公布与羡慕声装不进同一段。",
+          "combined_estimated_seconds": 28,
+          "merge_review": {
+            "same_scene": true,
+            "same_time": true,
+            "same_goal": true,
+            "causal_continuity": true,
+            "dialogue_continuity": true,
+            "emotional_continuity": true,
+            "merge_attempt": "曾把人群羡慕声直接接在萧媚欢呼之后同段完成，但两段合计约二十八秒超出十五秒上限，群体羡慕的两个声部加公布台词无法在十五秒内排完。"
+          }
+        }
+      },
+      "prompt": {
+        "visual": "人群中一名妇人拉着同伴低声感叹。",
+        "camera": "人群分层中景接碑前萧媚反应。",
+        "soundscape": "羡慕声热络明快，与人群低噪交织。",
+        "music": "N/A",
+        "h3_detailed_description": "[Shot 1] <Subject 1>（引自<Picture 1>）里羡慕声四起。人群中一名妇人拉着同伴，以<Audio 1>群声中热络的女声感叹：(S5) says: <d>[Chinese] 啧啧，七段斗之气，真了不起，照这进度，用不了三年她就能成为真正的斗者了吧……</d>\n[Shot 2] At 00:08.000, the camera cuts to 人群另一侧的半身镜头：几名族中长辈交换着满意的眼神，以<Audio 1>群声中赞许的男声附和：(S5) says: <d>[Chinese] 不愧是家族中种子级别的人物啊……</d>\n碑前的<Subject 2>（引自<Picture 2>）萧媚听着周围传来的羡慕声，脸上的笑容愈发明媚，与身旁的姐妹低声笑谈。"
+      }
+    },
+    {
+      "id": "sg-08",
+      "scene_id": "sc-plaza",
+      "mode": "Ref2VA",
+      "duration": 15,
+      "characters": [
+        "xiaomei",
+        "xiaoyan"
+      ],
+      "references": [
+        {
+          "asset_id": "a-scene-plaza",
+          "role": "space"
+        },
+        {
+          "asset_id": "a-xiaomei",
+          "role": "identity"
+        },
+        {
+          "asset_id": "a-xiaoyan",
+          "role": "identity"
+        },
+        {
+          "asset_id": "v-xiaomei",
+          "role": "voice"
+        }
+      ],
+      "depends_on": [],
+      "transition": {
+        "kind": "continuous"
+      },
+      "occupancy_required": false,
+      "entry_state": {
+        "characters": {
+          "xiaomei": {
+            "posture": "standing",
+            "position": "魔石碑前",
+            "seat": null,
+            "holds": []
+          },
+          "xiaoyan": {
+            "posture": "standing",
+            "position": "队伍最后一排",
+            "seat": null,
+            "holds": []
+          }
+        },
+        "seats": {},
+        "props": {}
+      },
+      "exit_state": {
+        "characters": {
+          "xiaomei": {
+            "posture": "standing",
+            "position": "魔石碑前",
+            "seat": null,
+            "holds": []
+          },
+          "xiaoyan": {
+            "posture": "standing",
+            "position": "队伍最后一排",
+            "seat": null,
+            "holds": []
+          }
+        },
+        "seats": {},
+        "props": {}
+      },
+      "events": [],
+      "visible_instances": [],
+      "dialogue": [
+        {
+          "line_id": "sl-015",
+          "text": "唉……我们早就不在同一个阶层了。三年前，他还是那个十一岁便凝聚斗之气旋、家族百年之内最年轻的斗者……意气风发的天才少年啊……",
+          "channel": "inner_voice",
+          "start": 0.5,
+          "end": 13.5,
+          "delivery": "萧媚内心声，双唇保持闭合，语气轻叹",
+          "estimated_seconds": 12.6,
+          "voice_id": "v-xiaomei"
+        }
+      ],
+      "sequence_plan": {
+        "sequence_id": "seq-008",
+        "dramatic_event": "萧媚望向人群外的萧炎，权衡阶层差距后收回念头，忆起三年前的天才少年，轻叹作罢。",
+        "source_scope": "制作稿第15句：萧媚内心独白。",
+        "trigger": "笑谈间隙，萧媚的视线越过人群落在外围那道孤单身影上。",
+        "goal_or_conflict": "萧媚在旧识与阶层现实之间权衡，最终选择疏离。",
+        "progression": "视线落定→皱眉思虑→内心声权衡并忆旧→轻叹收回念头。",
+        "turning_point": "她打消了过去的念头，两人的阶层鸿沟就此坐实。",
+        "outcome": "萧媚站回姐妹中间，视线离开萧炎。",
+        "continuity_in": "萧媚立于碑前与姐妹笑谈，萧炎立于队伍最后一排。",
+        "visible_opening_action": "萧媚的视线忽然越过人群，停在外围那道孤单身影上。",
+        "visible_outgoing_action": "萧媚莫名轻叹一口气，收回迈出半步的念头。",
+        "continuity_out": "萧媚站回姐妹中间，萧炎仍独自立在队尾。",
+        "dialogue_bundle": "萧媚内心声独白一段，萧媚声部。",
+        "dialogue_line_ids": [
+          "sl-015"
+        ],
+        "duration_basis": "内心独白约五十四字按少女偏快语速约十二秒半；视线停留与轻叹约两秒半；合计约十五秒。",
+        "camera_note": "碑前萧媚近景，视线纵深引向队尾。",
+        "soundscape_note": "人群羡慕声压低为底噪，萧媚内心声清晰，末尾一声轻叹。",
+        "boundary_before": {
+          "reason_code": "project_duration_cap",
+          "reason_detail": "与第7段同属萧媚得意与心态变化的连续过程，合并后合计约二十九秒，超过项目十五秒上限，羡慕声与内心独白必须分段承载。",
+          "combined_estimated_seconds": 29,
+          "merge_review": {
+            "same_scene": true,
+            "same_time": true,
+            "same_goal": true,
+            "causal_continuity": true,
+            "dialogue_continuity": true,
+            "emotional_continuity": true,
+            "merge_attempt": "考虑让萧媚的视线停留与内心声接在羡慕声同段完成，但两段合计约二十九秒超上限，内心声本身已近十三秒，需要独立段落承载她从得意到疏离的转变。"
+          }
+        }
+      },
+      "prompt": {
+        "visual": "萧媚的视线忽然越过人群，停在外围那道孤单身影上。",
+        "camera": "碑前萧媚近景，视线纵深引向队尾。",
+        "soundscape": "人群羡慕声压低为底噪，萧媚内心声清晰，末尾一声轻叹。",
+        "music": "N/A",
+        "h3_detailed_description": "[Shot 1] <Subject 1>（引自<Picture 1>）的喧闹声中，<Subject 2>（引自<Picture 2>）的萧媚与姐妹笑谈间，视线忽然越过人群，停在外围一道孤单的身影上——那是独自立在队伍最后的<Subject 3>（引自<Picture 3>）萧炎。\n她皱眉思虑了瞬间，迈出半步又停住。作为内心声，<Subject 2>（S2）使用<Audio 1>清亮圆润的少女音，双唇保持闭合，不做口型，语气里带着轻叹：(S2) says: <d>[Chinese] 唉……我们早就不在同一个阶层了。三年前，他还是那个十一岁便凝聚斗之气旋、家族百年之内最年轻的斗者……意气风发的天才少年啊……</d>\n内心声落下，萧媚莫名地轻叹一口气，收回了迈出半步的念头，站回姐妹中间。"
+      }
+    },
+    {
+      "id": "sg-09",
+      "scene_id": "sc-plaza",
+      "mode": "Ref2VA",
+      "duration": 12,
+      "characters": [
+        "xiaoxuner",
+        "examiner"
+      ],
+      "references": [
+        {
+          "asset_id": "a-scene-plaza",
+          "role": "space"
+        },
+        {
+          "asset_id": "a-xiaoxuner",
+          "role": "identity"
+        },
+        {
+          "asset_id": "a-examiner",
+          "role": "identity"
+        },
+        {
+          "asset_id": "v-examiner",
+          "role": "voice"
+        }
+      ],
+      "depends_on": [],
+      "transition": {
+        "kind": "continuous"
+      },
+      "occupancy_required": false,
+      "entry_state": {
+        "characters": {
+          "xiaoxuner": {
+            "posture": "standing",
+            "position": "人群中",
+            "seat": null,
+            "holds": []
+          },
+          "examiner": {
+            "posture": "standing",
+            "position": "魔石碑旁",
+            "seat": null,
+            "holds": []
+          }
+        },
+        "seats": {},
+        "props": {}
+      },
+      "exit_state": {
+        "characters": {
+          "xiaoxuner": {
+            "posture": "standing",
+            "position": "魔石碑前",
+            "seat": null,
+            "holds": []
+          },
+          "examiner": {
+            "posture": "standing",
+            "position": "魔石碑旁",
+            "seat": null,
+            "holds": []
+          }
+        },
+        "seats": {},
+        "props": {}
+      },
+      "events": [
+        {
+          "at": 2.5,
+          "kind": "walk",
+          "reason": "萧薰儿莲步微移，行至魔石碑前轻触石碑。",
+          "changes": [
+            {
+              "path": "characters.xiaoxuner.position",
+              "from": "人群中",
+              "to": "魔石碑前"
+            }
+          ]
+        }
+      ],
+      "visible_instances": [],
+      "dialogue": [
+        {
+          "line_id": "sl-016",
+          "text": "下一个，萧薰儿！",
+          "channel": "diegetic",
+          "start": 0.0,
+          "end": 2.2,
+          "delivery": "清声点名",
+          "estimated_seconds": 1.9,
+          "voice_id": "v-examiner"
+        }
+      ],
+      "sequence_plan": {
+        "sequence_id": "seq-009",
+        "dramatic_event": "测验员点名萧薰儿，全场骤静，紫裙少女淡雅行至碑前触碑。",
+        "source_scope": "制作稿第16句：点名。",
+        "trigger": "萧媚的思绪收束，测验继续，轮到萧薰儿。",
+        "goal_or_conflict": "萧薰儿平静应测。",
+        "progression": "点名→人群骤静视线转移→紫裙少女淡雅站立→莲步至碑前皓腕轻触。",
+        "turning_point": "全场为她的出场屏息。",
+        "outcome": "萧薰儿皓腕触碑，把结果交给下段碑面发光。",
+        "continuity_in": "萧媚站回人群，测验员立于碑旁，萧薰儿在人群中候测。",
+        "visible_opening_action": "测验员清声点名萧薰儿，喧闹的人群骤然安静。",
+        "visible_outgoing_action": "萧薰儿雪白皓腕轻轻贴上漆黑碑身。",
+        "continuity_out": "萧薰儿立于魔石碑前触碑，全场视线汇聚。",
+        "dialogue_bundle": "测验员点名一声，人群声部以骤静承接。",
+        "dialogue_line_ids": [
+          "sl-016"
+        ],
+        "duration_basis": "点名约八字两秒；人群骤静与莲步走位约十秒；合计约十二秒。",
+        "camera_note": "碑旁测验员中景起幅，切跟拍萧薰儿行至碑前。",
+        "soundscape_note": "喧闹人声在点名后骤然收干，只余衣料摩擦与脚步声。",
+        "boundary_before": {
+          "reason_code": "previous_event_completed",
+          "reason_detail": "萧媚测验事件已随她收回念头站回姐妹中间完成，点名萧薰儿开启的是新一轮全群聚焦的测验事件，情绪从个人得失转向全场屏息，不宜硬接。",
+          "merge_review": {
+            "same_scene": true,
+            "same_time": true,
+            "same_goal": false,
+            "causal_continuity": true,
+            "dialogue_continuity": false,
+            "emotional_continuity": false,
+            "merge_attempt": "曾考虑让萧媚的轻叹直接滑入下一个点名，但萧媚测验事件已随视线收回完成，萧薰儿出场是新的全群聚焦事件，情绪重心不同，合并会让转折消失。"
+          }
+        }
+      },
+      "prompt": {
+        "visual": "测验员清声点名萧薰儿，喧闹的人群骤然安静。",
+        "camera": "碑旁测验员中景起幅，切跟拍萧薰儿行至碑前。",
+        "soundscape": "喧闹人声在点名后骤然收干，只余衣料摩擦与脚步声。",
+        "music": "N/A",
+        "h3_detailed_description": "[Shot 1] <Subject 1>（引自<Picture 1>）中，碑旁的<Subject 3>（引自<Picture 3>）测验员再次翻开名册，以<Audio 1>清声点名：(S4) says: <d>[Chinese] 下一个，萧薰儿！</d>\n喧闹的人群骤然安静下来，所有视线豁然转移。\n[Shot 2] At 00:02.500, the camera cuts to 跟拍镜头：<Subject 2>（引自<Picture 2>）的萧薰儿——淡雅站立的紫裙少女，平静的稚嫩俏脸不为众人的注目所动——莲步微移，行至魔石碑前；镶着黑金丝的紫袖滑落，露出一截雪白皓腕，轻轻贴上漆黑碑身。"
+      }
+    },
+    {
+      "id": "sg-10",
+      "scene_id": "sc-plaza",
+      "mode": "Ref2VA",
+      "duration": 13,
+      "characters": [
+        "xiaoxuner",
+        "crowd"
+      ],
+      "references": [
+        {
+          "asset_id": "a-scene-plaza",
+          "role": "space"
+        },
+        {
+          "asset_id": "a-xiaoxuner",
+          "role": "identity"
+        },
+        {
+          "asset_id": "v-crowd",
+          "role": "voice"
+        }
+      ],
+      "depends_on": [],
+      "transition": {
+        "kind": "continuous"
+      },
+      "occupancy_required": false,
+      "entry_state": {
+        "characters": {
+          "xiaoxuner": {
+            "posture": "standing",
+            "position": "魔石碑前",
+            "seat": null,
+            "holds": []
+          }
+        },
+        "seats": {},
+        "props": {}
+      },
+      "exit_state": {
+        "characters": {
+          "xiaoxuner": {
+            "posture": "standing",
+            "position": "魔石碑前",
+            "seat": null,
+            "holds": []
+          }
+        },
+        "seats": {},
+        "props": {}
+      },
+      "events": [],
+      "visible_instances": [],
+      "dialogue": [
+        {
+          "line_id": "sl-017",
+          "text": "斗之气：九段！级别：高级！",
+          "channel": "on_screen_text",
+          "start": 0.3,
+          "end": 3.0,
+          "delivery": "碑面发光大字浮现，在场众人可见"
+        },
+        {
+          "line_id": "sl-018",
+          "text": "竟然到九段了，真是恐怖！家族中年轻一辈的第一人，恐怕非薰儿小姐莫属了。",
+          "channel": "diegetic",
+          "start": 5.0,
+          "end": 12.5,
+          "delivery": "敬畏压低的低语",
+          "estimated_seconds": 7.2,
+          "voice_id": "v-crowd"
+        }
+      ],
+      "sequence_plan": {
+        "sequence_id": "seq-010",
+        "dramatic_event": "魔石碑亮出萧薰儿斗之气九段，全场寂静后人群发出敬畏的低语。",
+        "source_scope": "制作稿第17-18句：碑文与人群敬畏。",
+        "trigger": "萧薰儿触碑之后，碑面给出结果。",
+        "goal_or_conflict": "众人要消化这个远超预期的成绩。",
+        "progression": "碑亮九段→寂静→少年咽唾沫→敬畏低语。",
+        "turning_point": "九段的成绩压住了全场，萧薰儿的第一人地位立住。",
+        "outcome": "敬畏低语落定，把测验员的反应交给下段。",
+        "continuity_in": "萧薰儿立于碑前触碑，人群屏息。",
+        "visible_opening_action": "碑面刺眼的光芒再次绽放，浮现斗之气九段的发光字样。",
+        "visible_outgoing_action": "敬畏的低语落定，人群仍保持着屏息的敬畏。",
+        "continuity_out": "萧薰儿立于碑前，成绩与敬畏已被全场接收。",
+        "dialogue_bundle": "族人敬畏低语一声，人群声部；碑面文字由画面承载。",
+        "dialogue_line_ids": [
+          "sl-017",
+          "sl-018"
+        ],
+        "duration_basis": "碑文阅读约三秒；寂静约两秒；敬畏低语约三十二字七秒；合计约十三秒。",
+        "camera_note": "碑面近景起幅，切人群分层中景。",
+        "soundscape_note": "触碑后全场落针可闻，敬畏低语压低放轻；人群屏息的呼吸声可闻。",
+        "boundary_before": {
+          "reason_code": "project_duration_cap",
+          "reason_detail": "与第9段同属萧薰儿测验的连续过程，合并后合计约二十五秒，超过项目十五秒上限，走位触碑与碑文阅读、寂静铺垫必须分段。",
+          "combined_estimated_seconds": 25,
+          "merge_review": {
+            "same_scene": true,
+            "same_time": true,
+            "same_goal": true,
+            "causal_continuity": true,
+            "dialogue_continuity": true,
+            "emotional_continuity": true,
+            "merge_attempt": "曾把敬畏议论提前并入触碑段尾，但点名加莲步触碑加碑面九段阅读约二十五秒超出十五秒上限，寂静铺垫与敬畏声必须分开排布。"
+          }
+        }
+      },
+      "prompt": {
+        "visual": "碑面刺眼的光芒再次绽放，浮现斗之气九段的发光字样。",
+        "camera": "碑面近景起幅，切人群分层中景。",
+        "soundscape": "触碑后全场落针可闻，敬畏低语压低放轻；人群屏息的呼吸声可闻。",
+        "music": "N/A",
+        "h3_detailed_description": "[Shot 1] <Subject 1>（引自<Picture 1>）的魔石碑前，<Subject 2>（引自<Picture 2>）的萧薰儿静立触碑。片刻沉静之后，碑面刺眼的光芒再次绽放，浮现\"斗之气：九段！级别：高级！\"的发光字样。\n场中陷入一阵寂静，落针可闻。\n[Shot 2] At 00:05.000, the camera cuts to 人群分层的中景：前景有少年喉结滚动咽了口唾沫，中景有人相互对视，后排仍保持着屏息的安静。寂静过后，一名少年不由自主地压低声音，以<Audio 1>群声中敬畏的语气开口：(S5) says: <d>[Chinese] 竟然到九段了，真是恐怖！家族中年轻一辈的第一人，恐怕非薰儿小姐莫属了。</d>\n低语声里，众人望向碑前的目光充满敬畏。"
+      }
+    },
+    {
+      "id": "sg-11",
+      "scene_id": "sc-plaza",
+      "mode": "Ref2VA",
+      "duration": 14,
+      "characters": [
+        "examiner",
+        "xiaomei"
+      ],
+      "references": [
+        {
+          "asset_id": "a-scene-plaza",
+          "role": "space"
+        },
+        {
+          "asset_id": "a-examiner",
+          "role": "identity"
+        },
+        {
+          "asset_id": "a-xiaomei",
+          "role": "identity"
+        },
+        {
+          "asset_id": "v-examiner",
+          "role": "voice"
+        }
+      ],
+      "depends_on": [],
+      "transition": {
+        "kind": "continuous"
+      },
+      "occupancy_required": false,
+      "entry_state": {
+        "characters": {
+          "xiaomei": {
+            "posture": "standing",
+            "position": "人群中部",
+            "seat": null,
+            "holds": []
+          },
+          "examiner": {
+            "posture": "standing",
+            "position": "魔石碑旁",
+            "seat": null,
+            "holds": []
+          }
+        },
+        "seats": {},
+        "props": {}
+      },
+      "exit_state": {
+        "characters": {
+          "xiaomei": {
+            "posture": "standing",
+            "position": "人群中部",
+            "seat": null,
+            "holds": []
+          },
+          "examiner": {
+            "posture": "standing",
+            "position": "魔石碑旁",
+            "seat": null,
+            "holds": []
+          }
+        },
+        "seats": {},
+        "props": {}
+      },
+      "events": [],
+      "visible_instances": [],
+      "dialogue": [
+        {
+          "line_id": "sl-019",
+          "text": "薰儿小姐，半年之后您便能凝聚斗气之旋；若成功，您将以十四岁成为萧家百年内的第二位真正的斗者！",
+          "channel": "diegetic",
+          "start": 1.5,
+          "end": 12.5,
+          "delivery": "罕见放软声调，略微躬身的恭声道",
+          "estimated_seconds": 10.6,
+          "voice_id": "v-examiner"
+        }
+      ],
+      "sequence_plan": {
+        "sequence_id": "seq-011",
+        "dramatic_event": "测验员罕见露出笑意，恭声预言萧薰儿将成为萧家百年内第二位真正的斗者，萧媚妒意难抑。",
+        "source_scope": "制作稿第19句：测验员褒奖。",
+        "trigger": "九段成绩落地，测验员的态度由漠然转向恭谨。",
+        "goal_or_conflict": "测验员代表家族向萧薰儿致意并预言她的前途。",
+        "progression": "萧媚嫉妒特写→测验员躬身恭声褒奖→郑重收势。",
+        "turning_point": "百年内第二人的预言出口，把萧薰儿抬到与萧炎并列的位置。",
+        "outcome": "褒奖落定，萧薰儿需要回应，移交下段致谢。",
+        "continuity_in": "萧媚立于人群中部，测验员立于碑旁。",
+        "visible_opening_action": "人群中的萧媚皱着浅眉盯住碑前，脸颊闪过嫉妒。",
+        "visible_outgoing_action": "测验员直起身，目光里带着罕见的郑重。",
+        "continuity_out": "褒奖已被全场听见，萧薰儿立于碑前未答。",
+        "dialogue_bundle": "测验员褒奖一句，测验员声部。",
+        "dialogue_line_ids": [
+          "sl-019"
+        ],
+        "duration_basis": "褒奖约四十三字按放软的恭谨语速约十秒半；萧媚嫉妒特写约两秒；收势约两秒；合计约十四秒。",
+        "camera_note": "萧媚近景切入，切测验员近景恭声褒奖。",
+        "soundscape_note": "敬畏低语的余音渐落，测验员恭声清晰。",
+        "boundary_before": {
+          "reason_code": "project_duration_cap",
+          "reason_detail": "与第10段同属九段成绩引发的连续反应事件，合并后合计约二十七秒，超过项目十五秒上限，敬畏低语与褒奖长句装不进同一段。",
+          "combined_estimated_seconds": 27,
+          "merge_review": {
+            "same_scene": true,
+            "same_time": true,
+            "same_goal": true,
+            "causal_continuity": true,
+            "dialogue_continuity": true,
+            "emotional_continuity": true,
+            "merge_attempt": "曾把测验员褒奖接在敬畏议论同段完成，但两段合计约二十七秒超出十五秒上限，褒奖台词本身约十秒半，只能独立成段。"
+          }
+        }
+      },
+      "prompt": {
+        "visual": "人群中的萧媚皱着浅眉盯住碑前，脸颊闪过嫉妒。",
+        "camera": "萧媚近景切入，切测验员近景恭声褒奖。",
+        "soundscape": "敬畏低语的余音渐落，测验员恭声清晰。",
+        "music": "N/A",
+        "h3_detailed_description": "[Shot 1] <Subject 1>（引自<Picture 1>）的一角，人群中的<Subject 3>（引自<Picture 3>）萧媚皱着浅眉盯住石碑前的紫裙少女，脸颊上闪过一抹压抑不住的嫉妒。\n[Shot 2] At 00:01.500, the camera cuts to <Subject 2>（引自<Picture 2>）的中年测验员近景：他一贯漠然的脸上竟罕见地浮出笑意，朝着碑前的少女略微躬身，以<Audio 1>放软了声调恭声道：(S4) says: <d>[Chinese] 薰儿小姐，半年之后您便能凝聚斗气之旋；若成功，您将以十四岁成为萧家百年内的第二位真正的斗者！</d>\n话音落定，他直起身，目光里带着罕见的郑重。"
+      }
+    },
+    {
+      "id": "sg-12",
+      "scene_id": "sc-plaza",
+      "mode": "Ref2VA",
+      "duration": 10,
+      "characters": [
+        "xiaoxuner"
+      ],
+      "references": [
+        {
+          "asset_id": "a-scene-plaza",
+          "role": "space"
+        },
+        {
+          "asset_id": "a-xiaoxuner",
+          "role": "identity"
+        },
+        {
+          "asset_id": "v-xiaoxuner",
+          "role": "voice"
+        }
+      ],
+      "depends_on": [],
+      "transition": {
+        "kind": "continuous"
+      },
+      "occupancy_required": false,
+      "entry_state": {
+        "characters": {
+          "xiaoxuner": {
+            "posture": "standing",
+            "position": "魔石碑前",
+            "seat": null,
+            "holds": []
+          }
+        },
+        "seats": {},
+        "props": {}
+      },
+      "exit_state": {
+        "characters": {
+          "xiaoxuner": {
+            "posture": "standing",
+            "position": "人群最后方萧炎身旁",
+            "seat": null,
+            "holds": []
+          }
+        },
+        "seats": {},
+        "props": {}
+      },
+      "events": [
+        {
+          "at": 2.0,
+          "kind": "walk",
+          "reason": "萧薰儿安静回转过身，穿过人群走向队伍最后方的萧炎。",
+          "changes": [
+            {
+              "path": "characters.xiaoxuner.position",
+              "from": "魔石碑前",
+              "to": "人群最后方萧炎身旁"
+            }
+          ]
+        }
+      ],
+      "visible_instances": [],
+      "dialogue": [
+        {
+          "line_id": "sl-020",
+          "text": "谢谢。",
+          "channel": "diegetic",
+          "start": 0.3,
+          "end": 1.8,
+          "delivery": "清淡柔和，不喜不怒",
+          "estimated_seconds": 1.0,
+          "voice_id": "v-xiaoxuner"
+        }
+      ],
+      "sequence_plan": {
+        "sequence_id": "seq-012",
+        "dramatic_event": "萧薰儿淡然致谢，平静穿过炽热注目的人群，走向队尾的萧炎。",
+        "source_scope": "制作稿第20句：致谢。",
+        "trigger": "测验员的褒奖落定，萧薰儿要回应并离开碑前。",
+        "goal_or_conflict": "萧薰儿不受恭维牵动，径直走向自己在意的人。",
+        "progression": "淡淡致谢→点头→回转穿过人群→走向队尾萧炎。",
+        "turning_point": "她在众人注目中走向人群最后面的萧炎，选择已明。",
+        "outcome": "萧薰儿行至萧炎身旁，移交唤人。",
+        "continuity_in": "萧薰儿立于碑前，萧炎立于队伍最后一排。",
+        "visible_opening_action": "萧薰儿微微点头，清淡柔和地答谢。",
+        "visible_outgoing_action": "萧薰儿的身影穿过人群，行至队伍最后方。",
+        "continuity_out": "萧薰儿立于人群最后方萧炎身旁。",
+        "dialogue_bundle": "萧薰儿致谢一声，萧薰儿声部。",
+        "dialogue_line_ids": [
+          "sl-020"
+        ],
+        "duration_basis": "致谢约三字一秒；点头与转身约两秒；穿过人群走向队尾约七秒；合计约十秒。",
+        "camera_note": "碑前萧薰儿近景起幅，跟拍穿过人群。",
+        "soundscape_note": "人群炽热的议论压低为底噪，萧薰儿脚步声轻而稳定。",
+        "boundary_before": {
+          "reason_code": "project_duration_cap",
+          "reason_detail": "与第11段同属褒奖与致谢的连续衔接事件，合并后合计约二十四秒，超过项目十五秒上限，褒奖长句与致谢后的整段走位无法共存。",
+          "combined_estimated_seconds": 24,
+          "merge_review": {
+            "same_scene": true,
+            "same_time": true,
+            "same_goal": true,
+            "causal_continuity": true,
+            "dialogue_continuity": true,
+            "emotional_continuity": true,
+            "merge_attempt": "考虑把致谢与走向萧炎的走位并入褒奖段尾，但两段合计约二十四秒超过十五秒上限，且穿过人群的连续走位需要整段运镜承载。"
+          }
+        }
+      },
+      "prompt": {
+        "visual": "萧薰儿微微点头，清淡柔和地答谢。",
+        "camera": "碑前萧薰儿近景起幅，跟拍穿过人群。",
+        "soundscape": "人群炽热的议论压低为底噪，萧薰儿脚步声轻而稳定。",
+        "music": "N/A",
+        "h3_detailed_description": "[Shot 1] <Subject 1>（引自<Picture 1>）的炽热注目中，<Subject 2>（引自<Picture 2>）的萧薰儿微微点了点头，平淡的小脸没有丝毫喜悦，以<Audio 1>清淡柔和的少女声答道：(S3) says: <d>[Chinese] 谢谢。</d>\n她安静地回转过身，穿过让开道路的人群，无视四周炽热或嫉妒的视线，缓缓朝人群最后面那道颓废的身影走去，步子不急不缓。"
+      }
+    },
+    {
+      "id": "sg-13",
+      "scene_id": "sc-plaza",
+      "mode": "Ref2VA",
+      "duration": 12,
+      "characters": [
+        "xiaoxuner",
+        "xiaoyan"
+      ],
+      "references": [
+        {
+          "asset_id": "a-scene-plaza",
+          "role": "space"
+        },
+        {
+          "asset_id": "a-xiaoxuner",
+          "role": "identity"
+        },
+        {
+          "asset_id": "a-xiaoyan",
+          "role": "identity"
+        },
+        {
+          "asset_id": "v-xiaoxuner",
+          "role": "voice"
+        },
+        {
+          "asset_id": "v-xiaoyan",
+          "role": "voice"
+        }
+      ],
+      "depends_on": [],
+      "transition": {
+        "kind": "continuous"
+      },
+      "occupancy_required": false,
+      "entry_state": {
+        "characters": {
+          "xiaoxuner": {
+            "posture": "standing",
+            "position": "人群最后方萧炎身旁",
+            "seat": null,
+            "holds": []
+          },
+          "xiaoyan": {
+            "posture": "standing",
+            "position": "队伍最后一排",
+            "seat": null,
+            "holds": []
+          }
+        },
+        "seats": {},
+        "props": {}
+      },
+      "exit_state": {
+        "characters": {
+          "xiaoxuner": {
+            "posture": "standing",
+            "position": "人群最后方萧炎身旁",
+            "seat": null,
+            "holds": []
+          },
+          "xiaoyan": {
+            "posture": "standing",
+            "position": "队伍最后一排",
+            "seat": null,
+            "holds": []
+          }
+        },
+        "seats": {},
+        "props": {}
+      },
+      "events": [],
+      "visible_instances": [],
+      "dialogue": [
+        {
+          "line_id": "sl-021",
+          "text": "萧炎哥哥。",
+          "channel": "diegetic",
+          "start": 1.0,
+          "end": 2.8,
+          "delivery": "轻声唤人，清雅温柔",
+          "estimated_seconds": 1.4,
+          "voice_id": "v-xiaoxuner"
+        },
+        {
+          "line_id": "sl-022",
+          "text": "我现在还有资格让你怎么叫么？",
+          "channel": "diegetic",
+          "start": 3.8,
+          "end": 8.3,
+          "delivery": "苦涩低哑，自嘲",
+          "estimated_seconds": 4.3,
+          "voice_id": "v-xiaoyan"
+        }
+      ],
+      "sequence_plan": {
+        "sequence_id": "seq-013",
+        "dramatic_event": "萧薰儿在萧炎身旁弯腰唤他，萧炎苦涩质问自己是否还配这个称呼。",
+        "source_scope": "制作稿第21-22句：唤人与回话。",
+        "trigger": "萧薰儿行至萧炎身旁停步。",
+        "goal_or_conflict": "萧薰儿要向落魄的萧炎保持旧日的尊敬，萧炎却自认配不上。",
+        "progression": "顿步弯腰唤人→萧炎松手苦涩回话→周围少女嫉妒目光。",
+        "turning_point": "一句质问把两人的身份落差摆上桌面。",
+        "outcome": "质问悬在两人之间，等待萧薰儿回应。",
+        "continuity_in": "萧薰儿立于萧炎身旁，萧炎立于队伍最后一排。",
+        "visible_opening_action": "萧薰儿顿下脚步，恭敬地弯了弯腰，轻声唤人。",
+        "visible_outgoing_action": "萧炎苦涩的话音落定，两人之间一时安静。",
+        "continuity_out": "两人相对立于队尾，周围少女投来嫉妒目光。",
+        "dialogue_bundle": "萧薰儿唤人一声、萧炎回话一句，先后接续。",
+        "dialogue_line_ids": [
+          "sl-021",
+          "sl-022"
+        ],
+        "duration_basis": "唤人约五字一秒半；回话约十四字四秒；弯腰行礼与松手反应约六秒；合计约十二秒。",
+        "camera_note": "队尾双人中景起幅，切萧炎近景回话。",
+        "soundscape_note": "人群喧闹在此处压得很低，只剩两人之间的安静与远处嫉妒的窃语。",
+        "boundary_before": {
+          "reason_code": "previous_event_completed",
+          "reason_detail": "致谢与走向萧炎的测验日致意事件已随萧薰儿步伐停定完成，唤人与回话开启的是两人情感交流的新对话目标，且回话需要萧炎近景独立开口。",
+          "merge_review": {
+            "same_scene": true,
+            "same_time": true,
+            "same_goal": false,
+            "causal_continuity": true,
+            "dialogue_continuity": false,
+            "emotional_continuity": false,
+            "merge_attempt": "曾考虑让萧薰儿走向萧炎的走位直接延展到唤人与回话，但致意事件已随步伐停定完成，双人情感交流是新的对话目标，合并会压缩弯腰行礼与萧炎近景的独立窗口。"
+          }
+        }
+      },
+      "prompt": {
+        "visual": "萧薰儿顿下脚步，恭敬地弯了弯腰，轻声唤人。",
+        "camera": "队尾双人中景起幅，切萧炎近景回话。",
+        "soundscape": "人群喧闹在此处压得很低，只剩两人之间的安静与远处嫉妒的窃语。",
+        "music": "N/A",
+        "h3_detailed_description": "[Shot 1] <Subject 1>（引自<Picture 1>）的人群最后方。<Subject 2>（引自<Picture 2>）的萧薰儿行到<Subject 3>（引自<Picture 3>）的萧炎身旁，顿下脚步，恭恭敬敬地弯了弯腰，美丽的俏脸上露出清雅的笑容，以<Audio 1>轻声唤道：(S3) says: <d>[Chinese] 萧炎哥哥。</d>\n[Shot 2] At 00:03.500, the camera cuts to <Subject 3>（引自<Picture 3>）的萧炎近景：望着面前这颗已经成长为家族中最璀璨的明珠，他握紧的手松了松，苦涩地以<Audio 2>低哑的少年声开口：(S1) says: <d>[Chinese] 我现在还有资格让你怎么叫么？</d>\n两句话之间，周围几个少女投来嫉妒的目光，两人之间的空气一时安静。"
+      }
+    },
+    {
+      "id": "sg-14",
+      "scene_id": "sc-plaza",
+      "mode": "Ref2VA",
+      "duration": 11,
+      "characters": [
+        "xiaoxuner",
+        "xiaoyan"
+      ],
+      "references": [
+        {
+          "asset_id": "a-scene-plaza",
+          "role": "space"
+        },
+        {
+          "asset_id": "a-xiaoxuner",
+          "role": "identity"
+        },
+        {
+          "asset_id": "a-xiaoyan",
+          "role": "identity"
+        },
+        {
+          "asset_id": "v-xiaoxuner",
+          "role": "voice"
+        }
+      ],
+      "depends_on": [],
+      "transition": {
+        "kind": "continuous"
+      },
+      "occupancy_required": false,
+      "entry_state": {
+        "characters": {
+          "xiaoxuner": {
+            "posture": "standing",
+            "position": "人群最后方萧炎身旁",
+            "seat": null,
+            "holds": []
+          },
+          "xiaoyan": {
+            "posture": "standing",
+            "position": "队伍最后一排",
+            "seat": null,
+            "holds": []
+          }
+        },
+        "seats": {},
+        "props": {}
+      },
+      "exit_state": {
+        "characters": {
+          "xiaoxuner": {
+            "posture": "standing",
+            "position": "人群最后方萧炎身旁",
+            "seat": null,
+            "holds": []
+          },
+          "xiaoyan": {
+            "posture": "standing",
+            "position": "队伍最后一排",
+            "seat": null,
+            "holds": []
+          }
+        },
+        "seats": {},
+        "props": {}
+      },
+      "events": [],
+      "visible_instances": [],
+      "dialogue": [
+        {
+          "line_id": "sl-023",
+          "text": "萧炎哥哥，以前你曾经与薰儿说过，要能放下，才能拿起，提放自如，是自在人！",
+          "channel": "diegetic",
+          "start": 0.3,
+          "end": 8.5,
+          "delivery": "柔声，稚嫩嗓音却暖人心肺",
+          "estimated_seconds": 7.6,
+          "voice_id": "v-xiaoxuner"
+        }
+      ],
+      "sequence_plan": {
+        "sequence_id": "seq-014",
+        "dramatic_event": "萧薰儿以萧炎当年教她的话回敬，温言点出提放自如的自在人之说。",
+        "source_scope": "制作稿第23句：萧薰儿自在人说。",
+        "trigger": "萧炎的苦涩质问悬在两人之间。",
+        "goal_or_conflict": "萧薰儿要用他自己的话把他托起来。",
+        "progression": "直身不退→柔声引述旧言→目光落定等待回应。",
+        "turning_point": "自在人之说出口，把当年那个萧炎请回两人之间。",
+        "outcome": "萧薰儿的话音落定，目光落在萧炎脸上。",
+        "continuity_in": "两人相对立于队尾，萧炎的质问余音未散。",
+        "visible_opening_action": "萧薰儿直起身，微笑着柔声开口。",
+        "visible_outgoing_action": "萧薰儿的目光安静地落在萧炎脸上，等他回应。",
+        "continuity_out": "两人相对立于队尾，萧薰儿的注视未移。",
+        "dialogue_bundle": "萧薰儿自在人说一句，萧薰儿声部。",
+        "dialogue_line_ids": [
+          "sl-023"
+        ],
+        "duration_basis": "台词约三十三字按柔声偏缓语速约八秒；直身与注视反应约三秒；合计约十一秒。",
+        "camera_note": "队尾双人近景为主，锁定萧薰儿正面。",
+        "soundscape_note": "人群底噪压低，萧薰儿柔声清晰，尾音暖而不扬。",
+        "boundary_before": {
+          "reason_code": "project_duration_cap",
+          "reason_detail": "与第13段同属两人交流的同一对话事件，合并后合计约二十三秒，超过项目十五秒上限，唤人、回话与自在人长句装不进同一段。",
+          "combined_estimated_seconds": 23,
+          "merge_review": {
+            "same_scene": true,
+            "same_time": true,
+            "same_goal": true,
+            "causal_continuity": true,
+            "dialogue_continuity": true,
+            "emotional_continuity": true,
+            "merge_attempt": "考虑把萧薰儿自在人台词并进唤人回话段，但两段合计约二十三秒超上限，台词本身约八秒，必须落在独立段落才能完整收尾。"
+          }
+        }
+      },
+      "prompt": {
+        "visual": "萧薰儿直起身，微笑着柔声开口。",
+        "camera": "队尾双人近景为主，锁定萧薰儿正面。",
+        "soundscape": "人群底噪压低，萧薰儿柔声清晰，尾音暖而不扬。",
+        "music": "N/A",
+        "h3_detailed_description": "[Shot 1] <Subject 1>（引自<Picture 1>）的人群最后方，<Subject 2>（引自<Picture 2>）的萧薰儿直起身，没有因<Subject 3>（引自<Picture 3>）萧炎的苦涩问话而退缩，微笑着柔声开口，以<Audio 1>略微稚嫩却暖人心肺的嗓音说：(S3) says: <d>[Chinese] 萧炎哥哥，以前你曾经与薰儿说过，要能放下，才能拿起，提放自如，是自在人！</d>\n她说完，目光安静地落在萧炎脸上，等他回应。"
+      }
+    },
+    {
+      "id": "sg-15",
+      "scene_id": "sc-plaza",
+      "mode": "Ref2VA",
+      "duration": 11,
+      "characters": [
+        "xiaoyan",
+        "xiaoxuner"
+      ],
+      "references": [
+        {
+          "asset_id": "a-scene-plaza",
+          "role": "space"
+        },
+        {
+          "asset_id": "a-xiaoyan",
+          "role": "identity"
+        },
+        {
+          "asset_id": "a-xiaoxuner",
+          "role": "identity"
+        },
+        {
+          "asset_id": "v-xiaoyan",
+          "role": "voice"
+        }
+      ],
+      "depends_on": [],
+      "transition": {
+        "kind": "continuous"
+      },
+      "occupancy_required": false,
+      "entry_state": {
+        "characters": {
+          "xiaoyan": {
+            "posture": "standing",
+            "position": "队伍最后一排",
+            "seat": null,
+            "holds": []
+          },
+          "xiaoxuner": {
+            "posture": "standing",
+            "position": "人群最后方萧炎身旁",
+            "seat": null,
+            "holds": []
+          }
+        },
+        "seats": {},
+        "props": {}
+      },
+      "exit_state": {
+        "characters": {
+          "xiaoyan": {
+            "posture": "standing",
+            "position": "队伍最后一排",
+            "seat": null,
+            "holds": []
+          },
+          "xiaoxuner": {
+            "posture": "standing",
+            "position": "人群最后方萧炎身旁",
+            "seat": null,
+            "holds": []
+          }
+        },
+        "seats": {},
+        "props": {}
+      },
+      "events": [],
+      "visible_instances": [],
+      "dialogue": [
+        {
+          "line_id": "sl-024",
+          "text": "呵呵，自在人？我也只会说而已。你看我现在的模样，像自在人吗？而且……这世界，本来就不属于我。",
+          "channel": "diegetic",
+          "start": 0.3,
+          "end": 9.5,
+          "delivery": "自嘲一笑，意兴阑珊",
+          "estimated_seconds": 9.0,
+          "voice_id": "v-xiaoyan"
+        }
+      ],
+      "sequence_plan": {
+        "sequence_id": "seq-015",
+        "dramatic_event": "萧炎自嘲如今这般模样已不配谈自在人，直言这世界本不属于他。",
+        "source_scope": "制作稿第24句：萧炎自嘲。",
+        "trigger": "萧薰儿的自在人之说落定，目光等他回应。",
+        "goal_or_conflict": "萧炎要挡开这份好意，守住自己的颓唐。",
+        "progression": "自嘲一笑→意兴阑珊长句→萧薰儿蹙眉。",
+        "turning_point": "这世界本来就不属于我——把他的自弃和盘托出。",
+        "outcome": "自嘲话音落定，萧薰儿蹙眉，回应交给下段。",
+        "continuity_in": "两人相对立于队尾，萧薰儿注视着萧炎。",
+        "visible_opening_action": "萧炎自嘲地笑了一声，开口回应。",
+        "visible_outgoing_action": "萧炎的话音落定，意兴阑珊地垂下眼。",
+        "continuity_out": "两人相对立于队尾，萧薰儿蹙起眉头。",
+        "dialogue_bundle": "萧炎自嘲长句一句，萧炎声部。",
+        "dialogue_line_ids": [
+          "sl-024"
+        ],
+        "duration_basis": "长句约四十字按低哑偏慢语速约九秒；苦笑与蹙眉反应约两秒；合计约十一秒。",
+        "camera_note": "萧炎近景起幅，收在萧薰儿蹙眉反应。",
+        "soundscape_note": "两人之间安静，萧炎低哑声线清晰，尾音下沉。",
+        "boundary_before": {
+          "reason_code": "project_duration_cap",
+          "reason_detail": "与第14段同属两人对话的连续回合，合并后合计约二十二秒，超过项目十五秒上限，自在人长句与自嘲长句必须分段承接。",
+          "combined_estimated_seconds": 22,
+          "merge_review": {
+            "same_scene": true,
+            "same_time": true,
+            "same_goal": true,
+            "causal_continuity": true,
+            "dialogue_continuity": true,
+            "emotional_continuity": true,
+            "merge_attempt": "曾把萧炎自嘲接在萧薰儿台词之后同段完成，但两段合计约二十二秒超出十五秒上限，自嘲长句与萧薰儿蹙眉反应只能分段承接。"
+          }
+        }
+      },
+      "prompt": {
+        "visual": "萧炎自嘲地笑了一声，开口回应。",
+        "camera": "萧炎近景起幅，收在萧薰儿蹙眉反应。",
+        "soundscape": "两人之间安静，萧炎低哑声线清晰，尾音下沉。",
+        "music": "N/A",
+        "h3_detailed_description": "[Shot 1] <Subject 1>（引自<Picture 1>）的人群最后方。<Subject 2>（引自<Picture 2>）的萧炎面对<Subject 3>（引自<Picture 3>）萧薰儿的注视，自嘲地笑了一声，意兴阑珊地以<Audio 1>低哑的少年声开口：(S1) says: <d>[Chinese] 呵呵，自在人？我也只会说而已。你看我现在的模样，像自在人吗？而且……这世界，本来就不属于我。</d>\n<Subject 3>闻言，纤细的眉毛微微皱了起来，目光却依旧没有离开他。"
+      }
+    },
+    {
+      "id": "sg-16",
+      "scene_id": "sc-plaza",
+      "mode": "Ref2VA",
+      "duration": 13,
+      "characters": [
+        "xiaoxuner",
+        "xiaoyan"
+      ],
+      "references": [
+        {
+          "asset_id": "a-scene-plaza",
+          "role": "space"
+        },
+        {
+          "asset_id": "a-xiaoxuner",
+          "role": "identity"
+        },
+        {
+          "asset_id": "a-xiaoyan",
+          "role": "identity"
+        },
+        {
+          "asset_id": "v-xiaoxuner",
+          "role": "voice"
+        }
+      ],
+      "depends_on": [],
+      "transition": {
+        "kind": "continuous"
+      },
+      "occupancy_required": false,
+      "entry_state": {
+        "characters": {
+          "xiaoxuner": {
+            "posture": "standing",
+            "position": "人群最后方萧炎身旁",
+            "seat": null,
+            "holds": []
+          },
+          "xiaoyan": {
+            "posture": "standing",
+            "position": "队伍最后一排",
+            "seat": null,
+            "holds": []
+          }
+        },
+        "seats": {},
+        "props": {}
+      },
+      "exit_state": {
+        "characters": {
+          "xiaoxuner": {
+            "posture": "standing",
+            "position": "人群最后方萧炎身旁",
+            "seat": null,
+            "holds": []
+          },
+          "xiaoyan": {
+            "posture": "standing",
+            "position": "队伍最后一排",
+            "seat": null,
+            "holds": []
+          }
+        },
+        "seats": {},
+        "props": {}
+      },
+      "events": [],
+      "visible_instances": [],
+      "dialogue": [
+        {
+          "line_id": "sl-025",
+          "text": "萧炎哥哥，虽然并不知道你究竟是怎么回事，不过，薰儿相信，你会重新站起来，取回属于你的荣耀与尊严……",
+          "channel": "diegetic",
+          "start": 0.3,
+          "end": 11.0,
+          "delivery": "认真，放柔而坚定",
+          "estimated_seconds": 10.5,
+          "voice_id": "v-xiaoxuner"
+        }
+      ],
+      "sequence_plan": {
+        "sequence_id": "seq-016",
+        "dramatic_event": "萧薰儿认真回应，坚信萧炎会重新站起来取回荣耀与尊严。",
+        "source_scope": "制作稿第25句：萧薰儿鼓励。",
+        "trigger": "萧炎的自弃之言落定，萧薰儿蹙眉未退。",
+        "goal_or_conflict": "萧薰儿要把她的信念当面交给他。",
+        "progression": "直视不避→认真一字一句→语气微顿留白。",
+        "turning_point": "你会重新站起来——她的信念当面立住。",
+        "outcome": "鼓励话音微顿，情绪未完，移交补句。",
+        "continuity_in": "两人相对立于队尾，萧薰儿蹙眉注视萧炎。",
+        "visible_opening_action": "萧薰儿不回避萧炎的自嘲，认真直视着他开口。",
+        "visible_outgoing_action": "话到此处微顿，目光依旧没有移开。",
+        "continuity_out": "两人相对立于队尾，萧薰儿的鼓励余音未落。",
+        "dialogue_bundle": "萧薰儿鼓励长句一句，萧薰儿声部。",
+        "dialogue_line_ids": [
+          "sl-025"
+        ],
+        "duration_basis": "长句约四十四字按认真放柔语速约十秒半；直视与微顿约两秒半；合计约十三秒。",
+        "camera_note": "萧薰儿近景为主，正反打萧炎肩背。",
+        "soundscape_note": "两人之间安静，萧薰儿放柔而坚定的声线清晰。",
+        "boundary_before": {
+          "reason_code": "project_duration_cap",
+          "reason_detail": "与第15段同属两人对话的连续回合，合并后合计约二十四秒，超过项目十五秒上限，自嘲长句与鼓励长句装不进同一段。",
+          "combined_estimated_seconds": 24,
+          "merge_review": {
+            "same_scene": true,
+            "same_time": true,
+            "same_goal": true,
+            "causal_continuity": true,
+            "dialogue_continuity": true,
+            "emotional_continuity": true,
+            "merge_attempt": "考虑把萧薰儿鼓励长句并进自嘲段尾，但两段合计约二十四秒超上限，鼓励台词本身约十秒半，需要独立段落保证语气完整。"
+          }
+        }
+      },
+      "prompt": {
+        "visual": "萧薰儿不回避萧炎的自嘲，认真直视着他开口。",
+        "camera": "萧薰儿近景为主，正反打萧炎肩背。",
+        "soundscape": "两人之间安静，萧薰儿放柔而坚定的声线清晰。",
+        "music": "N/A",
+        "h3_detailed_description": "[Shot 1] <Subject 1>（引自<Picture 1>）的人群最后方，<Subject 2>（引自<Picture 2>）的萧薰儿没有回避<Subject 3>（引自<Picture 3>）萧炎的自嘲，认真地直视着他，以<Audio 1>放柔却坚定的嗓音一字一句地说：(S3) says: <d>[Chinese] 萧炎哥哥，虽然并不知道你究竟是怎么回事，不过，薰儿相信，你会重新站起来，取回属于你的荣耀与尊严……</d>\n话到此处，她微顿了顿，目光依旧没有移开。"
+      }
+    },
+    {
+      "id": "sg-17",
+      "scene_id": "sc-plaza",
+      "mode": "Ref2VA",
+      "duration": 10,
+      "characters": [
+        "xiaoxuner",
+        "xiaoyan"
+      ],
+      "references": [
+        {
+          "asset_id": "a-scene-plaza",
+          "role": "space"
+        },
+        {
+          "asset_id": "a-xiaoxuner",
+          "role": "identity"
+        },
+        {
+          "asset_id": "a-xiaoyan",
+          "role": "identity"
+        },
+        {
+          "asset_id": "v-xiaoxuner",
+          "role": "voice"
+        }
+      ],
+      "depends_on": [],
+      "transition": {
+        "kind": "continuous"
+      },
+      "occupancy_required": false,
+      "entry_state": {
+        "characters": {
+          "xiaoxuner": {
+            "posture": "standing",
+            "position": "人群最后方萧炎身旁",
+            "seat": null,
+            "holds": []
+          },
+          "xiaoyan": {
+            "posture": "standing",
+            "position": "队伍最后一排",
+            "seat": null,
+            "holds": []
+          }
+        },
+        "seats": {},
+        "props": {}
+      },
+      "exit_state": {
+        "characters": {
+          "xiaoxuner": {
+            "posture": "standing",
+            "position": "人群最后方萧炎身旁",
+            "seat": null,
+            "holds": []
+          },
+          "xiaoyan": {
+            "posture": "standing",
+            "position": "朝广场外走出数步",
+            "seat": null,
+            "holds": []
+          }
+        },
+        "seats": {},
+        "props": {}
+      },
+      "events": [
+        {
+          "at": 6.0,
+          "kind": "walk",
+          "reason": "萧炎尴尬一笑，落寞地回转过身，朝广场之外缓步走去。",
+          "changes": [
+            {
+              "path": "characters.xiaoyan.position",
+              "from": "队伍最后一排",
+              "to": "朝广场外走出数步"
+            }
+          ]
+        }
+      ],
+      "visible_instances": [],
+      "dialogue": [
+        {
+          "line_id": "sl-026",
+          "text": "当年的萧炎哥哥，的确很吸引人……",
+          "channel": "diegetic",
+          "start": 0.3,
+          "end": 4.0,
+          "delivery": "声音放轻，俏脸绯红",
+          "estimated_seconds": 3.4,
+          "voice_id": "v-xiaoxuner"
+        }
+      ],
+      "sequence_plan": {
+        "sequence_id": "seq-017",
+        "dramatic_event": "萧薰儿绯红吐露当年萧炎的吸引力，萧炎尴尬一笑，落寞转身向广场外走去。",
+        "source_scope": "制作稿第26句：绯红补句。",
+        "trigger": "鼓励的话音微顿，情绪正浓。",
+        "goal_or_conflict": "萧薰儿把压在心底的那句坦率说出来。",
+        "progression": "俏脸绯红→羞涩补句→萧炎尴尬一笑→落寞转身离场。",
+        "turning_point": "坦率补句出口，萧炎无言以对，选择离开。",
+        "outcome": "萧炎转身朝广场外走去，背影交给下段。",
+        "continuity_in": "两人相对立于队尾，萧薰儿目光未移。",
+        "visible_opening_action": "萧薰儿白皙的俏脸上浮起淡淡绯红，声音放得更轻。",
+        "visible_outgoing_action": "萧炎落寞地回转过身，朝广场外缓缓行去。",
+        "continuity_out": "萧炎朝广场外走出数步，萧薰儿立在原地望着背影。",
+        "dialogue_bundle": "萧薰儿补句一句，萧炎无对白，以尴尬笑与转身承接。",
+        "dialogue_line_ids": [
+          "sl-026"
+        ],
+        "duration_basis": "补句约十四字按放轻的羞涩语速约三秒半；尴尬笑与转身走位约六秒；合计约十秒。",
+        "camera_note": "萧薰儿近景起幅，切萧炎近景转身收尾。",
+        "soundscape_note": "两人之间安静，远处人群底噪极低；衣料摩擦与脚步声清晰。",
+        "boundary_before": {
+          "reason_code": "project_duration_cap",
+          "reason_detail": "与第16段同属萧薰儿情感表达的连续段落，合并后合计约二十三秒，超过项目十五秒上限，鼓励长句与绯红补句、转身离场无法共存。",
+          "combined_estimated_seconds": 23,
+          "merge_review": {
+            "same_scene": true,
+            "same_time": true,
+            "same_goal": true,
+            "causal_continuity": true,
+            "dialogue_continuity": true,
+            "emotional_continuity": true,
+            "merge_attempt": "曾尝试把绯红补句与萧炎转身并进鼓励段，但两段合计约二十三秒超出十五秒上限，转身离场需要独立镜头交出背影动势。"
+          }
+        }
+      },
+      "prompt": {
+        "visual": "萧薰儿白皙的俏脸上浮起淡淡绯红，声音放得更轻。",
+        "camera": "萧薰儿近景起幅，切萧炎近景转身收尾。",
+        "soundscape": "两人之间安静，远处人群底噪极低；衣料摩擦与脚步声清晰。",
+        "music": "N/A",
+        "h3_detailed_description": "[Shot 1] <Subject 1>（引自<Picture 1>）的人群最后方。<Subject 2>（引自<Picture 2>）的萧薰儿白皙的俏脸上第一次浮起淡淡绯红，声音放得更轻，以<Audio 1>带着少女羞涩的嗓音补了一句：(S3) says: <d>[Chinese] 当年的萧炎哥哥，的确很吸引人……</d>\n[Shot 2] At 00:04.000, the camera cuts to <Subject 3>（引自<Picture 3>）的萧炎近景：面对少女毫不掩饰的坦率，他尴尬地笑了一声，却未再说什么，落寞地回转过身，朝广场之外缓缓行去。"
+      }
+    },
+    {
+      "id": "sg-18",
+      "scene_id": "sc-plaza",
+      "mode": "Ref2VA",
+      "duration": 10,
+      "characters": [
+        "xiaoyan",
+        "xiaoxuner"
+      ],
+      "references": [
+        {
+          "asset_id": "a-scene-plaza",
+          "role": "space"
+        },
+        {
+          "asset_id": "a-xiaoyan",
+          "role": "identity"
+        },
+        {
+          "asset_id": "a-xiaoxuner",
+          "role": "identity"
+        }
+      ],
+      "depends_on": [],
+      "transition": {
+        "kind": "continuous"
+      },
+      "occupancy_required": false,
+      "entry_state": {
+        "characters": {
+          "xiaoyan": {
+            "posture": "standing",
+            "position": "朝广场外走出数步",
+            "seat": null,
+            "holds": []
+          },
+          "xiaoxuner": {
+            "posture": "standing",
+            "position": "人群最后方",
+            "seat": null,
+            "holds": []
+          }
+        },
+        "seats": {},
+        "props": {}
+      },
+      "exit_state": {
+        "characters": {
+          "xiaoyan": {
+            "posture": "standing",
+            "position": "广场外通道",
+            "seat": null,
+            "holds": []
+          },
+          "xiaoxuner": {
+            "posture": "standing",
+            "position": "广场外通道",
+            "seat": null,
+            "holds": []
+          }
+        },
+        "seats": {},
+        "props": {}
+      },
+      "events": [
+        {
+          "at": 4.5,
+          "kind": "follow",
+          "reason": "萧薰儿快步追上萧炎，与他并肩而行，一同走向广场之外。",
+          "changes": [
+            {
+              "path": "characters.xiaoxuner.position",
+              "from": "人群最后方",
+              "to": "广场外通道"
+            },
+            {
+              "path": "characters.xiaoyan.position",
+              "from": "朝广场外走出数步",
+              "to": "广场外通道"
+            }
+          ]
+        }
+      ],
+      "visible_instances": [],
+      "dialogue": [],
+      "sequence_plan": {
+        "sequence_id": "seq-018",
+        "dramatic_event": "萧薰儿无视人群嫉妒的起哄，快步追上萧炎，与他并肩走出广场。",
+        "source_scope": "制作稿第26句后的收束动作：踌躇与并肩离场。",
+        "trigger": "萧炎落寞转身离场，萧薰儿立在原地。",
+        "goal_or_conflict": "萧薰儿要追上他，不让两人就这样结束。",
+        "progression": "凝望背影踌躇→人群起哄荡开→快步追上并肩而行。",
+        "turning_point": "她追了上去，两人的关系在众人嫉妒中并肩同行。",
+        "outcome": "两人并肩走向广场之外，本章收束。",
+        "continuity_in": "萧炎朝广场外走出数步，萧薰儿立在人群最后方。",
+        "visible_opening_action": "萧薰儿凝望着那道恍如与世隔绝的孤独背影，踌躇了一瞬。",
+        "visible_outgoing_action": "两人并肩而行的身影一同走向广场之外。",
+        "continuity_out": "两人并肩行向广场之外，哄闹声留在身后。",
+        "dialogue_bundle": "本段无台词；人群起哄为群体非语言声。",
+        "dialogue_line_ids": [],
+        "duration_basis": "踌躇凝望约两秒；人群起哄约两秒；快步追上与并肩走位约六秒；合计约十秒。",
+        "camera_note": "广场边缘全景起幅，切两人并肩走远的全景。",
+        "soundscape_note": "人群嫉妒的起哄声嘈杂荡开，随后两人的脚步声渐远。",
+        "boundary_before": {
+          "reason_code": "project_duration_cap",
+          "reason_detail": "与第17段同属离场与追上的连续动作事件，合并后合计约二十秒，超过项目十五秒上限，转身离场与起哄、追上并肩需要各自的镜头窗口。",
+          "combined_estimated_seconds": 20,
+          "merge_review": {
+            "same_scene": true,
+            "same_time": true,
+            "same_goal": true,
+            "causal_continuity": true,
+            "dialogue_continuity": true,
+            "emotional_continuity": true,
+            "merge_attempt": "考虑把踌躇与追上并肩并进转身段尾，但两段合计约二十秒超过十五秒上限，人群起哄与快步追上的连续动作需要独立全景承载。"
+          }
+        }
+      },
+      "prompt": {
+        "visual": "萧薰儿凝望着那道恍如与世隔绝的孤独背影，踌躇了一瞬。",
+        "camera": "广场边缘全景起幅，切两人并肩走远的全景。",
+        "soundscape": "人群嫉妒的起哄声嘈杂荡开，随后两人的脚步声渐远。",
+        "music": "N/A",
+        "h3_detailed_description": "[Shot 1] <Subject 1>（引自<Picture 1>）的广场边缘。<Subject 3>（引自<Picture 3>）的萧薰儿站在原地，望着<Subject 2>（引自<Picture 2>）萧炎那恍如与世隔绝的孤独背影，踌躇了一瞬。\n四周响起一干嫉妒的起哄声，哄闹声在人群里荡开。\n[Shot 2] At 00:04.000, the camera cuts to 广场全景：萧薰儿不再迟疑，提裙快步追了上去，与萧炎并肩而行，两人的身影一同走向广场之外，把哄闹声留在身后。"
+      }
+    }
+  ],
+  "outputs": [],
+  "change_log": []
+}

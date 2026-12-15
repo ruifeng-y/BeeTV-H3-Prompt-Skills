@@ -1,0 +1,33 @@
+{
+  "asset_numbering": {
+    "a-xiaoyan": "C1",
+    "a-xiaomei": "C2",
+    "a-xiaoxuner": "C3",
+    "a-examiner": "C4",
+    "a-scene-plaza": "SC1",
+    "v-xiaoyan": "V1",
+    "v-xiaomei": "V2",
+    "v-xiaoxuner": "V3",
+    "v-examiner": "V4",
+    "v-crowd": "V5"
+  },
+  "speaker_numbering": {
+    "xiaoyan": "S1",
+    "xiaomei": "S2",
+    "xiaoxuner": "S3",
+    "examiner": "S4",
+    "crowd": "S5"
+  },
+  "asset_names": {
+    "a-xiaoyan": "萧炎_测验日布衣",
+    "a-xiaomei": "萧媚_测验日黄裙",
+    "a-xiaoxuner": "萧薰儿_测验日紫裙",
+    "a-examiner": "中年测验员_灰袍执事",
+    "a-scene-plaza": "萧家测验广场_白天",
+    "v-xiaoyan": "萧炎_声音参考",
+    "v-xiaomei": "萧媚_声音参考",
+    "v-xiaoxuner": "萧薰儿_声音参考",
+    "v-examiner": "中年测验员_声音参考",
+    "v-crowd": "围观族人_群声参考"
+  }
+}
