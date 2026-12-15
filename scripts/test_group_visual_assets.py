@@ -127,6 +127,33 @@ class GroupVisualAssetTests(unittest.TestCase):
         self.assertIn("不是整齐齐声合唱", prompt)
         self.assertIn("不得把不同独立露脸角色的台词都伪装成群声", prompt)
 
+    def test_auto_created_group_voice_has_layered_audition_and_reference(self):
+        project = self._project_with_visible_group()
+        segment = project["segments"][0]
+        segment["dialogue"].append({
+            "line_id": "crowd-test-line",
+            "text": "大家都看见了！",
+            "channel": "diegetic",
+            "start": 6.5,
+            "end": 7.5,
+            "delivery": "多人中有一人率先喊出，周围人声随即附和",
+            "estimated_seconds": 1.0,
+            "voice_id": "crowd-voice",
+            "speaker_id": "crowd",
+        })
+        prepared = full.prepare_project(project)
+        voices = [
+            asset for asset in prepared["assets"]
+            if asset.get("role") == "voice" and asset.get("character_id") == "crowd"
+        ]
+        self.assertEqual(len(voices), 1)
+        voice = voices[0]
+        self.assertIn("群体分层干声", voice["asset_profile"]["初始参考音频生成要求"])
+        self.assertNotIn("单人独白", voice["asset_profile"]["初始参考音频生成要求"])
+        self.assertGreaterEqual(voice["asset_profile"]["初始试听文本"].count("\n"), 2)
+        resolved = full._get_references(prepared, segment)
+        self.assertTrue(any(asset["id"] == voice["id"] for asset in resolved))
+
 
 if __name__ == "__main__":
     unittest.main()
