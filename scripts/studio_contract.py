@@ -17,7 +17,7 @@ from typing import Any
 MODES = {"Ref2VA"}
 CREATION_MODES = {"original", "adaptation"}
 VIDEO_MODEL = "MiniMax H3"
-ROLES = {"identity", "space", "style", "first_frame", "last_frame", "continuity", "voice"}
+ROLES = {"identity", "group", "space", "style", "first_frame", "last_frame", "continuity", "voice"}
 CHANNELS = {"diegetic", "voiceover", "inner_voice", "on_screen_text"}
 AUDIO_CHANNELS = CHANNELS - {"on_screen_text"}
 SHA256 = re.compile(r"^[a-fA-F0-9]{64}$")
@@ -369,6 +369,9 @@ class _Checks:
             cp = f"$.characters[{i}]"
             for key in ("name", "description", "voice_id"):
                 self.string(character.get(key), cp + "." + key)
+            entity_type = character.get("entity_type")
+            if entity_type is not None and entity_type not in {"individual", "group"}:
+                self.error("character_entity_type", cp + ".entity_type", "entity_type must be individual or group when supplied.")
             portrait = character.get("portrait_asset_id")
             if portrait is not None:
                 asset = self.assets.get(portrait) if isinstance(portrait, str) else None
@@ -378,6 +381,8 @@ class _Checks:
                     self.error("portrait_owner", cp + ".portrait_asset_id", "Portrait must be an identity asset belonging to this character.")
                 elif asset.get("kind") != "image":
                     self.error("portrait_kind", cp + ".portrait_asset_id", "A portrait asset must be an image; video identity references can be declared separately.")
+                elif character.get("entity_type") == "group":
+                    self.error("portrait_group", cp + ".portrait_asset_id", "A collective group uses a group visual asset, not a single-person portrait.")
         # Only explicit segment references consume assets. A character's unused
         # portrait or voice asset is a registry candidate, not a hidden input.
         # The caller scopes selected exports by the segments in this project.
@@ -407,6 +412,15 @@ class _Checks:
                 self.error("asset_character", ap + ".character_id", "Asset character must be known.")
             if asset.get("role") == "identity" and owner is None:
                 self.error("asset_character", ap + ".character_id", "An identity asset requires its character owner.")
+            if asset.get("role") == "group":
+                if asset.get("kind") != "image":
+                    self.error("group_kind", ap + ".kind", "A group visual asset must be an image.")
+                if owner is None:
+                    self.error("group_owner", ap + ".character_id", "A group visual asset requires the collective character it represents.")
+                elif self.characters.get(owner, {}).get("entity_type") != "group":
+                    self.error("group_owner_type", ap + ".character_id", "A group visual asset must belong to a character declared with entity_type=group.")
+            if asset.get("role") == "identity" and owner is not None and self.characters.get(owner, {}).get("entity_type") == "group":
+                self.error("identity_group", ap + ".character_id", "A collective entity must use role=group, not a single-person identity asset.")
             scene_owner = asset.get("scene_id")
             if scene_owner is not None:
                 if not isinstance(scene_owner, str) or scene_owner not in scene_index:
@@ -498,6 +512,10 @@ class _Checks:
                     self.error("reference_role", rp + ".role", "Reference role must match the declared asset role.")
                 if role == "identity" and (not isinstance(asset.get("character_id"), str) or asset["character_id"] not in participants):
                     self.error("reference_identity", rp, "Identity reference must belong to a participant in this segment.")
+                if role == "group":
+                    group_owner = asset.get("character_id")
+                    if group_owner not in participants or self.characters.get(group_owner, {}).get("entity_type") != "group":
+                        self.error("reference_group", rp, "Group visual reference must belong to a collective participant in this segment.")
             if not references:
                 self.error("mode_references", sp + ".references", "Ref2VA requires reference assets.")
             for role in ("first_frame", "last_frame"):
@@ -531,7 +549,20 @@ class _Checks:
                     self.error("instance_character", ip + ".character_id", "Visible instance must name a declared participant.")
                     continue
                 representation = instance.get("representation")
-                self.enum(representation, {"physical", "phone_image", "memory"}, ip + ".representation")
+                self.enum(representation, {"physical", "phone_image", "memory", "group"}, ip + ".representation")
+                entity_type = self.characters.get(person, {}).get("entity_type")
+                if representation == "group":
+                    if entity_type != "group":
+                        self.error("instance_group_type", ip + ".representation", "representation=group requires a character declared with entity_type=group.")
+                    if (not isinstance(entry_people, dict) or not isinstance(exit_people, dict)
+                            or person not in entry_people or person not in exit_people):
+                        self.error("instance_state", ip, "A visible group instance requires entry and exit group states.")
+                    if not any(reference.get("role") == "group"
+                               and self.assets.get(reference.get("asset_id"), {}).get("character_id") == person
+                               for reference in references if isinstance(reference, dict)):
+                        self.error("group_reference_missing", ip, "A visible group instance requires its matching role=group image in segment references.")
+                elif entity_type == "group" and representation == "physical":
+                    self.error("instance_group_representation", ip + ".representation", "A collective entity must use representation=group, not physical.")
                 if representation == "physical":
                     if person in physical:
                         self.error("duplicate_physical", ip, "A character may have only one physical instance per segment.")

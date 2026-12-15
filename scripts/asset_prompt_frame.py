@@ -128,6 +128,11 @@ ROLE_PROFILE_FIELDS = (
     '类型', '性别', '年龄感', '风格', '外貌设定', '发型', '体型',
     '服装', '情绪基调', '负面约束'
 )
+GROUP_PROFILE_FIELDS = (
+    '类型', '用途', '风格', '群体身份', '人群规模', '人群构成',
+    '个体辨识', '服饰差异', '空间分布', '表情与动作',
+    '构图与景深', '连续性锚点', '画面约束', '负面约束'
+)
 # Main asset aspect ratio lives in the outer `建议画幅：2:3`.
 # Shot framing is optional and never an implicit full-body/close-up order.
 
@@ -199,7 +204,9 @@ def character_fields(person: dict, *, face_hint: str = '',
 LONG_FIELDS = frozenset(('外貌设定', '发型', '体型', '服装', '情绪基调', '负面约束',
                          '空间布局', '材质陈设', '光线机位', '画面约束',
                          '核心声音身份', '发声与语言习惯', '角色情绪表达边界',
-                         '声音一致性约束', '初始参考音频生成要求', '初始试听文本'))
+                         '声音一致性约束', '初始参考音频生成要求', '初始试听文本',
+                         '人群构成', '个体辨识', '服饰差异', '空间分布',
+                         '表情与动作', '构图与景深', '连续性锚点'))
 
 # 声音卡长字段按规范带小节序号与固定副标签渲染；数据键保持干净。
 VOICE_SECTION_LABELS = {
@@ -257,6 +264,40 @@ def character_prompt(person: dict, *, face_hint: str = '',
                               visual_style=visual_style,
                               appearance_tier=appearance_tier)
     return prompt_from_character_fields(fields, person_name=str(person.get('name') or person.get('id') or '人物'))
+
+
+def group_fields(group: dict, *, visual_style: str = '') -> dict[str, str]:
+    """Resolve a collective visual reference; never turn a crowd into one face."""
+    profile = group.get('group_profile') or group.get('asset_profile') or {}
+    if not isinstance(profile, dict):
+        profile = {}
+    name = str(group.get('name') or group.get('id') or '已登记群体').strip()
+    description = str(group.get('description') or '按剧本中已确定的群体身份与成员构成呈现').strip()
+    style = str(visual_style or group.get('visual_style') or '').strip() or '沿用项目已确认的真人电影视觉风格'
+    defaults = {
+        '类型': '群像资产',
+        '用途': '群像',
+        '风格': style,
+        '群体身份': name,
+        '人群规模': '剧情未明确人数时，主体默认由8–12名可辨认的代表性成员构成，后景可自然延伸为更多群众；剧情明确人数时以剧情为准，不擅自增减重要人物。',
+        '人群构成': description,
+        '个体辨识': '前景与中景中可辨认的成员必须各自拥有不同的脸部结构，包括脸型长宽、眉眼关系、鼻梁鼻尖和唇形的自然差异；差异来自具体人物设计，不只靠发型或表情；禁止同脸复制、镜像脸和重复脸。',
+        '服饰差异': '所有成员服饰遵循同一时代、家族或阵营的整体衣饰体系，但在衣袍款式、领口、腰带、织纹、材质和颜色深浅上自然区分；不做整齐划一的制服复制，也不凭空加入不符合设定的服装。',
+        '空间分布': '按已登记场景的入口、通道、广场或室内空间关系自然分布；前景、中景、后景有真实纵深，不让成员互相穿插、重叠成一团。',
+        '表情与动作': '根据剧情刺激分别分配好奇、议论、嘲讽、窃笑、惋惜、冷漠等反应；动作、视线和表情错落自然，不全员同时看向同一方向或做相同动作。',
+        '构图与景深': '单张16:9横幅群像参考；承担独立表演的前景成员面部清晰、五官可辨，后排群众可以随距离自然降低细节，但不得把所有人脸都处理成模糊色块；画面保留前中后景层次。',
+        '连续性锚点': '固定群体的整体时代与阵营气质、主要成员的相对站位、服装体系和空间分布；后续镜头可改变机位与动作，不得无故复制出新成员或让重点成员换脸。',
+        '画面约束': '真实多人同处一个连续空间的单张群像，不是人物名单拼贴、九宫格、四宫格或多视图；主体人数、站位和可见成员符合本项目当前场景。',
+        '负面约束': '重复面孔，克隆脸，镜像脸，同一人物复制，多人共用一张脸，所有人长相相同，统一复制的服装，前景人物面部模糊，整群无脸色块，人物粘连，肢体畸形，多画面拼贴，九宫格，四宫格，文字水印，外挂字幕',
+    }
+    return {key: str(profile.get(key) or value).strip()
+            for key, value in defaults.items()}
+
+
+def group_prompt(group: dict, *, visual_style: str = '') -> str:
+    """Render a single 16:9 ensemble image prompt from the shared group profile."""
+    fields = group_fields(group, visual_style=visual_style)
+    return '\n'.join(field_lines([(key, fields[key]) for key in GROUP_PROFILE_FIELDS]))
 
 
 def scene_prompt(description: str) -> str:

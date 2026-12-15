@@ -72,22 +72,23 @@ assert source_text[start:end] == line_text
 
 | 对象 | 字段及约束 |
 |---|---|
-| `characters[]` | 必填 `id`、`name`、`description`、`voice_id`，均非空字符串；`voice_id` 是稳定逻辑声音身份，不证明已获得声音素材。可选 `voice_description` 供导出描述声音；省略时导出使用一般自然说话声描述。可选 `portrait_asset_id` 指向该角色所属、`role=identity`、`kind=image` 的资产。 |
+| `characters[]` | 必填 `id`、`name`、`description`、`voice_id`，均非空字符串；`voice_id` 是稳定逻辑声音身份，不证明已获得声音素材。可选 `entity_type` 为 `individual` 或 `group`；集体角色必须填 `group`。可选 `voice_description` 供导出描述声音；省略时导出使用一般自然说话声描述。可选 `portrait_asset_id` 仅指向个人角色所属、`role=identity`、`kind=image` 的资产；集体角色使用 `role=group` 群像资产，不使用单人肖像。 |
 | `scenes[]` | `id`、非空 `description`；可选 `name` 为画布资产卡的显示名（省略时导出会按描述首句生成并提示）；可选 `seats` 为 `{座位ID: 非空空间描述}`。`validate --ready` 检查额外要求每段有真实场景描述，每个跟踪座位都有空间描述。 |
 | `props[]` | `id`、非空 `description`；`validate --ready` 检查要求每个跟踪道具有描述。 |
-| `assets[]` | 必填 `id`、`kind`、`role`、`status`。`kind`: `image` / `video` / `audio`；`role`: `identity` / `space` / `style` / `first_frame` / `last_frame` / `continuity` / `voice`；`status`: `planned` / `accepted`。 |
+| `assets[]` | 必填 `id`、`kind`、`role`、`status`。`kind`: `image` / `video` / `audio`；`role`: `identity` / `group` / `space` / `style` / `first_frame` / `last_frame` / `continuity` / `voice`；`group` 必须为 `kind=image` 并归属于 `entity_type=group` 的集体角色；`status`: `planned` / `accepted`。 |
 | 资产显示名 | `assets[].name` 可选非空单行字符串；新建资产应填写。同人多图用“人物名·简短区别”，如“角色名·大学日常”“角色名·高中回忆”；标题与资产名称字段一致，不同资产全项目唯一。后缀选择有依据的阶段、造型或用途，声音名需带声音用途并与人物形象名区分。人物本名、角色 ID 和声音身份不随资产后缀变化。编号和显示名由侧车稳定记录，详见 [资产分类与名称](canvas-production-profile.md#资产分类与名称)。 |
-| 资产归属 | `character_id` 可选，填写时必须是已声明角色；`identity` 资产必须有该归属。`scene_id` 可选，填写时必须是已声明场景；`space` 资产建议填写，否则画布导出只能按同名 id 猜测场景、资产名称会回落成内部 id（校验器会给警告）。首尾帧资产必须为 `image`，`voice` 资产必须为 `audio`。 |
+| 资产归属 | `character_id` 可选，填写时必须是已声明角色；`identity` 资产必须归属个人角色；`group` 资产必须归属集体角色。`scene_id` 可选，填写时必须是已声明场景；`space` 资产建议填写，否则画布导出只能按同名 id 猜测场景、资产名称会回落成内部 id（校验器会给警告）。首尾帧资产必须为 `image`，`voice` 资产必须为 `audio`。 |
 | 资产文件 | `path`、`sha256` 对 `accepted` 资产必需；应由实际本地文件绑定获得，不能编造。`planned` 可暂不填写。文件路径相对项目目录解析；声明哈希须与真实字节相符。 |
 | 资产依赖 | 可选 `depends_on: [资产ID]`，默认 `[]`；引用须存在、不得重复、自依赖或成环。 |
 
 ### 逐字段资产正文
 
-结构化导出读取 `assets[].asset_profile` 对象，键为下表中的中文标签，值为该资产的具体中文内容。人物还可填写 `characters[].asset_profile`，场景可填写 `scenes[].asset_profile`，声音可填写 `characters[].voice_profile`。新建资产应填齐对应长字段，避免用通用回退文字代替设计。卡片的类型、用途由资产职责确定；图号、声音身份及对应人物由项目映射生成。
+结构化导出读取 `assets[].asset_profile` 对象，键为下表中的中文标签，值为该资产的具体中文内容。人物还可填写 `characters[].asset_profile`，群像可填写集体角色的 `characters[].group_profile`，场景可填写 `scenes[].asset_profile`，声音可填写 `characters[].voice_profile`。新建资产应填齐对应长字段，避免用通用回退文字代替设计。卡片的类型、用途由资产职责确定；图号、声音身份及对应人物由项目映射生成。
 
 | 资产 | `asset_profile` 字段 |
 | --- | --- |
 | 人物 | 性别、年龄感、风格、外貌设定、发型、体型、服装、情绪基调、负面约束 |
+| 群像 | 风格、群体身份、人群规模、人群构成、个体辨识、服饰差异、空间分布、表情与动作、构图与景深、连续性锚点、画面约束、负面约束 |
 | 场景 | 风格、空间布局、材质陈设、光线机位、画面约束、负面约束 |
 | 声音 | 声音年龄、语言、核心声音身份、发声与语言习惯、角色情绪表达边界、声音一致性约束、初始参考音频生成要求、初始试听文本 |
 
@@ -117,7 +118,7 @@ assert source_text[start:end] == line_text
 | `occupancy_required` | 显式布尔值；为 `true` 时入口和出口中声明的座位都必须有人，不要求无关场景一律满座。 |
 | `entry_state`、`exit_state` | 下节状态对象，都是计划；不能冒充成片实测状态。 |
 | `events` | 原子状态变化列表，可空；重放必须从入口准确得到出口。 |
-| `visible_instances` | `{instance_id, character_id, representation}` 数组，可空。实例 ID 段内唯一；角色须为参与者。`representation`: `physical` / `phone_image` / `memory`。同角色每段最多一个实体实例；实体实例必须有入口和出口人物状态。手机影像、记忆不能被当成额外实体人物。 |
+| `visible_instances` | `{instance_id, character_id, representation}` 数组，可空。实例 ID 段内唯一；角色须为参与者。`representation`: `physical` / `phone_image` / `memory` / `group`。集体角色在画面中以群体形式出现时使用 `group`，并在本段 references 中明确引用归属于该集体角色的 `role=group` 图片。个人实体每段最多一个实体实例；实体实例必须有入口和出口状态。手机影像、记忆不能被当成额外实体人物。 |
 | `dialogue` | 台词安排数组，可空；字段见下表。 |
 | `prompt` | 必填非空 `visual`、`camera`、`soundscape`、`music`；可选非空 `performance`。不要用空串表示无配乐，应明确写出无配乐意图。 |
 

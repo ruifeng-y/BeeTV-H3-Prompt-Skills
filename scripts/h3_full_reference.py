@@ -14,7 +14,9 @@ import sys
 from pathlib import Path
 
 import canvas_assets as support
-from asset_prompt_frame import character_prompt, character_fields, character_negative, appearance_priority, scene_prompt, SCENE_NEGATIVE
+from asset_prompt_frame import (character_prompt, character_fields, character_negative,
+                                appearance_priority, scene_prompt, SCENE_NEGATIVE,
+                                group_fields, group_prompt)
 
 ASSET_REF = re.compile(support.ASSET_REF_TOKEN)
 S_LABEL = re.compile(r'\(S\d+\)')
@@ -46,6 +48,14 @@ def _voice_prompt(character: dict, audition: str = '') -> str:
     voice = str(character.get('voice_description') or '').strip()
     if not voice:
         voice = '自然普通话中声区，咬字清楚，音色稳定可辨识。'
+    if character.get('entity_type') == 'group':
+        return (f'独立群体声音资产；声音主人：{name}（集体身份，不对应单张人物脸）。'
+                f'核心声音身份（不可随意改变）：{voice}。采用数名男女成员的分层干声，'
+                '分别保留不同年龄、音高、音色和说话节奏，再以自然先后与松散重叠方式组合；'
+                '不是单人独白，不是整齐齐声合唱。嘲讽、惋惜、附和和哄笑按具体群体反应分配，'
+                '不得把不同独立露脸角色的台词都伪装成群声。无配乐、环境音、混响或设备滤波。'
+                f'初始试听文本仅用于建立群体声部：『{audition or "人都到齐了么？快看，测验开始了。"}』。'
+                '真实群体音频未提供时标为待生成/待绑定。')
     return (f'独立声音资产；声音主人：{name}。核心声音身份（不可随意改变）：{voice}'
             '以干净单人干声从零建立固定声纹，年龄感与声线不得成熟化或幼态化；'
             '语速、停顿及情绪按具体镜头演绎，情绪表演不得改变基础声纹；现场对白与内心声使用同一身份，'
@@ -82,7 +92,17 @@ def prepare_project(project: dict) -> dict:
     # Only cards with no prompt receive a new prompt from the reusable attribute frame.
     for record in assets:
         role = record.get('role')
-        if role == 'identity' and record.get('character_id') in characters:
+        if role == 'group' and record.get('character_id') in characters:
+            if record.get('status') == 'accepted' or str(record.get('prompt') or '').strip():
+                continue
+            owner = characters[record['character_id']]
+            if owner.get('entity_type') != 'group':
+                raise ValueError('群像资产 %s 的归属角色必须声明 entity_type=group' % record.get('id'))
+            style = settings.get('style_words') or settings.get('visual_style') or ''
+            record['asset_profile'] = group_fields(owner, visual_style=style)
+            record['prompt'] = group_prompt(owner, visual_style=style)
+            record.setdefault('negative', record['asset_profile']['负面约束'])
+        elif role == 'identity' and record.get('character_id') in characters:
             if record.get('status') == 'accepted' or str(record.get('prompt') or '').strip():
                 continue
             owner = characters[record['character_id']]
@@ -138,21 +158,54 @@ def prepare_project(project: dict) -> dict:
             assets.append(record)
             by_id[aid] = record
 
-    # If user provided no character identity art, synthesize a clearly distinguishable design
-    # ONLY for a visible character. Never create faces for invisible system narrators.
+    # Create a collective G reference for visible group instances, and C portraits only
+    # for individual characters. A group is never converted into one giant "person".
     visible = []
+    visible_groups = []
     for segment in data.get('segments', []):
         instances = segment.get('visible_instances', [])
         if instances:
             for entry in instances:
-                if entry.get('representation') in ('physical', 'phone_image', 'memory'):
-                    cid = entry.get('character_id')
-                    if cid and cid not in visible:
-                        visible.append(cid)
+                representation = entry.get('representation')
+                cid = entry.get('character_id')
+                if not cid:
+                    continue
+                if representation == 'group' or characters.get(cid, {}).get('entity_type') == 'group':
+                    if cid not in visible_groups:
+                        visible_groups.append(cid)
+                elif representation in ('physical', 'phone_image', 'memory') and cid not in visible:
+                    visible.append(cid)
         else:
             for cid in support._physical_people(segment):
-                if cid not in visible:
+                if characters.get(cid, {}).get('entity_type') == 'group':
+                    if cid not in visible_groups:
+                        visible_groups.append(cid)
+                elif cid not in visible:
                     visible.append(cid)
+
+    for cid in visible_groups:
+        if cid not in characters:
+            continue
+        person = characters[cid]
+        if person.get('entity_type') != 'group':
+            raise ValueError('可见群像角色 %s 必须声明 entity_type=group' % cid)
+        if any(record.get('role') == 'group' and record.get('character_id') == cid for record in assets):
+            continue
+        aid = 'auto-group-' + cid
+        if aid in by_id:
+            raise ValueError('自动群像资产ID冲突：' + aid)
+        style = settings.get('style_words') or settings.get('visual_style') or ''
+        profile = group_fields(person, visual_style=style)
+        record = {
+            'id': aid, 'kind': 'image', 'role': 'group', 'character_id': cid,
+            'status': 'planned', 'name': str(person.get('name') or cid) + '_群像',
+            'asset_profile': profile, 'prompt': group_prompt(person, visual_style=style),
+            'negative': profile['负面约束'], 'depends_on': [],
+        }
+        assets.append(record)
+        by_id[aid] = record
+
+    # An individual who is clearly visible still needs an individual identity image.
     for cid in visible:
         if cid not in characters or any(record.get('role') == 'identity' and record.get('character_id') == cid for record in assets):
             continue
@@ -217,8 +270,57 @@ def prepare_project(project: dict) -> dict:
                       '初始试听文本': str(first_spoken.get(cid) or '你好，我已经准备好了。')+'（仅试听，不新增剧情台词）',
                   },
                   'depends_on': []}
+        if person.get('entity_type') == 'group':
+            profile = record.get('asset_profile') or {}
+            if not isinstance(profile, dict):
+                profile = {}
+            group_voice = (
+                '群体分层干声：分别建立数名不同年龄、声区和音色的男女成员声线，再以自然先后与松散重叠方式组合；'
+                '不使用单人独白模板；无配乐、环境音、混响或设备滤波。')
+            current_requirement = str(profile.get('初始参考音频生成要求') or '')
+            if not current_requirement or '单人' in current_requirement or '独白' in current_requirement:
+                profile['初始参考音频生成要求'] = group_voice
+            current_identity = str(profile.get('核心声音身份') or '')
+            if not current_identity:
+                profile['核心声音身份'] = str(person.get('voice_description') or
+                    '多名男女成员的独立声线自然错落叠合，具有真实人群的高低参差；不是单人独白或整齐合唱。')
+            if not person.get('voice_profile'):
+                profile['初始试听文本'] = (
+                    '「人都到齐了么？」\n「快看，测验开始了。」\n「不知道这次谁会出风头。」'
+                    '表演要求：不同声部依次接续并有少量自然重叠，不齐声朗读。')
+            record['asset_profile'] = profile
         assets.append(record)
         by_id[aid] = record
+
+    # Make the selected G asset explicit in each segment's references so project
+    # validation and TXT export consume the same visual input.
+    for segment in data.get('segments', []):
+        group_ids = []
+        instances = segment.get('visible_instances', [])
+        if instances:
+            group_ids = [entry.get('character_id') for entry in instances
+                         if entry.get('representation') == 'group' and entry.get('character_id')]
+        else:
+            group_ids = [cid for cid in support._physical_people(segment)
+                         if characters.get(cid, {}).get('entity_type') == 'group']
+        if not group_ids:
+            continue
+        references = segment.setdefault('references', [])
+        if not isinstance(references, list):
+            raise ValueError('段 %s 的 references 必须是数组' % segment.get('id'))
+        for group_id in dict.fromkeys(group_ids):
+            choices = [item for item in assets if item.get('role') == 'group'
+                       and item.get('character_id') == group_id]
+            existing = [item for item in references if isinstance(item, dict)
+                        and item.get('role') == 'group'
+                        and next((asset for asset in assets
+                                  if asset.get('id') == item.get('asset_id')), {}).get('character_id') == group_id]
+            if existing:
+                continue
+            if len(choices) != 1:
+                raise ValueError('段 %s 的群体 %s 缺少唯一群像资产，请显式选择对应 G 资产' %
+                                 (segment.get('id'), characters[group_id].get('name') or group_id))
+            references.append({'asset_id': choices[0]['id'], 'role': 'group'})
     return data
 
 
@@ -252,21 +354,40 @@ def _get_references(project: dict, segment: dict) -> list[dict]:
                              (scene_id, segment.get('id')))
 
     instances = segment.get('visible_instances', [])
-    visual_ids = ([item.get('character_id') for item in instances
-                   if item.get('representation') in ('physical', 'phone_image', 'memory')]
-                  if instances else list(support._physical_people(segment)))
-    for cid in dict.fromkeys(visual_ids):
+    visual_entities = []
+    if instances:
+        for entry in instances:
+            representation = entry.get('representation')
+            if representation in ('physical', 'phone_image', 'memory', 'group'):
+                cid = entry.get('character_id')
+                if cid and (cid, representation) not in visual_entities:
+                    visual_entities.append((cid, representation))
+    else:
+        for cid in support._physical_people(segment):
+            representation = 'group' if characters.get(cid, {}).get('entity_type') == 'group' else 'physical'
+            if (cid, representation) not in visual_entities:
+                visual_entities.append((cid, representation))
+    for cid, representation in visual_entities:
         if not cid or cid not in characters:
             continue
-        if any(item.get('role') == 'identity' and item.get('character_id') == cid for item in refs):
+        is_group = representation == 'group' or characters[cid].get('entity_type') == 'group'
+        target_role = 'group' if is_group else 'identity'
+        if any(item.get('role') == target_role and item.get('character_id') == cid for item in refs):
             continue
         choices = [item for item in project.get('assets', [])
-                   if item.get('role') == 'identity' and item.get('character_id') == cid]
+                   if item.get('role') == target_role and item.get('character_id') == cid]
         if len(choices) == 1:
             add(choices[0]['id'])
         elif len(choices) > 1:
-            raise ValueError('人物 %s 有多套形象；段 %s 必须明确选择对应造型图，禁止猜脸' %
+            if is_group:
+                raise ValueError('群像 %s 有多套群像参考；段 %s 必须明确选择对应资产，禁止猜选' %
+                                 (characters[cid].get('name') or cid, segment.get('id')))
+            raise ValueError('人物 %s 有多套形象参考；段 %s 必须明确选择对应造型图，禁止猜脸' %
                              (characters[cid].get('name') or cid, segment.get('id')))
+        else:
+            label = '群像视觉资产' if is_group else '人物身份资产'
+            raise ValueError('段 %s 的可见%s缺少对应资产：%s' %
+                             (segment.get('id'), label, characters[cid].get('name') or cid))
 
     for entry in segment.get('dialogue', []):
         if entry.get('channel') == 'on_screen_text':
@@ -481,6 +602,9 @@ def _entry_to_text(project: dict, segment: dict, refs: list[dict], export: dict,
         if item.get('role') == 'identity':
             noun = '出镜身份「%s」' % (person.get('name') if person else name)
             meaning = '脸部结构、符合年龄的体态比例、发型与已确认服装'
+        elif item.get('role') == 'group':
+            noun = '群体视觉身份「%s」' % (person.get('name') if person else name)
+            meaning = '主要可辨认成员各自不同的面部特征、服饰差异、前中后景层次和群体空间分布；群像不等于一张重复人脸'
         elif item.get('role') == 'space':
             noun = '视觉环境「%s」' % (scene.get('name') if scene else name)
             meaning = '原有建筑布局、陈设道具、材质、光照方向与空间关系'
@@ -532,7 +656,7 @@ def _entry_to_text(project: dict, segment: dict, refs: list[dict], export: dict,
         if not isinstance(configured, dict):
             raise ValueError('资产 %s 的 reference_retention 必须是包含 status/rationale 的对象' % item['id'])
         role = item.get('role')
-        default_status = ('fully_preserved' if role in ('identity', 'space', 'continuity')
+        default_status = ('fully_preserved' if role in ('identity', 'group', 'space', 'continuity')
                           else 'attribute_transfer' if role == 'style'
                           else 'partially_preserved' if role in ('first_frame', 'last_frame')
                           else 'weak_reference')
@@ -540,6 +664,8 @@ def _entry_to_text(project: dict, segment: dict, refs: list[dict], export: dict,
         rationale = configured.get('rationale') or (
             '保留人物身份、脸部特征与已确认服装；只改变本段实际发生的动作、表情和机位。'
             if role == 'identity' else
+            '保留群像中主要成员的面部差异、服饰体系、群体层次与空间分布；允许成员按当前剧情改变表情、视线和动作，不复制或合并人脸。'
+            if role == 'group' else
             '保留场景空间布局、建筑关系、材质与光照基准；只呈现本段剧情需要的可见变化。'
             if role == 'space' else
             '将参考中的色彩、材质和影像质感迁移到目标画面，不复制其具体构图或剧情内容。'
@@ -585,6 +711,8 @@ def _entry_to_text(project: dict, segment: dict, refs: list[dict], export: dict,
             pic = visual_labels[item['id']]
             if item.get('role') == 'identity':
                 lines.append('保持 <%s> 与 <%s> 一致，包括原有脸型几何、比例与服装；只在原构图实际出现的范围内呈现该主体。' % (sub, pic))
+            elif item.get('role') == 'group':
+                lines.append('将 <%s> / <%s> 作为同一群体的多人视觉参考；保持前景重点成员各自不同的脸部结构与服饰，保留前中后景空间层次，背景群众可自然降低细节但不能把前景脸模糊成色块；不同成员的表情、视线和动作按剧情分别呈现，禁止复制、镜像或合并人脸。' % (sub, pic))
             elif item.get('role') == 'space':
                 lines.append('动作发生在 <%s> 中，空间布局、家具几何与光照与 <%s> 一致；源场景参考为无人空镜，但本镜可以有剧本人物。' % (sub, pic))
             else:
